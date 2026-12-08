@@ -718,3 +718,54 @@ h1 em {
   font-size: var(--acp-fs-sm);
   color: var(--acp-text-muted);
 }
+
+.foot a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.foot a:hover {
+  color: var(--acp-text);
+}
+
+.legal {
+  padding-block: clamp(32px, 6vw, 72px);
+}
+
+.legal > * {
+  max-width: 72ch;
+}
+
+.legal h1 {
+  font-size: clamp(var(--acp-fs-xl), 5vw, var(--acp-fs-2xl));
+  line-height: var(--acp-lh-tight);
+}
+
+.legal h2 {
+  margin-top: var(--acp-space-7);
+  font-size: var(--acp-fs-lg);
+  font-weight: var(--acp-fw-strong);
+  letter-spacing: var(--acp-tracking-display);
+}
+
+.legal p,
+.legal dl {
+  margin-top: var(--acp-space-4);
+  color: var(--acp-text-muted);
+  line-height: 1.7;
+}
+
+.legal dt {
+  color: var(--acp-text);
+  font-weight: var(--acp-fw-medium);
+}
+
+.legal dd + dt {
+  margin-top: var(--acp-space-3);
+}
+
+.legal a {
+  color: var(--acp-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
