@@ -7,6 +7,7 @@ Landing minimalista de Iván Martínez (acpdk), a modo de resumen o CV: una pres
 | Ruta | Para qué |
 |---|---|
 | `index.html` | La página entera, en español |
+| `aviso-legal.html` | Aviso legal y privacidad; remite a los datos del titular en acpdk.com |
 | `styles.css` | Tokens del sistema de diseño DK (copiados de `web-acpdk`) y estilos de la página |
 | `fonts/` | Hanken Grotesk e IBM Plex Mono, servidas desde el propio sitio (OFL 1.1) |
 | `favicon.*`, `apple-touch-icon.png` | Iconos de acpdk |
