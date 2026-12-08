@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .p { fill: #1F7A6B; }
+    @media (prefers-color-scheme: dark) { .p { fill: #4DB6A2; } }
+  </style>
+  <defs><clipPath id="c"><rect width="64" height="56"/></clipPath><mask id="m"><rect width="64" height="64" fill="#fff"/><g transform="translate(5.4 8.9) scale(0.8)"><path clip-path="url(#c)" d="M7 66 32 5 57 66" fill="none" stroke="#000" stroke-width="11.5" stroke-miterlimit="10"/><path d="M20.08 42.93 84.8 13.94 83.2 10.06 16.85 35.07Z" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" fill="#fff"/><circle cx="18.47" cy="39" r="9" fill="#fff"/><path d="M20.08 42.93 84.8 13.94 83.2 10.06 16.85 35.07Z"/><circle cx="18.47" cy="39" r="6.6"/></g></mask></defs>
+  <path class="p" d="M18 0h28.67L64 17.33V46a18 18 0 0 1-18 18H18A18 18 0 0 1 0 46V18A18 18 0 0 1 18 0Z" mask="url(#m)"/>
+</svg>
