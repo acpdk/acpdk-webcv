@@ -50,6 +50,10 @@ export const results = {
     title: "No hemos podido comprobar que eres una persona",
     text: "Vuelve a la portada, espera a que aparezca la verificación y prueba otra vez. Si usas un bloqueador, deja pasar challenges.cloudflare.com.",
   },
+  busy: {
+    title: "Hoy no puedo enviar más",
+    text: "Se ha llegado al máximo de correos de confirmación de hoy. Prueba mañana, o escríbeme y te apunto yo.",
+  },
   error: {
     title: "Algo no ha ido bien",
     text: "No se ha podido completar. Prueba otra vez o escríbeme y lo resuelvo yo.",
