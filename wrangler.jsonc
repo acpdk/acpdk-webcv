@@ -1,0 +1,13 @@
+// Cloudflare Workers con solo archivos estáticos: no hay código de servidor.
+// Despliegue: `pnpm build` y después `npx wrangler deploy`, o Workers Builds conectado a este repo.
+{
+  "name": "acpdk-webcv",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}
