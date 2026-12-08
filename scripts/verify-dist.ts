@@ -1,5 +1,5 @@
 // Comprueba el resultado del build antes de publicarlo: que la CSP de public/_headers no rompa nada
-// (sin scripts ni estilos en línea), que los enlaces internos existan y que el peso siga siendo pequeño.
+// (sin scripts propios ni estilos en línea), que los enlaces internos existan y que el peso siga siendo pequeño.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,7 +23,12 @@ for (const entry of readdirSync(root, { recursive: true, withFileTypes: true }))
   const html = readFileSync(path, "utf8");
   const report = (problem: string) => problems.push(`${name}: ${problem}`);
 
-  if (/<script\b/i.test(html)) report("contains a <script>, which the CSP blocks");
+  // El único script permitido es el de Turnstile, el mismo origen que deja pasar la CSP de public/_headers.
+  for (const [tag] of html.matchAll(/<script\b[^>]*>/gi)) {
+    if (!tag.includes('src="https://challenges.cloudflare.com/turnstile/v0/api.js"')) {
+      report(`contains a script the CSP blocks: ${tag}`);
+    }
+  }
   if (/<style\b/i.test(html)) report("contains an inline <style>, which the CSP blocks");
   if (/\sstyle=/i.test(html)) report("contains a style attribute, which the CSP blocks");
   if (/\son[a-z]+=/i.test(html)) report("contains an inline event handler");

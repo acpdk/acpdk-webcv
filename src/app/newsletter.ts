@@ -3,6 +3,9 @@
 
 export const NEWSLETTER = "/es/newsletter";
 
+// Acción del widget de Turnstile. El Worker comprueba que el token se emitió para ella.
+export const TURNSTILE_ACTION = "newsletter";
+
 export const newsletter = {
   name: "La newsletter de acpdk",
   pitch: "Un correo al día sobre coches y la tecnología que los mueve, contado sin humo.",
@@ -12,7 +15,7 @@ export const newsletter = {
   consent: "He leído el aviso legal y privacidad y quiero recibir la newsletter.",
   hint: "Es gratis y te das de baja cuando quieras.",
   infoTitle: "Información sobre protección de datos",
-  info: "Responsable: Iván Martínez (acpdk). Finalidad: enviarte la newsletter. Base legal: tu consentimiento. Destinatarios: Cloudflare (alojamiento) y Resend (envío de correo); no se ceden a nadie más. Derechos: acceso, rectificación, supresión y los demás que explica el aviso legal.",
+  info: "Responsable: Iván Martínez (acpdk). Finalidad: enviarte la newsletter. Base legal: tu consentimiento. Destinatarios: Cloudflare (alojamiento y verificación anti-bots) y Resend (envío de correo); no se ceden a nadie más. Derechos: acceso, rectificación, supresión y los demás que explica el aviso legal.",
   confirmTitle: "Confirmar suscripción",
   confirmLead: "Un clic más y empezarás a recibir la newsletter: un correo al día sobre tecnología y motor.",
   confirmButton: "Sí, quiero recibirla",
@@ -43,6 +46,10 @@ export const results = {
   invalid: { title: "Ese correo no parece válido", text: "Revisa la @ y el dominio y vuelve a probar." },
   consent: { title: "Falta tu permiso", text: "Marca la casilla para aceptar el aviso legal y privacidad." },
   limited: { title: "Demasiados intentos seguidos", text: "Prueba otra vez en un rato." },
+  bot: {
+    title: "No hemos podido comprobar que eres una persona",
+    text: "Vuelve a la portada, espera a que aparezca la verificación y prueba otra vez. Si usas un bloqueador, deja pasar challenges.cloudflare.com.",
+  },
   error: {
     title: "Algo no ha ido bien",
     text: "No se ha podido completar. Prueba otra vez o escríbeme y lo resuelvo yo.",
