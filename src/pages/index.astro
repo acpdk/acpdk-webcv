@@ -8,7 +8,7 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
 
 <Layout
   title={`${owner.name} · ${owner.handle}`}
-  description="Iván Martínez (acpdk): más de 20 años en automoción, del taller a la tecnología. Ahora mismo, centrado en adkos, un sistema operativo en Rust escrito con IA."
+  description="Iván Martínez (acpdk): más de 20 años en automoción, del taller a la tecnología. Ahora mismo, centrado en adkos, su sistema operativo hobby y open source en Rust, escrito con IA."
 >
   <section class="wrap hero" aria-labelledby="h-hero">
     <p class="kicker">
@@ -32,18 +32,20 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
       <p class="eyebrow"><span class="mono">01</span>Ahora mismo</p>
       <div class="now panel">
         <div class="now-text">
-          <h2 id="h-now" class="h2">Estoy centrado en <em>adkos</em>.</h2>
+          <h2 id="h-now" class="h2">Estoy centrado en <em>adkos</em>, mi proyecto hobby.</h2>
           <p class="sec-lead">
-            El sistema operativo que soñaba de niño. Un SO hobby escrito en Rust, con el código generado casi por completo
-            por IA bajo mi dirección. No tecleo cada línea: dirijo, decido qué sale y quién lo revisa.
+            El sistema operativo que soñaba de niño, escrito en Rust, con el código generado casi
+            por completo por IA bajo mi dirección. No tecleo cada línea: dirijo, decido qué sale y quién lo revisa.
           </p>
           <p class="note">
-            Es un experimento para ver hasta dónde llega una IA con una persona al mando, y la misma idea que aplico en el
-            taller: la tecnología manda cuando alguien que conoce el oficio la dirige. Sin anuncios y sin nada que vender.
+            Es <b>open source</b> y un experimento para ver hasta dónde llega una IA con una persona al mando. Lo hago por
+            gusto, sin anuncios y sin nada que vender. Si te interesa, puedes colaborar: leer el código, probarlo, abrir
+            issues o mandar cambios. Y si quieres apoyarlo, puedes hacerlo con una aportación en GitHub Sponsors.
           </p>
           <div class="links-inline">
             <a class="link" href={adkos.url} rel="noopener">adkos.dev<Icon name="arrow" /></a>
-            <a class="link" href={adkos.repo} rel="noopener">Código en GitHub<Icon name="arrow" /></a>
+            <a class="link" href={adkos.repo} rel="noopener">Colabora en GitHub<Icon name="arrow" /></a>
+            <a class="link" href={adkos.sponsors} rel="noopener">Apóyalo<Icon name="arrow" /></a>
             <a class="link" href={adkos.x} rel="noopener">@adkosdev en X<Icon name="arrow" /></a>
           </div>
         </div>
@@ -85,8 +87,7 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
       <p class="eyebrow"><span class="mono">03</span>Qué busco</p>
       <h2 id="h-next" class="h2">Liderar la digitalización <em>del motor.</em></h2>
       <p class="sec-lead next-lead">
-        Busco liderar equipos o proyectos de digitalización en automoción, flotas o posventa. Mientras tanto, escribo de
-        motor en <a href="https://acpdk.com" rel="noopener">acpdk.com</a> y hago apps gratis para todo el mundo.
+        Busco liderar equipos o proyectos de digitalización en automoción, flotas o posventa.
       </p>
       <ul class="topics" aria-label="Aptitudes principales">
         {skills.map((skill) => <li class="chip">{skill}</li>)}
