@@ -11,9 +11,9 @@ import { owner, site } from "#src/app/site.ts";
 
     <h2>Titular</h2>
     <p>
-      Esta página es de {owner.name} ({owner.handle}), el mismo titular que <a href="https://acpdk.com">acpdk.com</a>.
-      Sus datos completos de identificación, según el artículo 10 de la Ley 34/2002 (LSSI), están en el
-      <a href={site.legalNotice}>aviso legal de acpdk.com</a>.
+      Esta web es la página personal de {owner.name} ({owner.handle}). Es una presentación sin actividad comercial: no
+      vende nada, no tiene publicidad y no presta servicios. Para cualquier cuestión, escribe a
+      <a href={`mailto:${owner.email}`}>{owner.email}</a>.
     </p>
 
     <h2>Datos personales</h2>
@@ -27,8 +27,7 @@ import { owner, site } from "#src/app/site.ts";
       Si me escribes a <a href={`mailto:${owner.email}`}>{owner.email}</a>, uso tu mensaje solo para responderte. Puedes
       ejercer los derechos de acceso, rectificación, supresión y los demás del RGPD escribiendo a esa misma dirección, y
       reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a> si crees que no se
-      respetan. La <a href={site.privacyPolicy}>política de privacidad de acpdk.com</a> explica tus derechos con más
-      detalle.
+      respetan.
     </p>
 
     <h2>Cookies</h2>
@@ -36,7 +35,7 @@ import { owner, site } from "#src/app/site.ts";
 
     <h2>Enlaces</h2>
     <p>
-      Los enlaces a otras webs (LinkedIn, GitHub, Patreon, X, adkos.dev o acpdk.com) llevan a servicios con sus propias
+      Los enlaces a otras webs (LinkedIn, GitHub, X o adkos.dev) llevan a servicios con sus propias
       condiciones y políticas de privacidad.
     </p>
 

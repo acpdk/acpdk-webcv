@@ -42,7 +42,8 @@ h1 em {
   text-wrap: pretty;
 }
 
-.lead b {
+.lead b,
+.note b {
   color: var(--acp-text);
   font-weight: var(--acp-fw-medium);
 }
