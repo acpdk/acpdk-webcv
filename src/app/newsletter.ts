@@ -46,6 +46,10 @@ export const results = {
   invalid: { title: "Ese correo no parece válido", text: "Revisa la @ y el dominio y vuelve a probar." },
   consent: { title: "Falta tu permiso", text: "Marca la casilla para aceptar el aviso legal y privacidad." },
   limited: { title: "Demasiados intentos seguidos", text: "Prueba otra vez en un rato." },
+  busy: {
+    title: "Hoy no puedo enviar más",
+    text: "Se ha llegado al máximo de correos de confirmación de hoy. Prueba mañana, o escríbeme y te apunto yo.",
+  },
   bot: {
     title: "No hemos podido comprobar que eres una persona",
     text: "Vuelve a la portada, espera a que aparezca la verificación y prueba otra vez. Si usas un bloqueador, deja pasar challenges.cloudflare.com.",
