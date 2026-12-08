@@ -1,0 +1,57 @@
+---
+// Marco común de las páginas de la newsletter (confirmar, baja y estado).
+import Layout from "#src/app/Layout.astro";
+import { site } from "#src/app/site.ts";
+
+interface Props {
+  title: string;
+  lead: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<Layout title={`${title} · ${site.name}`} description={lead} noindex>
+  <div class="wrap page">
+    <p class="eyebrow"><span class="mono">Newsletter</span>acpdk</p>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+    <slot />
+  </div>
+</Layout>
+
+<style>
+  .page {
+    padding-block: clamp(56px, 10vw, 120px);
+  }
+  h1 {
+    font-size: clamp(var(--acp-fs-xl), 5vw, var(--acp-fs-2xl));
+    font-weight: var(--acp-fw-strong);
+    line-height: var(--acp-lh-tight);
+    letter-spacing: var(--acp-tracking-tight);
+  }
+  .lead {
+    margin-top: var(--acp-space-4);
+    max-width: 56ch;
+    color: var(--acp-text-muted);
+    font-size: var(--acp-fs-md);
+  }
+  .page :global(form),
+  .page :global(.back) {
+    margin-top: var(--acp-space-6);
+  }
+  .page :global(.who) {
+    margin-top: var(--acp-space-4);
+    font-size: var(--acp-fs-sm);
+    color: var(--acp-text-muted);
+  }
+  .page :global(.who b) {
+    color: var(--acp-text);
+    font-weight: var(--acp-fw-medium);
+  }
+  .page :global(button) {
+    font: inherit;
+    font-weight: var(--acp-fw-medium);
+    cursor: pointer;
+  }
+</style>

@@ -1,0 +1,4 @@
+# Rutas del acpdk.com anterior que pueden seguir enlazadas desde fuera.
+/es/newsletter/ /#newsletter 301
+/es/legal/* /aviso-legal/ 301
+/es/ / 301

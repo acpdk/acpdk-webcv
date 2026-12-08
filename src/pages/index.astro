@@ -1,8 +1,10 @@
 ---
 import "#src/app/styles/home.css";
 import Icon from "#src/app/components/Icon.astro";
+import SubscribeForm from "#src/app/components/SubscribeForm.astro";
 import { adkosFacts, adkosStatus, experience, skills, stats } from "#src/app/cv.ts";
 import Layout from "#src/app/Layout.astro";
+import { newsletter } from "#src/app/newsletter.ts";
 import { adkos, owner, site, socials } from "#src/app/site.ts";
 ---
 
@@ -95,9 +97,20 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
     </div>
   </section>
 
+  <section id="newsletter" class="section" aria-labelledby="h-newsletter">
+    <div class="wrap news">
+      <div>
+        <p class="eyebrow"><span class="mono">04</span>Newsletter</p>
+        <h2 id="h-newsletter" class="h2">{newsletter.name}</h2>
+        <p class="sec-lead next-lead">{newsletter.pitch}</p>
+      </div>
+      <SubscribeForm id="nl" />
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="h-links">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">04</span>Dónde encontrarme</p>
+      <p class="eyebrow"><span class="mono">05</span>Dónde encontrarme</p>
       <h2 id="h-links" class="h2">Enlaces</h2>
       <ul class="socials">
         {
