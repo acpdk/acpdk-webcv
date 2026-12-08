@@ -1,0 +1,14 @@
+---
+import NewsletterPage from "#src/app/components/NewsletterPage.astro";
+import { newsletter, type Result, results } from "#src/app/newsletter.ts";
+
+export function getStaticPaths() {
+  return Object.keys(results).map((result) => ({ params: { result } }));
+}
+
+const { title, text } = results[Astro.params.result as Result];
+---
+
+<NewsletterPage title={title} lead={text}>
+  <p class="back"><a class="btn btn-secondary" href="/">{newsletter.back}</a></p>
+</NewsletterPage>

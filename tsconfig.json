@@ -6,5 +6,5 @@
     "types": ["node"]
   },
   "include": [".astro/types.d.ts", "src", "scripts", "astro.config.ts"],
-  "exclude": ["dist"]
+  "exclude": ["dist", "worker"]
 }

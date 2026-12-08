@@ -42,7 +42,8 @@ h1 em {
   text-wrap: pretty;
 }
 
-.lead b {
+.lead b,
+.note b {
   color: var(--acp-text);
   font-weight: var(--acp-fw-medium);
 }
@@ -263,4 +264,17 @@ h1 em {
   color: var(--acp-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.news {
+  display: grid;
+  gap: var(--acp-space-6);
+}
+
+@media (min-width: 820px) {
+  .news {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--acp-space-8);
+    align-items: center;
+  }
 }
