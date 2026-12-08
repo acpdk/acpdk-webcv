@@ -1,0 +1,93 @@
+---
+import LegalLayout from "#src/app/components/LegalLayout.astro";
+import { legalPath } from "#src/app/legal.ts";
+
+const sections = [
+  { slug: "que-son", text: "Qué son las cookies" },
+  { slug: "necesarias", text: "Estrictamente necesarias" },
+  { slug: "opcionales", text: "Opcionales" },
+  { slug: "navegador", text: "Cómo borrarlas o bloquearlas" },
+  { slug: "terceros", text: "Cookies de terceros" },
+  { slug: "cambios", text: "Cambios en esta política" },
+];
+const summary = [
+  { title: "Sin cookies propias", text: "Esta web no guarda nada en tu navegador: ni cookies ni almacenamiento local." },
+  { title: "Sin rastreo", text: "No hay analítica, publicidad ni botones de redes sociales. Nadie te sigue por internet desde aquí." },
+  { title: "Solo seguridad", text: "Cloudflare puede usar alguna cookie técnica para distinguir personas de bots. Está exenta de consentimiento." },
+  { title: "Por eso no hay aviso", text: "Como no hay nada opcional, no te pregunto nada al entrar." },
+];
+---
+
+<LegalLayout
+  title="Política de cookies"
+  description="Qué guarda acpdk.com en tu navegador, para qué y durante cuánto tiempo."
+  intro="Qué guarda esta web en tu navegador, para qué y cuánto tiempo. Cumple el artículo 22.2 de la LSSI y la guía sobre cookies de la Agencia Española de Protección de Datos."
+  summary={summary}
+  sections={sections}
+>
+  <h2 id="que-son">Qué son las cookies</h2>
+  <p>
+    Las cookies son pequeños ficheros que una web guarda en tu navegador para recordar algo entre una visita y otra. El
+    <b>almacenamiento local</b> (<code>localStorage</code> y <code>sessionStorage</code>) hace algo muy parecido. En esta
+    página uso la palabra «cookies» para todo ello, porque la ley lo trata igual.
+  </p>
+  <p>
+    Hay cookies imprescindibles para que una web funcione, que no necesitan tu permiso, y otras que solo pueden usarse si
+    las aceptas, como las de analítica. Esta web <b>no usa cookies propias de ningún tipo</b>.
+  </p>
+
+  <h2 id="necesarias">Estrictamente necesarias</h2>
+  <p>Sirven para que la web sea segura. Por eso están exentas de consentimiento.</p>
+  <div class="table">
+    <table>
+      <thead><tr><th>Nombre</th><th>Tipo y titular</th><th>Para qué</th><th>Duración</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>__cf_bm</code>, <code>cf_clearance</code></td>
+          <td>Cookies de Cloudflare</td>
+          <td>Distinguir personas de bots cuando Cloudflare detecta tráfico sospechoso. Solo aparecen en ese caso</td>
+          <td>De 30 minutos a unas horas</td>
+        </tr>
+        <tr>
+          <td>Turnstile</td>
+          <td>Cloudflare, en su propio dominio (challenges.cloudflare.com)</td>
+          <td>Comprobar que el formulario de la newsletter lo envía una persona. Solo se carga en la portada, junto al formulario</td>
+          <td>La de la comprobación</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Esta web no recuerda nada más de ti: ni tu tema claro u oscuro (lo decide tu sistema) ni lo que lees.</p>
+
+  <h2 id="opcionales">Opcionales</h2>
+  <p>
+    Ninguna. No uso analítica, publicidad, vídeos incrustados ni botones de redes sociales. Por eso esta web no te muestra
+    un aviso de cookies: no hay nada que aceptar ni rechazar.
+  </p>
+
+  <h2 id="navegador">Cómo borrarlas o bloquearlas</h2>
+  <p>
+    Todos los navegadores te dejan ver, borrar y bloquear cookies. Por ejemplo, en
+    <a href="https://support.google.com/chrome/answer/95647" rel="noopener">Chrome</a>,
+    <a href="https://support.mozilla.org/es/kb/Borrar%20cookies" rel="noopener">Firefox</a>,
+    <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" rel="noopener">Safari</a> y
+    <a href="https://support.microsoft.com/es-es/microsoft-edge" rel="noopener">Edge</a>. Si bloqueas las de Cloudflare, la
+    web se sigue leyendo igual, aunque la comprobación anti-bots puede pedirte un paso más al suscribirte.
+  </p>
+
+  <h2 id="terceros">Cookies de terceros</h2>
+  <p>
+    Las de seguridad son de <b>Cloudflare, Inc.</b>, que aloja la web y trata esos datos como encargado mío
+    (<a href="https://www.cloudflare.com/cookie-policy/" rel="noopener">su política de cookies</a> y
+    <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">la de Turnstile</a>). Algunos de estos
+    datos pueden tratarse en Estados Unidos, con las garantías que explica la
+    <a href={legalPath("privacy")}>política de privacidad</a>.
+  </p>
+  <p>Los enlaces a LinkedIn, GitHub o adkos.dev no cargan nada hasta que los pulsas; al hacerlo, se aplican sus propias políticas.</p>
+
+  <h2 id="cambios">Cambios en esta política</h2>
+  <p>
+    Si añado algún servicio que use cookies, lo añadiré aquí antes de activarlo y, si no es imprescindible, te pediré
+    permiso antes de usarlo. La fecha de arriba te dice cuándo cambió por última vez.
+  </p>
+</LegalLayout>

@@ -4,6 +4,7 @@
 // build con PUBLIC_TURNSTILE_SITEKEY; sin ella el widget no se pinta y el Worker rechaza las altas.
 import { PUBLIC_TURNSTILE_SITEKEY as sitekey } from "astro:env/client";
 import Icon from "#src/app/components/Icon.astro";
+import { legalPath } from "#src/app/legal.ts";
 import { TURNSTILE_ACTION, newsletter as t } from "#src/app/newsletter.ts";
 
 interface Props {
@@ -25,7 +26,7 @@ const { id } = Astro.props;
   {sitekey !== "" && <div class="cf-turnstile" data-sitekey={sitekey} data-action={TURNSTILE_ACTION} data-language="es" data-size="flexible"></div>}
   <div class="consent">
     <input id={`${id}-consent`} type="checkbox" name="acepto" value="si" required />
-    <label for={`${id}-consent`}>He leído el <a href="/aviso-legal/">aviso legal y privacidad</a> y quiero recibir la newsletter.</label>
+    <label for={`${id}-consent`}>He leído la <a href={legalPath("privacy")}>política de privacidad</a> y quiero recibir la newsletter.</label>
   </div>
   <p class="hint" id={`${id}-hint`}>{t.hint}</p>
   <details class="info">
