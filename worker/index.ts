@@ -2,7 +2,9 @@
 // Hace lo mismo que la API de web-acpdk (api/handlers.ts) pero sin base de datos: Resend guarda los
 // contactos y los enlaces van firmados con HMAC. Los tokens son los mismos que los de web-acpdk, así
 // que los enlaces de baja de los correos ya enviados siguen funcionando si UNSUBSCRIBE_SECRET no cambia.
+
 import { NEWSLETTER, type Result, resultPath, TURNSTILE_ACTION } from "../src/app/newsletter.ts";
+import { owner } from "../src/app/site.ts";
 import { confirmMail, welcomeMail } from "./mail.ts";
 
 interface Env {
@@ -256,7 +258,7 @@ async function subscribe(request: Request, env: Env, c: Config): Promise<Respons
     return go(c.site, "busy");
   }
   const url = `${c.site}${NEWSLETTER}/confirmar/?${linkQuery(email, await confirmToken(email, c.secret))}`;
-  const sent = await c.resend.send({ from: c.from, to: [email], ...confirmMail(c.site, url) });
+  const sent = await c.resend.send({ from: c.from, reply_to: owner.email, to: [email], ...confirmMail(c.site, url) });
   return go(c.site, sent ? "pending" : "error");
 }
 
@@ -275,6 +277,7 @@ async function confirm(request: Request, c: Config): Promise<Response> {
   await c.resend.send(
     {
       from: c.from,
+      reply_to: owner.email,
       to: [email],
       ...welcomeMail(c.site, `${c.site}${NEWSLETTER}/baja/?${query}`),
       headers: {

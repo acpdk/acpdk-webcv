@@ -4,7 +4,7 @@ export const owner = {
   name: "Iván Martínez",
   handle: "acpdk",
   role: "Consultor tecnológico en automoción",
-  email: "acpdk@pm.me",
+  email: "hola@acpdk.com",
 };
 
 export const site = {
