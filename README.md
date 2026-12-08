@@ -1,6 +1,6 @@
 # acpdk-webcv
 
-Landing minimalista de Iván Martínez (acpdk), a modo de resumen o CV: una presentación breve, en qué está centrado ahora ([adkos](https://adkos.dev/es/)) y enlaces a sus redes. Es una alternativa de una sola página a [acpdk.com](https://acpdk.com) y mantiene su diseño.
+Landing minimalista de Iván Martínez (acpdk), a modo de resumen o CV: una presentación breve, su trayectoria en automoción, en qué está centrado ahora ([adkos](https://adkos.dev/es/)) y enlaces a sus redes. Es una alternativa de una sola página a [acpdk.com](https://acpdk.com) y mantiene su diseño.
 
 ## Qué hay
 
