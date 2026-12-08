@@ -1,0 +1,26 @@
+{
+  "name": "acpdk-webcv",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@12.19.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/verify-dist.ts",
+    "preview": "astro preview",
+    "check": "biome ci && astro check"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@biomejs/biome": "2.6.6",
+    "@types/node": "26.6.6",
+    "astro": "7.4.11",
+    "typescript": "5.9.3"
+  }
+}

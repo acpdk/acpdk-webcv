@@ -1,0 +1,31 @@
+---
+// Símbolo de acpdk: la A cuya barra es la aguja de un cuentarrevoluciones.
+// La A toma currentColor y la aguja el acento; los cortes son transparentes.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const id = `mk${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg class:list={["mark", className]} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id={`${id}c`}><rect width="64" height="56"></rect></clipPath>
+    <mask id={`${id}a`}>
+      <rect width="64" height="64" fill="#fff"></rect>
+      <g class="needle"><path d="M19.22 42.45 61.81 26.45 61.19 24.55 17.31 36.55Z" stroke="#000" stroke-width="4.4" stroke-linejoin="round"></path>
+        <circle cx="18.26" cy="39.5" r="7.8"></circle></g>
+    </mask>
+    <mask id={`${id}n`}>
+      <rect width="64" height="64" fill="#fff"></rect>
+      <circle cx="18.26" cy="39.5" r="1.8"></circle>
+    </mask>
+  </defs>
+  <g mask={`url(#${id}a)`}>
+    <path clip-path={`url(#${id}c)`} d="M7 66 32 5 57 66" fill="none" stroke="currentColor" stroke-width="9.5" stroke-miterlimit="10"></path>
+  </g>
+  <g class="needle" mask={`url(#${id}n)`} fill="var(--acp-accent)">
+    <path d="M19.22 42.45 61.81 26.45 61.19 24.55 17.31 36.55Z"></path>
+    <circle cx="18.26" cy="39.5" r="5.6"></circle>
+  </g>
+</svg>

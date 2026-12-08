@@ -1,0 +1,83 @@
+---
+import "#src/app/styles/tokens.css";
+import "#src/app/styles/base.css";
+import Mark from "#src/app/components/Mark.astro";
+import { owner, site } from "#src/app/site.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
+    <meta name="theme-color" content={site.themeColor.light} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={site.themeColor.dark} media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <header class="wrap top">
+      <a href="/" class="wordmark" aria-label={`${site.name}, inicio`}>
+        <Mark />
+        <span><b>{site.name}</b> <span class="wm-desc">{site.claim}</span></span>
+      </a>
+      <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/acpdk" rel="me noopener">LinkedIn</a>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="wrap foot">
+      <p>© {year} {site.name} · {owner.name}</p>
+      <p>Sin cookies ni rastreo · <a href="/aviso-legal/">Aviso legal y privacidad</a></p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--acp-space-4);
+    padding-block: var(--acp-space-5);
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--acp-space-2) var(--acp-space-5);
+    padding-block: var(--acp-space-6);
+    border-top: 1px solid var(--acp-line);
+    font-size: var(--acp-fs-sm);
+    color: var(--acp-text-muted);
+  }
+  .foot a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .foot a:hover {
+    color: var(--acp-text);
+  }
+</style>
