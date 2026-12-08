@@ -20,11 +20,12 @@ export const adkos = {
   sponsors: "https://github.com/sponsors/adkosdev",
 };
 
-export type SocialIcon = "linkedin" | "github" | "newsletter" | "mail";
+export type SocialIcon = "linkedin" | "github" | "adkos" | "newsletter" | "mail";
 
 export const socials: { name: string; label: string; href: string; icon: SocialIcon; me: boolean }[] = [
   { name: "LinkedIn", label: "in/acpdk", href: "https://www.linkedin.com/in/acpdk", icon: "linkedin", me: true },
   { name: "GitHub", label: "@acpdk", href: "https://github.com/acpdk", icon: "github", me: true },
+  { name: "adkos", label: "adkos.dev", href: adkos.url, icon: "adkos", me: false },
   { name: "Newsletter", label: "Un correo al día", href: "#newsletter", icon: "newsletter", me: false },
   { name: "Correo", label: owner.email, href: `mailto:${owner.email}`, icon: "mail", me: false },
 ];

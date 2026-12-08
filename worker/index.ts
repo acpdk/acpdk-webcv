@@ -2,12 +2,15 @@
 // Hace lo mismo que la API de web-acpdk (api/handlers.ts) pero sin base de datos: Resend guarda los
 // contactos y los enlaces van firmados con HMAC. Los tokens son los mismos que los de web-acpdk, así
 // que los enlaces de baja de los correos ya enviados siguen funcionando si UNSUBSCRIBE_SECRET no cambia.
-import { NEWSLETTER, type Result, resultPath } from "../src/app/newsletter.ts";
+import { NEWSLETTER, type Result, resultPath, TURNSTILE_ACTION } from "../src/app/newsletter.ts";
 import { confirmMail, welcomeMail } from "./mail.ts";
 
 interface Env {
   ASSETS: Fetcher;
   SUBSCRIBE_LIMIT?: RateLimit;
+  EMAIL_LIMIT?: RateLimit;
+  TURNSTILE_SECRET_KEY?: string;
+  TURNSTILE_VERIFY_URL?: string;
   RESEND_API_KEY?: string;
   RESEND_SEGMENT_ID?: string;
   UNSUBSCRIBE_SECRET?: string;
@@ -121,6 +124,8 @@ interface Config {
   site: string;
   secret: string;
   segment: string;
+  turnstile: string;
+  verifyUrl: string;
   from: string;
   resend: Resend;
 }
@@ -129,14 +134,19 @@ function config(env: Env, request: Request): Config | null {
   const secret = env.UNSUBSCRIBE_SECRET ?? "";
   const key = env.RESEND_API_KEY ?? "";
   const segment = env.RESEND_SEGMENT_ID ?? "";
-  if (secret === "" || key === "" || segment === "") {
-    console.error("newsletter disabled: set UNSUBSCRIBE_SECRET, RESEND_API_KEY and RESEND_SEGMENT_ID");
+  const turnstile = env.TURNSTILE_SECRET_KEY ?? "";
+  if (secret === "" || key === "" || segment === "" || turnstile === "") {
+    console.error(
+      "newsletter disabled: set UNSUBSCRIBE_SECRET, RESEND_API_KEY, RESEND_SEGMENT_ID and TURNSTILE_SECRET_KEY",
+    );
     return null;
   }
   return {
     site: (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, ""),
     secret,
     segment,
+    turnstile,
+    verifyUrl: env.TURNSTILE_VERIFY_URL || "https://challenges.cloudflare.com/turnstile/v0/siteverify",
     from: env.NEWSLETTER_FROM || "acpdk <newsletter@acpdk.com>",
     resend: new Resend(key, (env.RESEND_BASE_URL || "https://api.resend.com").replace(/\/$/, "")),
   };
@@ -152,6 +162,33 @@ async function form(request: Request): Promise<FormData | null> {
     return new FormData();
   }
   return request.formData();
+}
+
+// Valida el token de Turnstile en el servidor: tiene que ser correcto, de la acción de la newsletter y emitido en
+// el dominio de la web. Si Siteverify falla o no responde, se rechaza (falla cerrado).
+async function human(token: string, ip: string, c: Config): Promise<boolean> {
+  if (token === "" || token.length > 2048) {
+    return false;
+  }
+  try {
+    const response = await fetch(c.verifyUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret: c.turnstile, response: token, remoteip: ip }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) {
+      console.error(`siteverify ${response.status}`);
+      return false;
+    }
+    const result = (await response.json()) as { success?: boolean; action?: string; hostname?: string };
+    return (
+      result.success === true && result.action === TURNSTILE_ACTION && result.hostname === new URL(c.site).hostname
+    );
+  } catch (error) {
+    console.error(`siteverify failed: ${error instanceof Error ? error.message : String(error)}`);
+    return false;
+  }
 }
 
 async function subscribe(request: Request, env: Env, c: Config): Promise<Response> {
@@ -171,6 +208,13 @@ async function subscribe(request: Request, env: Env, c: Config): Promise<Respons
   }
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
   if (env.SUBSCRIBE_LIMIT !== undefined && !(await env.SUBSCRIBE_LIMIT.limit({ key: ip })).success) {
+    return go(c.site, "limited");
+  }
+  if (!(await human(clean(data.get("cf-turnstile-response"), 4096), ip, c))) {
+    return go(c.site, "bot");
+  }
+  // Además del límite por IP, uno por correo: así nadie puede llenar de confirmaciones el buzón de otra persona.
+  if (env.EMAIL_LIMIT !== undefined && !(await env.EMAIL_LIMIT.limit({ key: email })).success) {
     return go(c.site, "limited");
   }
   if (await c.resend.inSegment(email, c.segment)) {
