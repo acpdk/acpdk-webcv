@@ -70,9 +70,9 @@ Secretos del Worker (Cloudflare → Worker → Configuración → Variables y se
 | `RESEND_API_KEY` | Secreto | Clave de la API de Resend |
 | `UNSUBSCRIBE_SECRET` | Secreto | Clave para firmar los enlaces. Usa la misma que antes |
 | `RESEND_SEGMENT_ID` | Secreto | Segmento de Resend de la newsletter |
-| `TURNSTILE_SECRET_KEY` | Secreto | Clave secreta del widget de Turnstile |
+| `TURNSTILE_SECRET` | Secreto | Clave secreta del widget de Turnstile «acpdk.com newsletter» |
 
-Y una variable de build (Workers Builds → Configuración → Build → Variables): `PUBLIC_TURNSTILE_SITEKEY`, la clave pública del mismo widget.
+La clave pública del widget está en `astro.config.ts`. `PUBLIC_TURNSTILE_SITEKEY` la sustituye en local, por ejemplo con la de pruebas. Los topes diarios se guardan en el KV `LIMITS`, ya enlazado en `wrangler.jsonc`.
 
 `SITE_URL` y `NEWSLETTER_FROM` están en `wrangler.jsonc`. El remitente tiene que ser de un dominio verificado en Resend.
 
@@ -82,12 +82,12 @@ Antes de llamar a Resend, cada alta pasa por estos filtros, en orden:
 
 1. Origen: solo se aceptan envíos desde la propia web.
 2. Honeypot: un campo oculto que solo rellenan los bots.
-3. Límite por IP: 5 intentos por minuto.
+3. Límite por IP: 2 intentos por minuto.
 4. Cloudflare Turnstile, validado en el servidor con Siteverify. El token tiene que ser válido, de la acción `newsletter` y del dominio de `SITE_URL`. Si Siteverify no responde, se rechaza.
-5. Límite por correo: una confirmación por minuto a la misma dirección.
+5. Topes diarios en KV: como mucho una confirmación al día por correo (guardado como HMAC, nunca en claro) y `DAILY_CONFIRM_LIMIT` (20) al día en total, para no agotar el cupo de Resend que comparten otras webs.
 6. Doble opt-in: nadie entra en la lista sin confirmar desde su buzón.
 
-Sin `TURNSTILE_SECRET_KEY`, el Worker rechaza todas las altas.
+Sin `TURNSTILE_SECRET` o sin el KV, el Worker rechaza todas las altas.
 
 Para probarlo en local, crea `.dev.vars` con esas variables (no se sube al repo) y ejecuta `pnpm build && npx wrangler dev`. Con las [claves de prueba de Turnstile](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) no hace falta un widget real. `RESEND_BASE_URL` y `TURNSTILE_VERIFY_URL` permiten apuntar a servidores simulados.
 
