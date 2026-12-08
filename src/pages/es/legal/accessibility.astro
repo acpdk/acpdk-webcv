@@ -1,0 +1,69 @@
+---
+import LegalLayout from "#src/app/components/LegalLayout.astro";
+import { owner } from "#src/app/site.ts";
+
+const mail = `mailto:${owner.email}`;
+const sections = [
+  { slug: "norma", text: "Norma" },
+  { slug: "situacion", text: "Situación" },
+  { slug: "hecho", text: "Qué se ha hecho" },
+  { slug: "limitaciones", text: "Limitaciones conocidas" },
+  { slug: "barrera", text: "Comunicar una barrera" },
+  { slug: "reclamacion", text: "Procedimiento de reclamación" },
+];
+const summary = [
+  { title: "Objetivo", text: "Cumplir las pautas WCAG 2.2 en el nivel AA, la referencia europea de accesibilidad." },
+  { title: "Diseño sencillo", text: "Una sola página, sin JavaScript propio, que respeta tus preferencias de color y movimiento." },
+  { title: "Dime si algo falla", text: `Escríbeme a ${owner.email} y te contesto en 10 días hábiles como máximo.` },
+];
+---
+
+<LegalLayout
+  title="Declaración de accesibilidad"
+  description="El nivel de accesibilidad de acpdk.com, las limitaciones conocidas y cómo comunicar una barrera."
+  intro="Quiero que todas las personas puedan usar esta web, también quienes navegan con teclado, lector de pantalla o ampliación."
+  summary={summary}
+  sections={sections}
+>
+  <h2 id="norma">Norma</h2>
+  <p>
+    Aspiro a cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 en el nivel AA, que son la referencia de la
+    norma europea EN 301 549, la Ley Europea de Accesibilidad (Directiva (UE) 2019/882) y la Ley 11/2023.
+  </p>
+
+  <h2 id="situacion">Situación</h2>
+  <p>
+    Esta web es <b>parcialmente conforme</b>: cumple la mayoría de requisitos, pero todavía no se ha hecho una auditoría
+    manual completa.
+  </p>
+
+  <h2 id="hecho">Qué se ha hecho</h2>
+  <ul>
+    <li>Se puede usar entera con teclado, con el foco siempre visible.</li>
+    <li>Funciona con lectores de pantalla: estructura de títulos, nombres claros en enlaces y botones, y formularios con etiquetas.</li>
+    <li>Los colores cumplen el contraste mínimo y la web respeta tu preferencia de modo claro u oscuro.</li>
+    <li>Si tu sistema pide reducir el movimiento, se desactivan las animaciones.</li>
+    <li>Se puede ampliar hasta el 400 % sin perder contenido.</li>
+    <li>No hay JavaScript propio: todo el contenido está en el HTML.</li>
+  </ul>
+
+  <h2 id="limitaciones">Limitaciones conocidas</h2>
+  <ul>
+    <li>
+      La comprobación anti-bots del formulario de la newsletter (Cloudflare Turnstile) viene de Cloudflare y necesita
+      JavaScript; su accesibilidad depende de Cloudflare. Si no puedes completarla, escríbeme y te apunto a mano.
+    </li>
+  </ul>
+
+  <h2 id="barrera">Comunicar una barrera</h2>
+  <p>
+    Si encuentras algo que no puedes usar, escríbeme a <a href={mail}>{owner.email}</a> indicando la página y el problema. Te
+    respondo en un plazo máximo de 10 días hábiles y, si lo necesitas, te doy la información en otro formato.
+  </p>
+
+  <h2 id="reclamacion">Procedimiento de reclamación</h2>
+  <p>
+    Si no estás satisfecho con la respuesta, puedes dirigirte a la autoridad de vigilancia del mercado en materia de
+    accesibilidad de tu comunidad autónoma o país.
+  </p>
+</LegalLayout>

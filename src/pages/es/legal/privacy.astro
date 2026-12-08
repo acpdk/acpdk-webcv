@@ -1,0 +1,214 @@
+---
+import LegalLayout from "#src/app/components/LegalLayout.astro";
+import { holder, legalPath, supervisoryAuthority } from "#src/app/legal.ts";
+import { owner } from "#src/app/site.ts";
+
+const mail = `mailto:${owner.email}`;
+const sections = [
+  { slug: "responsable", text: "Quién es el responsable" },
+  { slug: "finalidades", text: "Qué datos trato y para qué" },
+  { slug: "plazos", text: "Cuánto tiempo los guardo" },
+  { slug: "destinatarios", text: "Quién más los ve" },
+  { slug: "transferencias", text: "Datos fuera de la Unión Europea" },
+  { slug: "derechos", text: "Tus derechos" },
+  { slug: "seguridad", text: "Cómo los protejo" },
+  { slug: "menores", text: "Menores de edad" },
+  { slug: "perfiles", text: "Perfiles y decisiones automáticas" },
+  { slug: "cambios", text: "Cambios en esta política" },
+];
+const summary = [
+  { title: "Lo mínimo", text: "Solo pido lo que necesito para cada cosa. Leer la web no requiere darme ningún dato." },
+  { title: "Nada se vende", text: "No vendo, alquilo ni cedo tus datos a marcas. Solo los ven los proveedores que hacen funcionar la web." },
+  { title: "Tú decides", text: "La newsletter funciona con tu consentimiento, y puedes retirarlo cuando quieras." },
+  { title: "Fácil de borrar", text: `Te das de baja con un clic, y cualquier otro derecho lo ejerces con un correo a ${owner.email}.` },
+];
+---
+
+<LegalLayout
+  title="Política de privacidad"
+  description="Qué datos personales trato en acpdk.com, para qué, durante cuánto tiempo, con quién los comparto y cómo ejercer tus derechos."
+  intro="Tus datos son tuyos. Aquí te cuento, sin letra pequeña, qué hago con ellos cuando visitas la web, te suscribes a la newsletter o me escribes."
+  summary={summary}
+  sections={sections}
+>
+  <h2 id="responsable">Quién es el responsable</h2>
+  <p>
+    El responsable de tus datos soy yo, {holder.legalName} ({owner.handle}), como persona física. Eso significa que decido
+    para qué se usan y respondo de ello. Mi NIF y domicilio están en el <a href={legalPath("notice")}>aviso legal</a>.
+  </p>
+  <p>
+    Para cualquier cuestión sobre tus datos escríbeme a <a href={mail}>{owner.email}</a>. No tengo delegado de protección de
+    datos porque, por el tamaño y el tipo de actividad, la ley no lo exige.
+  </p>
+
+  <h2 id="finalidades">Qué datos trato y para qué</h2>
+  <p>Cada uso tiene su propia base legal, que es el motivo por el que la ley permite tratar los datos.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Enviarte la newsletter</h3>
+      <p>Cuando te suscribes desde el formulario de la portada y confirmas con el enlace que te llega por correo.</p>
+      <dl>
+        <dt>Datos</dt><dd>Tu correo y la fecha en que confirmaste la suscripción.</dd>
+        <dt>Base legal</dt><dd>Tu consentimiento: marcas la casilla y lo confirmas desde tu correo (art. 6.1.a RGPD y art. 21 LSSI).</dd>
+        <dt>¿Obligatorio?</dt><dd>No. Sin tu correo, simplemente no puedo enviártela.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Responder a tus mensajes</h3>
+      <p>Cuando me escribes por correo o por LinkedIn. Esta web no tiene formulario de contacto.</p>
+      <dl>
+        <dt>Datos</dt><dd>Tu nombre, tu correo y lo que me cuentes en el mensaje.</dd>
+        <dt>Base legal</dt><dd>Tu consentimiento al escribirme (art. 6.1.a RGPD).</dd>
+        <dt>¿Obligatorio?</dt><dd>Solo tu correo: sin él no puedo contestarte.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Frenar bots y abusos</h3>
+      <p>Al enviar el formulario de la newsletter, para comprobar que lo envía una persona y no un programa automático.</p>
+      <dl>
+        <dt>Datos</dt><dd>
+          Tu dirección IP y datos técnicos del navegador, que analiza Cloudflare Turnstile. Para limitar los correos de
+          confirmación guardo una huella irreversible de tu correo (un HMAC), nunca el correo en claro, durante 24 horas.
+        </dd>
+        <dt>Base legal</dt><dd>Interés legítimo en evitar el abuso del formulario y de los envíos de correo (art. 6.1.f RGPD).</dd>
+        <dt>¿Obligatorio?</dt><dd>Sí, para suscribirte: sin esa comprobación no se envía el correo de confirmación.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Mantener la web segura</h3>
+      <p>Lo imprescindible para servir la web y que llegue a tu navegador.</p>
+      <dl>
+        <dt>Datos</dt><dd>Tu dirección IP y datos técnicos de la conexión, que ve Cloudflare al servir cada página.</dd>
+        <dt>Base legal</dt><dd>Interés legítimo en que la web funcione y sea segura (art. 6.1.f RGPD).</dd>
+        <dt>¿Obligatorio?</dt><dd>Sí: sin esos datos técnicos la web no puede llegar a tu navegador.</dd>
+      </dl>
+    </div>
+  </div>
+  <p>
+    No uso analítica, publicidad ni botones de redes sociales que te rastreen. Nunca te pediré datos especialmente sensibles
+    (salud, ideología, religión…). Si me los envías por tu cuenta, los borraré.
+  </p>
+
+  <h2 id="plazos">Cuánto tiempo los guardo</h2>
+  <div class="table">
+    <table>
+      <thead><tr><th>Dato</th><th>Cuánto tiempo</th></tr></thead>
+      <tbody>
+        <tr><td>Suscripción confirmada</td><td>Hasta que te des de baja. En ese momento se borra de la lista de Resend</td></tr>
+        <tr><td>Altas sin confirmar</td><td>No se guardan: si no pulsas el enlace, tu correo no entra en la lista</td></tr>
+        <tr><td>Huella del correo para limitar envíos</td><td>24 horas</td></tr>
+        <tr><td>Registro de los correos enviados</td><td>El que conserva Resend para operar su servicio, según sus plazos</td></tr>
+        <tr><td>Mensajes que me escribes</td><td>12 meses desde la última respuesta</td></tr>
+        <tr><td>Registros técnicos de Cloudflare</td><td>Unos días, como máximo 7</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="destinatarios">Quién más los ve</h2>
+  <p>
+    No cedo tus datos a nadie, salvo que una ley me obligue (por ejemplo, un requerimiento judicial). Para que la web
+    funcione me apoyo en estos proveedores, que acceden a los datos solo para prestarme su servicio, siguiendo mis
+    instrucciones y con un contrato que les obliga a protegerlos (encargados del tratamiento):
+  </p>
+  <div class="table">
+    <table>
+      <thead><tr><th>Proveedor</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Cloudflare, Inc.</td>
+          <td>
+            Aloja y sirve la web, ejecuta el formulario de la newsletter y comprueba con Turnstile que no lo envía un bot.
+            Ve tu IP y la página que pides
+          </td>
+        </tr>
+        <tr>
+          <td>Resend, Inc.</td>
+          <td>
+            Enviar los correos: confirmación y bienvenida desde {holder.newsletterEmail} y cada edición de la newsletter.
+            Guarda la lista de suscriptores confirmados
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Para mejorar su detección de bots, Cloudflare también usa por su cuenta parte de los datos de Turnstile, según la
+    <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">política de privacidad de Turnstile</a>.
+  </p>
+
+  <h2 id="transferencias">Datos fuera de la Unión Europea</h2>
+  <p>
+    Cloudflare y Resend son empresas estadounidenses y pueden tratar algunos datos en Estados Unidos. Eso es una
+    transferencia internacional, y solo está permitida con garantías: el Marco de Privacidad de Datos UE-EE. UU. para las
+    empresas adheridas y, en todo caso, las cláusulas contractuales tipo aprobadas por la Comisión Europea, que forman parte
+    de sus contratos.
+  </p>
+
+  <h2 id="derechos">Tus derechos</h2>
+  <p>Puedes pedirme, gratis y cuando quieras:</p>
+  <div class="table">
+    <table>
+      <thead><tr><th>Derecho</th><th>Qué significa</th></tr></thead>
+      <tbody>
+        <tr><td>Acceso</td><td>Saber si tengo datos tuyos y recibir una copia</td></tr>
+        <tr><td>Rectificación</td><td>Corregir los que estén mal o incompletos</td></tr>
+        <tr><td>Supresión</td><td>Que los borre, cuando ya no hagan falta o retires tu consentimiento</td></tr>
+        <tr><td>Oposición</td><td>Que deje de usarlos para algo concreto</td></tr>
+        <tr><td>Limitación</td><td>Que los conserve sin usarlos mientras se resuelve una reclamación tuya</td></tr>
+        <tr><td>Portabilidad</td><td>Recibirlos en un formato que puedas llevar a otro servicio</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Cómo ejercerlos:</p>
+  <ul>
+    <li><b>Newsletter:</b> el enlace de baja que va al final de cada correo. Es inmediato y borra tu correo de la lista.</li>
+    <li>
+      <b>Todo lo demás:</b> un correo a <a href={mail}>{owner.email}</a> contándome qué quieres. Si tengo dudas razonables
+      sobre tu identidad, puedo pedirte que lo confirmes desde el correo con el que te suscribiste.
+    </li>
+  </ul>
+  <p>
+    Te contestaré en un mes como máximo; si el caso es complejo, ese plazo puede ampliarse dos meses más y te avisaré.
+    Retirar tu consentimiento no afecta a lo que se hizo legalmente antes.
+  </p>
+  <p>
+    Si no estás conforme, puedes reclamar ante la <a href={supervisoryAuthority.url} rel="noopener">{supervisoryAuthority.name}</a>.
+    Te agradecería que antes me escribieras, para intentar solucionarlo.
+  </p>
+
+  <h2 id="seguridad">Cómo los protejo</h2>
+  <ul>
+    <li>
+      Toda la web funciona con conexión cifrada (HTTPS) y una política de seguridad estricta: no carga scripts ni recursos de
+      terceros, salvo el de Turnstile en la portada, junto al formulario.
+    </li>
+    <li>No hay servidor propio ni base de datos: la web son páginas estáticas que sirve Cloudflare.</li>
+    <li>Los enlaces de confirmación y de baja van firmados, para que nadie pueda apuntar o dar de baja a otra persona.</li>
+    <li>El formulario limita los intentos por IP y los correos de confirmación por dirección y por día.</li>
+    <li>Las claves de los servicios están guardadas como secretos cifrados y el acceso a las cuentas está restringido a mí.</li>
+  </ul>
+  <p>
+    Si hubiera una brecha de seguridad que afectara a tus datos, la comunicaría a la AEPD en 72 horas y, si supone un
+    riesgo para ti, también a ti.
+  </p>
+
+  <h2 id="menores">Menores de edad</h2>
+  <p>
+    La newsletter no está pensada para menores de 14 años, que es la edad a partir de la cual la ley española permite dar
+    el consentimiento por uno mismo. Si descubro que me ha llegado el correo de un menor de 14 años sin permiso de su padre,
+    madre o tutor, lo borraré.
+  </p>
+
+  <h2 id="perfiles">Perfiles y decisiones automáticas</h2>
+  <p>
+    No hago perfiles con tus datos ni tomo decisiones automáticas que te afecten. Todos los suscriptores reciben la misma
+    newsletter. La comprobación de Turnstile solo decide si el formulario se envía; si te bloquea por error, escríbeme y te
+    apunto a mano.
+  </p>
+
+  <h2 id="cambios">Cambios en esta política</h2>
+  <p>
+    Si la cambio, actualizaré la fecha de arriba. Si el cambio es importante y te afecta como suscriptor, te lo contaré en la
+    newsletter antes de que entre en vigor. Si cambia la finalidad para la que diste tu consentimiento, te lo volveré a pedir.
+  </p>
+</LegalLayout>

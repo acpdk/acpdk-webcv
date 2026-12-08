@@ -2,6 +2,7 @@
 import "#src/app/styles/tokens.css";
 import "#src/app/styles/base.css";
 import Mark from "#src/app/components/Mark.astro";
+import { legalPages, legalPath } from "#src/app/legal.ts";
 import { owner, site } from "#src/app/site.ts";
 
 interface Props {
@@ -50,7 +51,11 @@ const year = new Date().getFullYear();
 
     <footer class="wrap foot">
       <p>© {year} {site.name} · {owner.name}</p>
-      <p>Sin cookies ni rastreo · <a href="/aviso-legal/">Aviso legal y privacidad</a></p>
+      <nav aria-label="Textos legales">
+        <ul class="legal-links">
+          {legalPages.map((page) => <li><a href={legalPath(page.slug)}>{page.label}</a></li>)}
+        </ul>
+      </nav>
     </footer>
   </body>
 </html>
@@ -72,6 +77,11 @@ const year = new Date().getFullYear();
     border-top: 1px solid var(--acp-line);
     font-size: var(--acp-fs-sm);
     color: var(--acp-text-muted);
+  }
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--acp-space-1) var(--acp-space-4);
   }
   .foot a {
     text-decoration: underline;

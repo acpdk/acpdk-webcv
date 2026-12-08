@@ -1,0 +1,74 @@
+---
+import LegalLayout from "#src/app/components/LegalLayout.astro";
+import { holder, legalPages, legalPath, supervisoryAuthority } from "#src/app/legal.ts";
+import { owner } from "#src/app/site.ts";
+
+const origin = Astro.site ?? Astro.url;
+const rows = [
+  { label: "Titular", value: holder.legalName },
+  { label: "NIF", value: holder.taxId },
+  { label: "Domicilio", value: holder.address },
+  { label: "Correo", value: owner.email, href: `mailto:${owner.email}` },
+  { label: "Correo de la newsletter", value: holder.newsletterEmail, href: `mailto:${holder.newsletterEmail}` },
+  { label: "Web", value: origin.host, href: origin.origin },
+];
+const sections = [
+  { slug: "titular", text: "Titular de la web" },
+  { slug: "servicio", text: "Qué ofrece esta web" },
+  { slug: "textos-legales", text: "Resto de textos legales" },
+  { slug: "autoridad", text: "Autoridad de control" },
+];
+const summary = [
+  { title: "Quién soy", text: "Iván Martínez, acpdk de apodo. Trabajo por cuenta propia." },
+  { title: "Cómo contactarme", text: `Por correo, en ${owner.email}. Contesto yo, normalmente en uno o dos días laborables.` },
+  { title: "Las reglas", text: "Cómo usar la web, tus datos y las cookies están en sus propias páginas, enlazadas abajo." },
+];
+---
+
+<LegalLayout
+  title="Aviso legal"
+  description="Quién está detrás de acpdk.com y cómo contactarme: los datos que exige la Ley de servicios de la sociedad de la información."
+  intro="Lo que la ley obliga a contar sobre esta web, sin rodeos: quién soy, cómo localizarme y dónde están el resto de reglas del sitio."
+  summary={summary}
+  sections={sections}
+>
+  <h2 id="titular">Titular de la web</h2>
+  <dl>
+    {
+      rows.map((row) => (
+        <>
+          <dt>{row.label}</dt>
+          <dd>{row.href === undefined ? row.value : <a href={row.href}>{row.value}</a>}</dd>
+        </>
+      ))
+    }
+  </dl>
+
+  <h2 id="servicio">Qué ofrece esta web</h2>
+  <p>
+    acpdk.com es la página personal de {owner.name} ({owner.handle}): un resumen de mi trayectoria profesional, los enlaces a
+    mis perfiles, información sobre adkos, el proyecto de código abierto en el que trabajo como hobby, y una newsletter
+    gratuita que solo reciben quienes se suscriben. No vende nada ni tiene publicidad.
+  </p>
+
+  <h2 id="textos-legales">Resto de textos legales</h2>
+  <p>Estas páginas completan el aviso legal:</p>
+  <ul>
+    {
+      legalPages
+        .filter((page) => page.slug !== "notice")
+        .map((page) => (
+          <li>
+            <a href={legalPath(page.slug)}>{page.label}</a>: {page.text}.
+          </li>
+        ))
+    }
+  </ul>
+
+  <h2 id="autoridad">Autoridad de control</h2>
+  <p>
+    Si crees que no he tratado bien tus datos personales, puedes reclamar ante la autoridad de protección de datos. Antes,
+    si quieres, escríbeme y lo intentamos resolver.{" "}
+    <a href={supervisoryAuthority.url} rel="noopener" target="_blank">{supervisoryAuthority.name}</a>.
+  </p>
+</LegalLayout>
