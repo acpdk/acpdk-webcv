@@ -28,4 +28,6 @@ Los colores, tipografías, espaciados y el símbolo vienen de `web-acpdk` (`src/
 
 ## Licencia
 
-Código bajo [MIT](LICENSE). Fuentes bajo SIL Open Font License 1.1 (ver `fonts/LICENSE.txt`).
+Repositorio privado. © 2026 Iván Martínez (acpdk). Todos los derechos reservados: el código, los textos y la marca no se pueden copiar ni reutilizar sin permiso.
+
+Las fuentes de `fonts/` son de sus autores y mantienen su licencia SIL Open Font License 1.1 (ver `fonts/LICENSE.txt`).
