@@ -11,7 +11,7 @@ Landing minimalista de Iván Martínez (acpdk), a modo de resumen o CV: una pres
 | `src/app/Layout.astro` | `<head>`, cabecera y pie comunes |
 | `src/app/components/` | Símbolo de acpdk (`Mark.astro`) e iconos |
 | `src/app/styles/` | Tokens DK y base, copiados de `web-acpdk`, y estilos de la portada |
-| `src/pages/` | Portada, `aviso-legal/` y `404` |
+| `src/pages/` | Portada, textos legales en `es/legal/` y `404` |
 | `public/` | Fuentes, iconos, `robots.txt` y `_headers` (CSP y cabeceras de seguridad) |
 | `scripts/verify-dist.ts` | Comprueba el build: sin scripts ni estilos en línea, enlaces internos y peso |
 | `src/app/newsletter.ts` | Textos de la newsletter, compartidos por las páginas y el Worker |
@@ -46,14 +46,14 @@ La web se publica como un Worker con archivos estáticos. `public/_headers` aña
 |---|---|
 | Comando de build | `pnpm build` |
 | Comando de despliegue | `npx wrangler deploy` |
-| Variable de build | `SITE_ORIGIN` = el dominio final, por ejemplo `https://cv.example.com` |
+| Variable de build | `SITE_ORIGIN`, opcional: el dominio final si no es `https://acpdk.com` |
 
 Cada push a `main` publica la web. Después se añade el dominio en el Worker, en Configuración → Dominios y rutas.
 
 **A mano**, con una sesión de Wrangler iniciada:
 
 ```sh
-SITE_ORIGIN=https://cv.example.com pnpm build
+pnpm build
 npx wrangler deploy
 ```
 

@@ -1,7 +1,7 @@
 import { defineConfig, envField } from "astro/config";
 
 export default defineConfig({
-  site: process.env.SITE_ORIGIN ?? "http://localhost:4321",
+  site: process.env.SITE_ORIGIN ?? "https://acpdk.com",
   output: "static",
   trailingSlash: "always",
   build: { format: "directory", inlineStylesheets: "never" },
