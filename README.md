@@ -1,6 +1,6 @@
 # acpdk-webcv
 
-Landing minimalista de Iván Martínez (acpdk), a modo de resumen o CV: una presentación breve, su trayectoria en automoción, en qué está centrado ahora ([adkos](https://adkos.dev/es/)) y enlaces a sus redes. Es una alternativa de una sola página a [acpdk.com](https://acpdk.com), con su mismo diseño y su mismo stack: Astro genera HTML estático y Cloudflare Workers lo sirve como archivos estáticos, sin código de servidor.
+Landing minimalista de Iván Martínez (acpdk), a modo de resumen o CV: una presentación breve, su trayectoria en automoción, en qué está centrado ahora ([adkos](https://adkos.dev/es/)) y enlaces a sus redes. Se publica en acpdk.com con el diseño y el stack de la web anterior: Astro genera HTML estático y Cloudflare Workers lo sirve. Un Worker pequeño (`worker/`) atiende la suscripción a la newsletter con Resend.
 
 ## Estructura
 
@@ -14,7 +14,11 @@ Landing minimalista de Iván Martínez (acpdk), a modo de resumen o CV: una pres
 | `src/pages/` | Portada, `aviso-legal/` y `404` |
 | `public/` | Fuentes, iconos, `robots.txt` y `_headers` (CSP y cabeceras de seguridad) |
 | `scripts/verify-dist.ts` | Comprueba el build: sin scripts ni estilos en línea, enlaces internos y peso |
-| `wrangler.jsonc` | Configuración de Cloudflare Workers (solo archivos estáticos) |
+| `src/app/newsletter.ts` | Textos de la newsletter, compartidos por las páginas y el Worker |
+| `src/pages/es/newsletter/` | Páginas de confirmar, baja y estado, en las mismas rutas que la web anterior |
+| `worker/` | Worker: suscripción, confirmación y baja con Resend, y plantillas de correo |
+| `public/_redirects` | Rutas antiguas de acpdk.com que redirigen a la nueva |
+| `wrangler.jsonc` | Configuración de Cloudflare Workers |
 
 ## Desarrollo
 
@@ -28,13 +32,13 @@ pnpm dev
 | Script | Hace |
 |---|---|
 | `pnpm dev` | Servidor de desarrollo en `http://localhost:4321` |
-| `pnpm check` | Biome y `astro check` |
+| `pnpm check` | Biome, `astro check` y tipos del Worker |
 | `pnpm build` | Genera `dist/` y lo verifica |
 | `pnpm preview` | Sirve `dist/` en local |
 
 ## Publicar en Cloudflare
 
-La web se publica como un Worker con solo archivos estáticos. `public/_headers` añade la CSP y las cabeceras de seguridad, igual que el Caddyfile de `web-acpdk`.
+La web se publica como un Worker con archivos estáticos. `public/_headers` añade la CSP y las cabeceras de seguridad, igual que el Caddyfile de `web-acpdk`.
 
 **Con Workers Builds (recomendado).** En el panel de Cloudflare: Workers y Pages → Crear → Importar un repositorio → `acpdk/acpdk-webcv`, con estos datos:
 
@@ -52,6 +56,24 @@ Cada push a `main` publica la web. Después se añade el dominio en el Worker, e
 SITE_ORIGIN=https://cv.example.com pnpm build
 npx wrangler deploy
 ```
+
+## Newsletter
+
+El formulario de la portada envía a `/api/subscribe`. El Worker manda un correo de confirmación (doble opt-in) y, al confirmar, añade el contacto al segmento de Resend y envía la bienvenida con su enlace de baja y la cabecera `List-Unsubscribe` de un clic. No hay base de datos: los contactos viven en Resend y los enlaces van firmados con HMAC.
+
+Los tokens se calculan igual que en `web-acpdk`. Si `UNSUBSCRIBE_SECRET` es el mismo de antes, los enlaces de baja y de confirmación de los correos ya enviados siguen funcionando.
+
+Secretos del Worker (Cloudflare → Worker → Configuración → Variables y secretos), los mismos que usaba la API de `web-acpdk`:
+
+| Nombre | Tipo | Qué es |
+|---|---|---|
+| `RESEND_API_KEY` | Secreto | Clave de la API de Resend |
+| `UNSUBSCRIBE_SECRET` | Secreto | Clave para firmar los enlaces. Usa la misma que antes |
+| `RESEND_SEGMENT_ID` | Secreto | Segmento de Resend de la newsletter |
+
+`SITE_URL` y `NEWSLETTER_FROM` están en `wrangler.jsonc`. El remitente tiene que ser de un dominio verificado en Resend. Las suscripciones tienen un límite de 5 por minuto e IP.
+
+Para probarlo en local, crea `.dev.vars` con esas variables (no se sube al repo) y ejecuta `pnpm build && npx wrangler dev`.
 
 ## Mantener el diseño al día
 

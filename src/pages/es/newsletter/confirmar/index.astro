@@ -1,0 +1,13 @@
+---
+import NewsletterPage from "#src/app/components/NewsletterPage.astro";
+import { newsletter as t } from "#src/app/newsletter.ts";
+---
+
+<NewsletterPage title={t.confirmTitle} lead={t.confirmLead}>
+  <p class="who">Correo: <b data-email></b></p>
+  <form action="/api/confirm" method="post">
+    <input type="hidden" name="email" value="" />
+    <input type="hidden" name="token" value="" />
+    <button class="btn btn-primary" type="submit">{t.confirmButton}</button>
+  </form>
+</NewsletterPage>
