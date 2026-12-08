@@ -1,0 +1,118 @@
+---
+import "#src/app/styles/home.css";
+import Icon from "#src/app/components/Icon.astro";
+import { adkosFacts, adkosStatus, experience, skills, stats } from "#src/app/cv.ts";
+import Layout from "#src/app/Layout.astro";
+import { adkos, owner, site, socials } from "#src/app/site.ts";
+---
+
+<Layout
+  title={`${owner.name} · ${owner.handle}`}
+  description="Iván Martínez (acpdk): más de 20 años en automoción, del taller a la tecnología. Ahora mismo, centrado en adkos, un sistema operativo en Rust escrito con IA."
+>
+  <section class="wrap hero" aria-labelledby="h-hero">
+    <p class="kicker">
+      <span class="live"><span class="pulse" aria-hidden="true"></span>{owner.name} · {owner.handle}</span>
+      <span>{owner.role}</span>
+    </p>
+    <h1 id="h-hero">{site.claim}, <em>sin humo.</em></h1>
+    <p class="lead">
+      Más de <b>20 años en automoción</b>. Empecé como mecánico, he dirigido talleres, he creado un área de flota desde
+      cero y he fundado empresas del sector. Lo mío es <b>unir operativa y tecnología</b>: conozco el taller por dentro y
+      desarrollo las herramientas que lo hacen más eficiente, desde aplicaciones a medida hasta automatizaciones con IA.
+    </p>
+    <nav class="actions" aria-label="Enlaces principales">
+      <a class="btn btn-primary" href={adkos.url} rel="noopener">Ver adkos<Icon name="arrow" /></a>
+      <a class="btn btn-secondary" href={`mailto:${owner.email}`}>Escríbeme</a>
+    </nav>
+  </section>
+
+  <section class="section" aria-labelledby="h-now">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">01</span>Ahora mismo</p>
+      <div class="now panel">
+        <div class="now-text">
+          <h2 id="h-now" class="h2">Estoy centrado en <em>adkos</em>.</h2>
+          <p class="sec-lead">
+            El sistema operativo que soñaba de niño. Un SO hobby escrito en Rust, con el código generado casi por completo
+            por IA bajo mi dirección. No tecleo cada línea: dirijo, decido qué sale y quién lo revisa.
+          </p>
+          <p class="note">
+            Es un experimento para ver hasta dónde llega una IA con una persona al mando, y la misma idea que aplico en el
+            taller: la tecnología manda cuando alguien que conoce el oficio la dirige. Sin anuncios y sin nada que vender.
+          </p>
+          <div class="links-inline">
+            <a class="link" href={adkos.url} rel="noopener">adkos.dev<Icon name="arrow" /></a>
+            <a class="link" href={adkos.repo} rel="noopener">Código en GitHub<Icon name="arrow" /></a>
+            <a class="link" href={adkos.x} rel="noopener">@adkosdev en X<Icon name="arrow" /></a>
+          </div>
+        </div>
+        <ul class="facts" aria-label="Qué tiene adkos">
+          {adkosFacts.map((fact) => <li><span class="mono">{fact.label}</span>{fact.text}</li>)}
+          <li class="status"><span class="mono">estado</span>{adkosStatus}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-path">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">02</span>Trayectoria</p>
+      <h2 id="h-path" class="h2">Del foso del taller <em>a la tecnología.</em></h2>
+      <ul class="stats panel" aria-label="En cifras">
+        {stats.map((stat) => <li><span class="n">{stat.n}<small>{stat.suffix}</small></span>{stat.text}</li>)}
+      </ul>
+      <ol class="cv">
+        {
+          experience.map((job) => (
+            <li>
+              <span class="mono when">{job.when}</span>
+              <div>
+                <h3>
+                  {job.role} <span>· {job.company}</span>
+                </h3>
+                <p>{job.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-next">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">03</span>Qué busco</p>
+      <h2 id="h-next" class="h2">Liderar la digitalización <em>del motor.</em></h2>
+      <p class="sec-lead next-lead">
+        Busco liderar equipos o proyectos de digitalización en automoción, flotas o posventa. Mientras tanto, escribo de
+        motor en <a href="https://acpdk.com" rel="noopener">acpdk.com</a> y hago apps gratis para todo el mundo.
+      </p>
+      <ul class="topics" aria-label="Aptitudes principales">
+        {skills.map((skill) => <li class="chip">{skill}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-links">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">04</span>Dónde encontrarme</p>
+      <h2 id="h-links" class="h2">Enlaces</h2>
+      <ul class="socials">
+        {
+          socials.map((social) => (
+            <li>
+              <a class="panel" href={social.href} rel={social.me ? "me noopener" : undefined}>
+                <Icon name={social.icon} />
+                <span>
+                  <b>{social.name}</b>
+                  <small>{social.label}</small>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>
