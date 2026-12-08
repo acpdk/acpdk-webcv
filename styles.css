@@ -485,8 +485,7 @@ h1 em {
   text-wrap: pretty;
 }
 
-.lead b,
-.cv b {
+.lead b {
   color: var(--acp-text);
   font-weight: var(--acp-fw-medium);
 }
@@ -557,33 +556,99 @@ h1 em {
   color: var(--acp-warn);
 }
 
-.cv {
+.stats {
   margin-top: var(--acp-space-6);
   display: grid;
 }
 
-.cv > div {
+@media (min-width: 720px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stats li {
   display: grid;
-  gap: var(--acp-space-1) var(--acp-space-6);
-  padding-block: var(--acp-space-4);
+  gap: var(--acp-space-1);
+  padding: var(--acp-space-5);
+  font-size: var(--acp-fs-sm);
+  color: var(--acp-text-muted);
+}
+
+.stats li + li {
   border-top: 1px solid var(--acp-line);
 }
 
 @media (min-width: 720px) {
-  .cv > div {
-    grid-template-columns: 10rem minmax(0, 1fr);
+  .stats li + li {
+    border-top: 0;
+    border-left: 1px solid var(--acp-line);
   }
 }
 
-.cv dt {
+.stats .n {
+  font-size: var(--acp-fs-3xl);
+  font-weight: var(--acp-fw-strong);
+  letter-spacing: var(--acp-tracking-tight);
+  line-height: 1;
+  color: var(--acp-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats small {
+  font-size: var(--acp-fs-md);
+  color: var(--acp-accent);
   font-weight: var(--acp-fw-medium);
+  margin-left: 2px;
 }
 
-.cv dd {
+.cv {
+  list-style: none;
+  margin-top: var(--acp-space-6);
+  display: grid;
+}
+
+.cv li {
+  display: grid;
+  gap: var(--acp-space-1) var(--acp-space-6);
+  padding-block: var(--acp-space-5);
+  border-top: 1px solid var(--acp-line);
+}
+
+@media (min-width: 720px) {
+  .cv li {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+}
+
+.cv .when {
+  font-size: var(--acp-fs-xs);
+  color: var(--acp-accent);
+  padding-top: 4px;
+}
+
+.cv h3 {
+  font-size: var(--acp-fs-base);
+  font-weight: var(--acp-fw-strong);
+  line-height: var(--acp-lh-snug);
+}
+
+.cv h3 span {
   color: var(--acp-text-muted);
+  font-weight: var(--acp-fw-regular);
 }
 
-.cv a {
+.cv p {
+  margin-top: var(--acp-space-1);
+  color: var(--acp-text-muted);
+  max-width: 64ch;
+}
+
+.next-lead {
+  margin-top: var(--acp-space-4);
+}
+
+.next-lead a {
   color: var(--acp-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
