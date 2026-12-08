@@ -9,6 +9,8 @@ interface Env {
   ASSETS: Fetcher;
   SUBSCRIBE_LIMIT?: RateLimit;
   EMAIL_LIMIT?: RateLimit;
+  LIMITS?: KVNamespace;
+  DAILY_CONFIRM_LIMIT?: string;
   TURNSTILE_SECRET_KEY?: string;
   TURNSTILE_VERIFY_URL?: string;
   RESEND_API_KEY?: string;
@@ -21,6 +23,8 @@ interface Env {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const BODY_BYTES = 8 * 1024;
+// Tope de correos de confirmación al día: el cupo diario de Resend lo comparten otras webs (los accesos de aunomos.com).
+const DAILY_CONFIRM_LIMIT = 20;
 const encoder = new TextEncoder();
 
 const clean = (value: unknown, max: number) =>
@@ -126,6 +130,8 @@ interface Config {
   segment: string;
   turnstile: string;
   verifyUrl: string;
+  limits: KVNamespace;
+  dailyLimit: number;
   from: string;
   resend: Resend;
 }
@@ -135,18 +141,21 @@ function config(env: Env, request: Request): Config | null {
   const key = env.RESEND_API_KEY ?? "";
   const segment = env.RESEND_SEGMENT_ID ?? "";
   const turnstile = env.TURNSTILE_SECRET_KEY ?? "";
-  if (secret === "" || key === "" || segment === "" || turnstile === "") {
+  if (secret === "" || key === "" || segment === "" || turnstile === "" || env.LIMITS === undefined) {
     console.error(
-      "newsletter disabled: set UNSUBSCRIBE_SECRET, RESEND_API_KEY, RESEND_SEGMENT_ID and TURNSTILE_SECRET_KEY",
+      "newsletter disabled: set UNSUBSCRIBE_SECRET, RESEND_API_KEY, RESEND_SEGMENT_ID, TURNSTILE_SECRET_KEY and the LIMITS KV",
     );
     return null;
   }
+  const daily = Number.parseInt(env.DAILY_CONFIRM_LIMIT ?? "", 10);
   return {
     site: (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, ""),
     secret,
     segment,
     turnstile,
     verifyUrl: env.TURNSTILE_VERIFY_URL || "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    limits: env.LIMITS,
+    dailyLimit: Number.isFinite(daily) && daily >= 0 ? daily : DAILY_CONFIRM_LIMIT,
     from: env.NEWSLETTER_FROM || "acpdk <newsletter@acpdk.com>",
     resend: new Resend(key, (env.RESEND_BASE_URL || "https://api.resend.com").replace(/\/$/, "")),
   };
@@ -191,6 +200,26 @@ async function human(token: string, ip: string, c: Config): Promise<boolean> {
   }
 }
 
+// Reserva un correo de confirmación: como mucho uno al día por dirección y dailyLimit al día en total.
+// KV no es atómico, así que con muchas peticiones a la vez el tope puede pasarse por poco; basta para proteger el cupo.
+// La dirección se guarda como HMAC, nunca en claro.
+async function reserve(email: string, c: Config): Promise<"ok" | "recent" | "busy"> {
+  const recentKey = `recent:${await sign(`limite:${email}`, c.secret)}`;
+  if ((await c.limits.get(recentKey)) !== null) {
+    return "recent";
+  }
+  const dayKey = `day:${new Date().toISOString().slice(0, 10)}`;
+  const sent = Number.parseInt((await c.limits.get(dayKey)) ?? "0", 10) || 0;
+  if (sent >= c.dailyLimit) {
+    return "busy";
+  }
+  await Promise.all([
+    c.limits.put(dayKey, String(sent + 1), { expirationTtl: 2 * 24 * 60 * 60 }),
+    c.limits.put(recentKey, "1", { expirationTtl: 24 * 60 * 60 }),
+  ]);
+  return "ok";
+}
+
 async function subscribe(request: Request, env: Env, c: Config): Promise<Response> {
   const data = await form(request);
   if (data === null) {
@@ -219,6 +248,14 @@ async function subscribe(request: Request, env: Env, c: Config): Promise<Respons
   }
   if (await c.resend.inSegment(email, c.segment)) {
     return go(c.site, "already");
+  }
+  const slot = await reserve(email, c);
+  if (slot === "recent") {
+    return go(c.site, "pending");
+  }
+  if (slot === "busy") {
+    console.error("newsletter: daily confirmation limit reached");
+    return go(c.site, "busy");
   }
   const url = `${c.site}${NEWSLETTER}/confirmar/?${linkQuery(email, await confirmToken(email, c.secret))}`;
   const sent = await c.resend.send({ from: c.from, to: [email], ...confirmMail(c.site, url) });

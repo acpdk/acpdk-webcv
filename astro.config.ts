@@ -10,7 +10,12 @@ export default defineConfig({
   prefetch: false,
   env: {
     schema: {
-      PUBLIC_TURNSTILE_SITEKEY: envField.string({ context: "client", access: "public", default: "" }),
+      // Clave pública del widget de Turnstile «acpdk.com newsletter». Se puede cambiar con la variable de build.
+      PUBLIC_TURNSTILE_SITEKEY: envField.string({
+        context: "client",
+        access: "public",
+        default: "0x4AAAAAAGl8oGH-ACjl5_TH",
+      }),
     },
   },
   vite: {

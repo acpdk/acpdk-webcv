@@ -72,9 +72,9 @@ Secretos del Worker (Cloudflare → Worker → Configuración → Variables y se
 | `RESEND_SEGMENT_ID` | Secreto | Segmento de Resend de la newsletter |
 | `TURNSTILE_SECRET_KEY` | Secreto | Clave secreta del widget de Turnstile |
 
-Y una variable de build (Workers Builds → Configuración → Build → Variables): `PUBLIC_TURNSTILE_SITEKEY`, la clave pública del mismo widget.
+La clave pública del widget (`PUBLIC_TURNSTILE_SITEKEY`) tiene por defecto la del widget «acpdk.com newsletter» en `astro.config.ts`; una variable de build con el mismo nombre la sustituye.
 
-`SITE_URL` y `NEWSLETTER_FROM` están en `wrangler.jsonc`. El remitente tiene que ser de un dominio verificado en Resend.
+`SITE_URL`, `NEWSLETTER_FROM` y `DAILY_CONFIRM_LIMIT` están en `wrangler.jsonc`. El remitente tiene que ser de un dominio verificado en Resend.
 
 ### Protección contra bots
 
@@ -82,10 +82,11 @@ Antes de llamar a Resend, cada alta pasa por estos filtros, en orden:
 
 1. Origen: solo se aceptan envíos desde la propia web.
 2. Honeypot: un campo oculto que solo rellenan los bots.
-3. Límite por IP: 5 intentos por minuto.
+3. Límite por IP: 2 intentos por minuto.
 4. Cloudflare Turnstile, validado en el servidor con Siteverify. El token tiene que ser válido, de la acción `newsletter` y del dominio de `SITE_URL`. Si Siteverify no responde, se rechaza.
 5. Límite por correo: una confirmación por minuto a la misma dirección.
-6. Doble opt-in: nadie entra en la lista sin confirmar desde su buzón.
+6. Topes en el KV `LIMITS`: una confirmación al día por dirección (guardada como HMAC, no en claro) y `DAILY_CONFIRM_LIMIT` (20) al día en total. Así la newsletter nunca gasta más de 20 de los 100 correos diarios del plan gratuito de Resend, que comparte con los accesos de aunomos.com.
+7. Doble opt-in: nadie entra en la lista sin confirmar desde su buzón.
 
 Sin `TURNSTILE_SECRET_KEY`, el Worker rechaza todas las altas.
 
