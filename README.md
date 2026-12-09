@@ -1,6 +1,6 @@
 # acpdk-webcv
 
-Landing minimalista de Iván Martínez (acpdk), a modo de resumen o CV: una presentación breve, su trayectoria en automoción, en qué está centrado ahora ([adkos](https://adkos.dev/es/)) y enlaces a sus redes. Se publica en acpdk.com con el diseño y el stack de la web anterior: Astro genera HTML estático y Cloudflare Workers lo sirve. Un Worker pequeño (`worker/`) atiende la suscripción a la newsletter con Resend.
+Landing minimalista de Iván Martínez (acpdk), a modo de resumen o CV: una presentación breve, su trayectoria en automoción, en qué está centrado ahora ([adkos](https://adkos.dev/es/)) y enlaces a sus redes. Se publica en acpdk.com con el diseño y el stack de la web anterior: Astro genera HTML estático y Cloudflare Workers lo sirve. Un Worker pequeño (`worker/`) atiende la suscripción a la newsletter y el formulario de contacto con Resend.
 
 ## Estructura
 
@@ -90,6 +90,12 @@ Antes de llamar a Resend, cada alta pasa por estos filtros, en orden:
 Sin `TURNSTILE_SECRET` o sin el KV, el Worker rechaza todas las altas.
 
 Para probarlo en local, crea `.dev.vars` con esas variables (no se sube al repo) y ejecuta `pnpm build && npx wrangler dev`. Con las [claves de prueba de Turnstile](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) no hace falta un widget real. `RESEND_BASE_URL` y `TURNSTILE_VERIFY_URL` permiten apuntar a servidores simulados.
+
+## Formulario de contacto
+
+La portada no muestra ningún correo: se escribe desde el formulario de la sección Contacto, que envía a `/api/contact`. El Worker manda el mensaje a `owner.email` (`src/app/site.ts`) desde `CONTACT_FROM`, con `reply_to` al correo de quien escribe, así que basta con responder. Nunca envía nada a la dirección que pone el formulario. Sin JavaScript propio: el Worker redirige a `/es/contacto/estado/<resultado>/`.
+
+Filtros, en orden: origen, honeypot, nombre y mensaje mínimos, como mucho 3 enlaces, 2 envíos por minuto e IP (`CONTACT_LIMIT`), Turnstile con la acción `contact` (el mismo widget que la newsletter, en modo «solo si hace falta») y `DAILY_CONTACT_LIMIT` (30) mensajes al día en el KV `LIMITS`. Los textos están en `src/app/contact.ts`.
 
 ## Mantener el diseño al día
 

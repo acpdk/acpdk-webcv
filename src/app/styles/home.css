@@ -262,6 +262,18 @@ h1 em {
   gap: var(--acp-space-2);
 }
 
+.contact-grid {
+  display: grid;
+  gap: var(--acp-space-6);
+}
+
+@media (min-width: 900px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--acp-space-8);
+  }
+}
+
 .socials {
   margin-top: var(--acp-space-6);
   display: grid;

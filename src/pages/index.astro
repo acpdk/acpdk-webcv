@@ -1,7 +1,9 @@
 ---
 import "#src/app/styles/home.css";
+import ContactForm from "#src/app/components/ContactForm.astro";
 import Icon from "#src/app/components/Icon.astro";
 import SubscribeForm from "#src/app/components/SubscribeForm.astro";
+import { contact } from "#src/app/contact.ts";
 import { adkosFacts, adkosStatus, experience, projects, skills, stats } from "#src/app/cv.ts";
 import Layout from "#src/app/Layout.astro";
 import { newsletter } from "#src/app/newsletter.ts";
@@ -9,6 +11,7 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
 ---
 
 <Layout
+  turnstile
   title={`${owner.name} · ${owner.handle}`}
   description="Iván Martínez (acpdk): más de 20 años en automoción, del taller a la tecnología. Hace apps open source para el motor, como ObdNex y MyCheckCar, y por hobby escribe adkos, un sistema operativo en Rust hecho con IA."
 >
@@ -25,7 +28,7 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
     </p>
     <nav class="actions" aria-label="Enlaces principales">
       <a class="btn btn-primary" href="#proyectos">Ver mis proyectos<Icon name="arrow" /></a>
-      <a class="btn btn-secondary" href={`mailto:${owner.email}`}>Escríbeme</a>
+      <a class="btn btn-secondary" href="#contacto">Escríbeme</a>
     </nav>
   </section>
 
@@ -144,9 +147,20 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
     </div>
   </section>
 
+  <section id="contacto" class="section" aria-labelledby="h-contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow"><span class="mono">06</span>Contacto</p>
+        <h2 id="h-contact" class="h2">{contact.title}</h2>
+        <p class="sec-lead next-lead">{contact.lead}</p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="h-links">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">06</span>Dónde encontrarme</p>
+      <p class="eyebrow"><span class="mono">07</span>Dónde encontrarme</p>
       <h2 id="h-links" class="h2">Enlaces</h2>
       <ul class="socials">
         {

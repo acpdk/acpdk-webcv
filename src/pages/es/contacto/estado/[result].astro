@@ -1,0 +1,23 @@
+---
+import NewsletterPage from "#src/app/components/NewsletterPage.astro";
+import { type ContactResult, contact, contactResults } from "#src/app/contact.ts";
+
+export function getStaticPaths() {
+  return Object.keys(contactResults).map((result) => ({ params: { result } }));
+}
+
+const result = Astro.params.result as ContactResult;
+const { title, text } = contactResults[result];
+---
+
+<NewsletterPage title={title} lead={text} section="Contacto">
+  <p class="back">
+    {
+      result === "sent" ? (
+        <a class="btn btn-secondary" href="/">{contact.back}</a>
+      ) : (
+        <a class="btn btn-secondary" href="/#contacto">{contact.again}</a>
+      )
+    }
+  </p>
+</NewsletterPage>
