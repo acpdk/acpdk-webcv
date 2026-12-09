@@ -2,7 +2,7 @@
 import "#src/app/styles/home.css";
 import Icon from "#src/app/components/Icon.astro";
 import SubscribeForm from "#src/app/components/SubscribeForm.astro";
-import { adkosFacts, adkosStatus, experience, skills, stats } from "#src/app/cv.ts";
+import { adkosFacts, adkosStatus, experience, projects, skills, stats } from "#src/app/cv.ts";
 import Layout from "#src/app/Layout.astro";
 import { newsletter } from "#src/app/newsletter.ts";
 import { adkos, owner, site, socials } from "#src/app/site.ts";
@@ -10,7 +10,7 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
 
 <Layout
   title={`${owner.name} · ${owner.handle}`}
-  description="Iván Martínez (acpdk): más de 20 años en automoción, del taller a la tecnología. Ahora mismo, centrado en adkos, su sistema operativo hobby y open source en Rust, escrito con IA."
+  description="Iván Martínez (acpdk): más de 20 años en automoción, del taller a la tecnología. Hace apps open source para el motor, como ObdNex y MyCheckCar, y por hobby escribe adkos, un sistema operativo en Rust hecho con IA."
 >
   <section class="wrap hero" aria-labelledby="h-hero">
     <p class="kicker">
@@ -20,27 +20,63 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
     <h1 id="h-hero">{site.claim}, <em>sin humo.</em></h1>
     <p class="lead">
       Más de <b>20 años en automoción</b>. Empecé como mecánico, he dirigido talleres, he creado un área de flota desde
-      cero y he fundado empresas del sector. Lo mío es <b>unir operativa y tecnología</b>: conozco el taller por dentro y
-      desarrollo las herramientas que lo hacen más eficiente, desde aplicaciones a medida hasta automatizaciones con IA.
+      cero y he fundado empresas del sector. Lo mío es <b>unir operativa y tecnología</b>. Hoy hago <b>apps open source</b>
+      para el motor: las que yo mismo uso, compartidas por si a ti también te sirven.
     </p>
     <nav class="actions" aria-label="Enlaces principales">
-      <a class="btn btn-primary" href={adkos.url} rel="noopener">Ver adkos<Icon name="arrow" /></a>
+      <a class="btn btn-primary" href="#proyectos">Ver mis proyectos<Icon name="arrow" /></a>
       <a class="btn btn-secondary" href={`mailto:${owner.email}`}>Escríbeme</a>
     </nav>
   </section>
 
+  <section id="proyectos" class="section" aria-labelledby="h-projects">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">01</span>Proyectos</p>
+      <h2 id="h-projects" class="h2">Apps open source <em>que uso yo.</em></h2>
+      <p class="sec-lead next-lead">
+        Las hago porque a mí me sirven y las comparto por si a ti también. Gratis, sin anuncios y con el código abierto.
+      </p>
+      <ul class="projects">
+        {
+          projects.map((project) => (
+            <li class="panel">
+              <h3>{project.name}</h3>
+              <p class="kind">{project.kind}</p>
+              <p>{project.text}</p>
+              {project.href ? (
+                <a class="link" href={project.href} rel="noopener">
+                  Ver en GitHub<Icon name="arrow" />
+                </a>
+              ) : (
+                <p class="mono status">{project.status}</p>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      {
+        owner.sponsors && (
+          <p class="note support">
+            Si te gusta mi trabajo, puedes apoyarlo en{" "}
+            <a class="link" href={owner.sponsors} rel="noopener">GitHub Sponsors<Icon name="arrow" /></a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="h-now">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">01</span>Ahora mismo</p>
+      <p class="eyebrow"><span class="mono">02</span>Por hobby</p>
       <div class="now panel">
         <div class="now-text">
-          <h2 id="h-now" class="h2">Estoy centrado en <em>adkos</em>, mi proyecto hobby.</h2>
+          <h2 id="h-now" class="h2">Mi proyecto hobby: <em>adkos</em>.</h2>
           <p class="sec-lead">
             El sistema operativo que soñaba de niño, escrito en Rust, con el código generado casi
             por completo por IA bajo mi dirección. No tecleo cada línea: dirijo, decido qué sale y quién lo revisa.
           </p>
           <p class="note">
-            Es <b>open source</b> y un experimento para ver hasta dónde llega una IA con una persona al mando. Lo hago por
+            Es <b>open source</b> y mi banco de pruebas para ver hasta dónde llega una IA con una persona al mando. Lo hago por
             gusto, sin anuncios y sin nada que vender. Si te interesa, puedes colaborar: leer el código, probarlo, abrir
             issues o mandar cambios. Y si quieres apoyarlo, puedes hacerlo con una aportación en GitHub Sponsors.
           </p>
@@ -61,7 +97,7 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
 
   <section class="section" aria-labelledby="h-path">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">02</span>Trayectoria</p>
+      <p class="eyebrow"><span class="mono">03</span>Trayectoria</p>
       <h2 id="h-path" class="h2">Del foso del taller <em>a la tecnología.</em></h2>
       <ul class="stats panel" aria-label="En cifras">
         {stats.map((stat) => <li><span class="n">{stat.n}<small>{stat.suffix}</small></span>{stat.text}</li>)}
@@ -86,7 +122,7 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
 
   <section class="section" aria-labelledby="h-next">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">03</span>Qué busco</p>
+      <p class="eyebrow"><span class="mono">04</span>Qué busco</p>
       <h2 id="h-next" class="h2">Liderar la digitalización <em>del motor.</em></h2>
       <p class="sec-lead next-lead">
         Busco liderar equipos o proyectos de digitalización en automoción, flotas o posventa.
@@ -100,7 +136,7 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
   <section id="newsletter" class="section" aria-labelledby="h-newsletter">
     <div class="wrap news">
       <div>
-        <p class="eyebrow"><span class="mono">04</span>Newsletter</p>
+        <p class="eyebrow"><span class="mono">05</span>Newsletter</p>
         <h2 id="h-newsletter" class="h2">{newsletter.name}</h2>
         <p class="sec-lead next-lead">{newsletter.pitch}</p>
       </div>
@@ -110,7 +146,7 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
 
   <section class="section" aria-labelledby="h-links">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">05</span>Dónde encontrarme</p>
+      <p class="eyebrow"><span class="mono">06</span>Dónde encontrarme</p>
       <h2 id="h-links" class="h2">Enlaces</h2>
       <ul class="socials">
         {

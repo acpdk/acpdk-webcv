@@ -202,6 +202,49 @@ h1 em {
   max-width: 64ch;
 }
 
+.projects {
+  margin-top: var(--acp-space-6);
+  display: grid;
+  gap: var(--acp-space-4);
+}
+
+@media (min-width: 720px) {
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.projects li {
+  display: grid;
+  gap: var(--acp-space-2);
+  align-content: start;
+  padding: var(--acp-space-5);
+  color: var(--acp-text-muted);
+}
+
+.projects h3 {
+  color: var(--acp-text);
+  font-size: var(--acp-fs-lg);
+  font-weight: var(--acp-fw-strong);
+}
+
+.projects .kind {
+  color: var(--acp-accent);
+  font-size: var(--acp-fs-sm);
+}
+
+.projects .status {
+  margin-top: var(--acp-space-2);
+  font-size: var(--acp-fs-xs);
+  letter-spacing: var(--acp-tracking-code);
+  text-transform: uppercase;
+  color: var(--acp-warn);
+}
+
+.support {
+  margin-top: var(--acp-space-5);
+}
+
 .next-lead {
   margin-top: var(--acp-space-4);
 }

@@ -3,7 +3,9 @@
 export const owner = {
   name: "Iván Martínez",
   handle: "acpdk",
-  role: "Consultor tecnológico en automoción",
+  role: "Automoción y apps open source",
+  // Página de GitHub Sponsors. Vacía mientras GitHub la revisa: sin ella no se muestra ningún enlace de apoyo.
+  sponsors: "",
   email: "hola@acpdk.com",
 };
 
