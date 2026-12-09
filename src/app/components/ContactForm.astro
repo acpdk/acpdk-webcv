@@ -1,0 +1,163 @@
+---
+// Formulario de contacto: envía a /api/contact y el Worker redirige a la página de estado. Sin JavaScript propio,
+// como el resto de la web. Lo protege Turnstile en modo «solo si hace falta»: la mayoría de la gente no ve nada.
+// El script de Turnstile lo carga Layout.astro, una sola vez para toda la página.
+import { PUBLIC_TURNSTILE_SITEKEY as sitekey } from "astro:env/client";
+import Icon from "#src/app/components/Icon.astro";
+import { CONTACT_ACTION, LIMITS, contact as t } from "#src/app/contact.ts";
+import { legalPath } from "#src/app/legal.ts";
+---
+
+<form class="contact" action="/api/contact" method="post">
+  <div class="row">
+    <p>
+      <label for="c-name">{t.name}</label>
+      <input id="c-name" name="name" type="text" autocomplete="name" maxlength={LIMITS.name} required />
+    </p>
+    <p>
+      <label for="c-email">{t.email}</label>
+      <input id="c-email" name="email" type="email" autocomplete="email" maxlength={LIMITS.email} required aria-describedby="c-email-hint" />
+      <small id="c-email-hint">{t.emailHint}</small>
+    </p>
+  </div>
+  <p>
+    <label for="c-message">{t.message}</label>
+    <textarea id="c-message" name="message" rows="5" minlength={LIMITS.minMessage} maxlength={LIMITS.message} placeholder={t.placeholder} required></textarea>
+  </p>
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  {sitekey !== "" && <div class="cf-turnstile" data-sitekey={sitekey} data-action={CONTACT_ACTION} data-appearance="interaction-only" data-language="es" data-size="flexible"></div>}
+  <div class="consent">
+    <input id="c-consent" type="checkbox" name="acepto" value="si" required />
+    <label for="c-consent">He leído la <a href={legalPath("privacy")}>política de privacidad</a> y acepto que use estos datos para contestarte.</label>
+  </div>
+  <div class="send">
+    <button class="btn btn-primary" type="submit">{t.button}<Icon name="arrow" /></button>
+  </div>
+  <details class="info">
+    <summary>{t.infoTitle}</summary>
+    <p>{t.info}</p>
+  </details>
+</form>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--acp-space-4);
+    max-width: 640px;
+    container-type: inline-size;
+  }
+  .row {
+    display: grid;
+    gap: var(--acp-space-4);
+  }
+  @container (min-width: 480px) {
+    .row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .contact p {
+    display: grid;
+    gap: var(--acp-space-2);
+    align-content: start;
+  }
+  label {
+    font-size: var(--acp-fs-sm);
+    font-weight: var(--acp-fw-medium);
+  }
+  small {
+    font-size: var(--acp-fs-xs);
+    color: var(--acp-text-muted);
+  }
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: inherit;
+    background: var(--acp-surface-sunk);
+    border: 1px solid transparent;
+    border-radius: var(--acp-radius-control);
+    transition:
+      border-color var(--acp-dur-fast) var(--acp-ease),
+      box-shadow var(--acp-dur-fast) var(--acp-ease);
+  }
+  input[type="text"],
+  input[type="email"] {
+    height: var(--acp-control-lg);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.5;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--acp-text-faint);
+  }
+  input:hover,
+  textarea:hover {
+    border-color: var(--acp-line);
+  }
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--acp-accent);
+    box-shadow: 0 0 0 3px var(--acp-accent-soft);
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .consent {
+    display: flex;
+    gap: var(--acp-space-2);
+    align-items: flex-start;
+    font-size: var(--acp-fs-xs);
+    color: var(--acp-text-muted);
+  }
+  .consent input {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--acp-accent);
+  }
+  .consent label {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .consent a {
+    color: var(--acp-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .btn {
+    font: inherit;
+    font-weight: var(--acp-fw-medium);
+    cursor: pointer;
+  }
+  .info {
+    font-size: var(--acp-fs-xs);
+    color: var(--acp-text-muted);
+  }
+  .info summary {
+    cursor: pointer;
+    width: fit-content;
+  }
+  .info summary:hover {
+    color: var(--acp-text);
+  }
+  .info p {
+    margin-top: var(--acp-space-2);
+    line-height: 1.5;
+  }
+  @container (max-width: 440px) {
+    .send .btn {
+      width: 100%;
+    }
+  }
+</style>

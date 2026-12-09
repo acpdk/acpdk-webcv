@@ -3,7 +3,7 @@
 export const LEGAL = "/es/legal";
 
 // Fecha de la última revisión de los textos legales. Cámbiala cuando cambie cualquiera de ellos.
-export const legalUpdated = new Date("2026-12-08");
+export const legalUpdated = new Date("2026-12-09");
 
 export const legalPages = [
   { slug: "notice", label: "Aviso legal", text: "quién está detrás de esta web y cómo contactarme" },

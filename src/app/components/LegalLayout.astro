@@ -5,7 +5,7 @@
 import Icon from "#src/app/components/Icon.astro";
 import Layout from "#src/app/Layout.astro";
 import { type LegalSection, type LegalSummary, legalPages, legalPath, legalUpdated } from "#src/app/legal.ts";
-import { owner, site } from "#src/app/site.ts";
+import { site } from "#src/app/site.ts";
 
 interface Props {
   title: string;
@@ -71,7 +71,7 @@ const n = (index: number) => String(index + 1).padStart(2, "0");
         <div class="help">
           <p class="help-title">¿Alguna duda?</p>
           <p>Pregúntame lo que quieras sobre estos textos o sobre tus datos. Contesto yo, en persona.</p>
-          <a class="link" href={`mailto:${owner.email}`}>{owner.email}<Icon name="arrow" /></a>
+          <a class="link" href="/#contacto">Escríbeme<Icon name="arrow" /></a>
         </div>
         <nav class="others" aria-label="Textos legales">
           <p class="toc-title">Otros textos legales</p>

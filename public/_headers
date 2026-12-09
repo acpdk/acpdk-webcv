@@ -18,3 +18,6 @@
 
 /es/newsletter/*
   X-Robots-Tag: noindex
+
+/es/contacto/*
+  X-Robots-Tag: noindex

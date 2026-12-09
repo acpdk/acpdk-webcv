@@ -55,23 +55,23 @@ const summary = [
     </div>
     <div class="card">
       <h3>Responder a tus mensajes</h3>
-      <p>Cuando me escribes por correo o por LinkedIn. Esta web no tiene formulario de contacto.</p>
+      <p>Cuando me escribes desde el formulario de contacto de la portada, por correo o por LinkedIn.</p>
       <dl>
         <dt>Datos</dt><dd>Tu nombre, tu correo y lo que me cuentes en el mensaje.</dd>
-        <dt>Base legal</dt><dd>Tu consentimiento al escribirme (art. 6.1.a RGPD).</dd>
+        <dt>Base legal</dt><dd>Tu consentimiento al escribirme; en el formulario, además, marcas la casilla (art. 6.1.a RGPD).</dd>
         <dt>¿Obligatorio?</dt><dd>Solo tu correo: sin él no puedo contestarte.</dd>
       </dl>
     </div>
     <div class="card">
       <h3>Frenar bots y abusos</h3>
-      <p>Al enviar el formulario de la newsletter, para comprobar que lo envía una persona y no un programa automático.</p>
+      <p>Al enviar los formularios de la newsletter y de contacto, para comprobar que los envía una persona y no un programa automático.</p>
       <dl>
         <dt>Datos</dt><dd>
           Tu dirección IP y datos técnicos del navegador, que analiza Cloudflare Turnstile. Para limitar los correos de
           confirmación guardo una huella irreversible de tu correo (un HMAC), nunca el correo en claro, durante 24 horas.
         </dd>
-        <dt>Base legal</dt><dd>Interés legítimo en evitar el abuso del formulario y de los envíos de correo (art. 6.1.f RGPD).</dd>
-        <dt>¿Obligatorio?</dt><dd>Sí, para suscribirte: sin esa comprobación no se envía el correo de confirmación.</dd>
+        <dt>Base legal</dt><dd>Interés legítimo en evitar el abuso de los formularios y de los envíos de correo (art. 6.1.f RGPD).</dd>
+        <dt>¿Obligatorio?</dt><dd>Sí, para usar los formularios: sin esa comprobación no se envía nada.</dd>
       </dl>
     </div>
     <div class="card">
@@ -117,7 +117,7 @@ const summary = [
         <tr>
           <td>Cloudflare, Inc.</td>
           <td>
-            Aloja y sirve la web, ejecuta el formulario de la newsletter y comprueba con Turnstile que no lo envía un bot.
+            Aloja y sirve la web, ejecuta los formularios de la newsletter y de contacto, y comprueba con Turnstile que no los envía un bot.
             Ve tu IP y la página que pides
           </td>
         </tr>
@@ -125,7 +125,7 @@ const summary = [
           <td>Resend, Inc.</td>
           <td>
             Enviar los correos: confirmación y bienvenida desde {holder.newsletterEmail} y cada edición de la newsletter.
-            Guarda la lista de suscriptores confirmados
+            Guarda la lista de suscriptores confirmados y me entrega los mensajes del formulario de contacto
           </td>
         </tr>
       </tbody>
