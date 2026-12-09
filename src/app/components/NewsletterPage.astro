@@ -1,19 +1,20 @@
 ---
-// Marco común de las páginas de la newsletter (confirmar, baja y estado).
+// Marco común de las páginas de la newsletter (confirmar, baja y estado) y de los estados del formulario de contacto.
 import Layout from "#src/app/Layout.astro";
 import { site } from "#src/app/site.ts";
 
 interface Props {
   title: string;
   lead: string;
+  section?: string;
 }
 
-const { title, lead } = Astro.props;
+const { title, lead, section = "Newsletter" } = Astro.props;
 ---
 
 <Layout title={`${title} · ${site.name}`} description={lead} noindex>
   <div class="wrap page">
-    <p class="eyebrow"><span class="mono">Newsletter</span>acpdk</p>
+    <p class="eyebrow"><span class="mono">{section}</span>acpdk</p>
     <h1>{title}</h1>
     <p class="lead">{lead}</p>
     <slot />

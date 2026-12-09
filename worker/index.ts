@@ -1,8 +1,10 @@
-// Worker de acpdk.com: sirve los archivos estáticos de dist/ y atiende la suscripción a la newsletter.
+// Worker de acpdk.com: sirve los archivos estáticos de dist/, atiende la suscripción a la newsletter y el formulario
+// de contacto.
 // Hace lo mismo que la API de web-acpdk (api/handlers.ts) pero sin base de datos: Resend guarda los
 // contactos y los enlaces van firmados con HMAC. Los tokens son los mismos que los de web-acpdk, así
 // que los enlaces de baja de los correos ya enviados siguen funcionando si UNSUBSCRIBE_SECRET no cambia.
 
+import { CONTACT_ACTION, type ContactResult, contactResultPath, LIMITS } from "../src/app/contact.ts";
 import { NEWSLETTER, type Result, resultPath, TURNSTILE_ACTION } from "../src/app/newsletter.ts";
 import { owner } from "../src/app/site.ts";
 import { confirmMail, welcomeMail } from "./mail.ts";
@@ -10,6 +12,9 @@ import { confirmMail, welcomeMail } from "./mail.ts";
 interface Env {
   ASSETS: Fetcher;
   SUBSCRIBE_LIMIT?: RateLimit;
+  CONTACT_LIMIT?: RateLimit;
+  DAILY_CONTACT_LIMIT?: string;
+  CONTACT_FROM?: string;
   LIMITS?: KVNamespace;
   DAILY_CONFIRM_LIMIT?: string;
   TURNSTILE_SECRET?: string;
@@ -29,6 +34,10 @@ const BODY_BYTES = 8 * 1024;
 const DAILY_CONFIRM_LIMIT = 20;
 // Un mismo correo no recibe más de una confirmación al día, aunque alguien lo meta muchas veces.
 const RESEND_COOLDOWN_SECONDS = 24 * 60 * 60;
+// Tope de mensajes de contacto al día, por la misma razón.
+const DAILY_CONTACT_LIMIT = 30;
+const URLS = /https?:\/\/|www\./gi;
+const HAS_URL = /https?:\/\/|www\./i;
 const encoder = new TextEncoder();
 
 const clean = (value: unknown, max: number) =>
@@ -63,8 +72,9 @@ const linkQuery = (email: string, token: string) => `email=${encodeURIComponent(
 
 const noStore = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 
-const go = (site: string, result: Result) =>
-  new Response(null, { status: 303, headers: { ...noStore, Location: `${site}${resultPath(result)}` } });
+const redirect = (location: string) => new Response(null, { status: 303, headers: { ...noStore, Location: location } });
+const go = (site: string, result: Result) => redirect(`${site}${resultPath(result)}`);
+const goContact = (site: string, result: ContactResult) => redirect(`${site}${contactResultPath(result)}`);
 
 const text = (status: number, body: string, extra: Record<string, string> = {}) =>
   new Response(body, { status, headers: { ...noStore, "Content-Type": "text/plain; charset=utf-8", ...extra } });
@@ -136,7 +146,9 @@ interface Config {
   verifyUrl: string;
   limits: KVNamespace;
   dailyLimit: number;
+  dailyContactLimit: number;
   from: string;
+  contactFrom: string;
   resend: Resend;
 }
 
@@ -152,6 +164,7 @@ function config(env: Env, request: Request): Config | null {
     return null;
   }
   const daily = Number.parseInt(env.DAILY_CONFIRM_LIMIT ?? "", 10);
+  const dailyContact = Number.parseInt(env.DAILY_CONTACT_LIMIT ?? "", 10);
   return {
     site: (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, ""),
     secret,
@@ -160,7 +173,9 @@ function config(env: Env, request: Request): Config | null {
     verifyUrl: env.TURNSTILE_VERIFY_URL || "https://challenges.cloudflare.com/turnstile/v0/siteverify",
     limits: env.LIMITS,
     dailyLimit: Number.isFinite(daily) && daily >= 0 ? daily : DAILY_CONFIRM_LIMIT,
+    dailyContactLimit: Number.isFinite(dailyContact) && dailyContact >= 0 ? dailyContact : DAILY_CONTACT_LIMIT,
     from: env.NEWSLETTER_FROM || "acpdk <newsletter@acpdk.com>",
+    contactFrom: env.CONTACT_FROM || "Web acpdk <web@acpdk.com>",
     resend: new Resend(key, (env.RESEND_BASE_URL || "https://api.resend.com").replace(/\/$/, "")),
   };
 }
@@ -177,9 +192,9 @@ async function form(request: Request): Promise<FormData | null> {
   return request.formData();
 }
 
-// Valida el token de Turnstile en el servidor: tiene que ser correcto, de la acción de la newsletter y emitido en
+// Valida el token de Turnstile en el servidor: tiene que ser correcto, de la acción del formulario y emitido en
 // el dominio de la web. Si Siteverify falla o no responde, se rechaza (falla cerrado).
-async function human(token: string, ip: string, c: Config): Promise<boolean> {
+async function human(token: string, ip: string, c: Config, action = TURNSTILE_ACTION): Promise<boolean> {
   if (token === "" || token.length > 2048) {
     return false;
   }
@@ -195,9 +210,7 @@ async function human(token: string, ip: string, c: Config): Promise<boolean> {
       return false;
     }
     const result = (await response.json()) as { success?: boolean; action?: string; hostname?: string };
-    return (
-      result.success === true && result.action === TURNSTILE_ACTION && result.hostname === new URL(c.site).hostname
-    );
+    return result.success === true && result.action === action && result.hostname === new URL(c.site).hostname;
   } catch (error) {
     console.error(`siteverify failed: ${error instanceof Error ? error.message : String(error)}`);
     return false;
@@ -260,6 +273,65 @@ async function subscribe(request: Request, env: Env, c: Config): Promise<Respons
   const url = `${c.site}${NEWSLETTER}/confirmar/?${linkQuery(email, await confirmToken(email, c.secret))}`;
   const sent = await c.resend.send({ from: c.from, reply_to: owner.email, to: [email], ...confirmMail(c.site, url) });
   return go(c.site, sent ? "pending" : "error");
+}
+
+// Reserva un hueco en el tope diario de mensajes de contacto. Como en reserve(), KV no es atómico y el tope puede
+// pasarse por poco con muchas peticiones a la vez.
+async function reserveContact(c: Config): Promise<boolean> {
+  const dayKey = `contact-day:${new Date().toISOString().slice(0, 10)}`;
+  const sent = Number.parseInt((await c.limits.get(dayKey)) ?? "0", 10) || 0;
+  if (sent >= c.dailyContactLimit) {
+    return false;
+  }
+  await c.limits.put(dayKey, String(sent + 1), { expirationTtl: 2 * 24 * 60 * 60 });
+  return true;
+}
+
+// Formulario de contacto: el mensaje llega al buzón de owner.email con reply_to al correo de quien escribe, así se
+// contesta directamente. Nunca se envía nada a la dirección que pone el formulario, para que no sirva para mandar spam.
+async function contactMessage(request: Request, env: Env, c: Config): Promise<Response> {
+  const data = await form(request);
+  if (data === null) {
+    return goContact(c.site, "error");
+  }
+  if (clean(data.get("website"), 200) !== "") {
+    return goContact(c.site, "sent");
+  }
+  const name = clean(data.get("name"), LIMITS.name);
+  const email = clean(data.get("email"), LIMITS.email).toLowerCase();
+  const raw = typeof data.get("message") === "string" ? (data.get("message") as string) : "";
+  const message = raw.replace(/\r\n?/g, "\n").trim().slice(0, LIMITS.message);
+  if (!EMAIL.test(email)) {
+    return goContact(c.site, "invalid");
+  }
+  if (name === "" || message.length < LIMITS.minMessage) {
+    return goContact(c.site, "short");
+  }
+  if ((message.match(URLS) ?? []).length > LIMITS.links || HAS_URL.test(name)) {
+    return goContact(c.site, "links");
+  }
+  if (data.get("acepto") !== "si") {
+    return goContact(c.site, "consent");
+  }
+  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+  if (env.CONTACT_LIMIT !== undefined && !(await env.CONTACT_LIMIT.limit({ key: ip })).success) {
+    return goContact(c.site, "limited");
+  }
+  if (!(await human(clean(data.get("cf-turnstile-response"), 4096), ip, c, CONTACT_ACTION))) {
+    return goContact(c.site, "bot");
+  }
+  if (!(await reserveContact(c))) {
+    console.error("contact: daily limit reached");
+    return goContact(c.site, "busy");
+  }
+  const sent = await c.resend.send({
+    from: c.contactFrom,
+    to: [owner.email],
+    reply_to: email,
+    subject: `Contacto web: ${name}`,
+    text: `${name} <${email}> te ha escrito desde ${new URL(c.site).hostname}:\n\n${message}\n\n--\nResponde a este correo para contestarle.`,
+  });
+  return goContact(c.site, sent ? "sent" : "error");
 }
 
 async function confirm(request: Request, c: Config): Promise<Response> {
@@ -333,6 +405,7 @@ const routes: Record<
   { handler: (request: Request, env: Env, c: Config) => Promise<Response>; sameOrigin: boolean }
 > = {
   "/api/subscribe": { handler: subscribe, sameOrigin: true },
+  "/api/contact": { handler: contactMessage, sameOrigin: true },
   "/api/confirm": { handler: (request, _env, c) => confirm(request, c), sameOrigin: true },
   "/api/unsubscribe": { handler: (request, _env, c) => unsubscribe(request, c), sameOrigin: false },
 };
@@ -357,15 +430,16 @@ export default {
     if (route.sameOrigin && request.headers.get("origin") !== new URL(site).origin) {
       return text(403, "cross-site request");
     }
+    const fail = () => (url.pathname === "/api/contact" ? goContact(site, "error") : go(site, "error"));
     const c = config(env, request);
     if (c === null) {
-      return go(site, "error");
+      return fail();
     }
     try {
       return await route.handler(request, env, c);
     } catch (error) {
       console.error(`${url.pathname} failed: ${error instanceof Error ? error.message : String(error)}`);
-      return go(site, "error");
+      return fail();
     }
   },
 } satisfies ExportedHandler<Env>;
