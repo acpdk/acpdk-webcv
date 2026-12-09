@@ -48,6 +48,22 @@ export const skills = [
   "Desarrollo a medida",
 ];
 
+// Apps open source. Sin enlace mientras el repositorio siga siendo privado.
+export const projects: { name: string; kind: string; text: string; status: string; href?: string }[] = [
+  {
+    name: "ObdNex",
+    kind: "Diagnosis OBD-II para Android",
+    text: "Lee y borra averías con el móvil y un adaptador ELM327, revisa todos los módulos y muestra datos en directo. Sin anuncios ni pagos.",
+    status: "En desarrollo · pronto en Google Play",
+  },
+  {
+    name: "MyCheckCar",
+    kind: "Gastos y mantenimiento del coche",
+    text: "Repostajes, mantenimientos, seguro y cualquier otro gasto, con el consumo, el coste por kilómetro y un aviso antes de la próxima revisión.",
+    status: "En desarrollo · código abierto muy pronto",
+  },
+];
+
 export const adkosFacts = [
   { label: "kernel", text: "Microkernel pequeño. Drivers, archivos, red e interfaz van fuera, aislados." },
   { label: "arranque", text: "Cargador UEFI propio con firmas híbridas Ed25519 + ML-DSA-65." },

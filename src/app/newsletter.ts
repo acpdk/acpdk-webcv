@@ -8,7 +8,7 @@ export const TURNSTILE_ACTION = "newsletter";
 
 export const newsletter = {
   name: "La newsletter de acpdk",
-  pitch: "Un correo al día sobre coches y la tecnología que los mueve, contado sin humo.",
+  pitch: "Las noticias de motor y tecnología que leo cada día, en un correo. La escribo por gusto.",
   label: "Tu correo",
   placeholder: "tu@correo.com",
   button: "Suscribirme",
