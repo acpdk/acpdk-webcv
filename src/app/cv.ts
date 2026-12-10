@@ -48,13 +48,14 @@ export const skills = [
   "Desarrollo a medida",
 ];
 
-// Apps open source. Sin enlace mientras el repositorio siga siendo privado.
+// Apps open source. Sin enlace (href) mientras el repositorio siga siendo privado.
 export const projects: { name: string; kind: string; text: string; status: string; href?: string }[] = [
   {
     name: "ObdNex",
     kind: "Diagnosis OBD-II para Android",
     text: "Lee y borra averías con el móvil y un adaptador ELM327, revisa todos los módulos y muestra datos en directo. Sin anuncios ni pagos.",
     status: "En desarrollo · pronto en Google Play",
+    href: "https://github.com/acpdk/obdnex",
   },
   {
     name: "MyCheckCar",

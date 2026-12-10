@@ -46,12 +46,11 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
               <h3>{project.name}</h3>
               <p class="kind">{project.kind}</p>
               <p>{project.text}</p>
-              {project.href ? (
+              <p class="mono status">{project.status}</p>
+              {project.href && (
                 <a class="link" href={project.href} rel="noopener">
                   Ver en GitHub<Icon name="arrow" />
                 </a>
-              ) : (
-                <p class="mono status">{project.status}</p>
               )}
             </li>
           ))
