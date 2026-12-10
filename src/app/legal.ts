@@ -1,8 +1,8 @@
-// Textos legales: los mismos que en web-acpdk (src/content/legal/es y messages notice_*), adaptados a esta página.
+// Legal texts: the same as in web-acpdk (src/content/legal/es and messages notice_*), adapted to this site.
 
 export const LEGAL = "/es/legal";
 
-// Fecha de la última revisión de los textos legales. Cámbiala cuando cambie cualquiera de ellos.
+// Date of the last revision of the legal texts. Update it whenever any of them changes.
 export const legalUpdated = new Date("2026-12-09");
 
 export const legalPages = [
@@ -21,7 +21,7 @@ export type LegalSlug = (typeof legalPages)[number]["slug"];
 
 export const legalPath = (slug: LegalSlug) => `${LEGAL}/${slug}/`;
 
-// Datos del titular que exige el artículo 10 de la LSSI, los mismos que en el aviso legal de web-acpdk.
+// Owner details required by article 10 of the Spanish LSSI law, the same as in the legal notice of web-acpdk.
 export const holder = {
   legalName: "Iván Martínez Muñoz",
   taxId: "45857972C",

@@ -1,8 +1,8 @@
-// Worker de acpdk.com: sirve los archivos estáticos de dist/, atiende la suscripción a la newsletter y el formulario
-// de contacto.
-// Hace lo mismo que la API de web-acpdk (api/handlers.ts) pero sin base de datos: Resend guarda los
-// contactos y los enlaces van firmados con HMAC. Los tokens son los mismos que los de web-acpdk, así
-// que los enlaces de baja de los correos ya enviados siguen funcionando si UNSUBSCRIBE_SECRET no cambia.
+// acpdk.com Worker: serves the static assets from dist/ and handles the newsletter subscription and the contact
+// form.
+// It does the same as the web-acpdk API (api/handlers.ts) but without a database: Resend stores the
+// contacts and links are signed with HMAC. Tokens are the same as in web-acpdk, so the unsubscribe
+// links of emails already sent keep working as long as UNSUBSCRIBE_SECRET does not change.
 
 import { CONTACT_ACTION, type ContactResult, contactResultPath, LIMITS } from "../src/app/contact.ts";
 import { NEWSLETTER, type Result, resultPath, TURNSTILE_ACTION } from "../src/app/newsletter.ts";
@@ -30,11 +30,11 @@ interface Env {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const BODY_BYTES = 8 * 1024;
-// Tope de correos de confirmación al día, para que un ataque no agote el cupo de Resend que comparten otras webs.
+// Daily cap on confirmation emails, so an attack cannot exhaust the Resend quota shared with other sites.
 const DAILY_CONFIRM_LIMIT = 20;
-// Un mismo correo no recibe más de una confirmación al día, aunque alguien lo meta muchas veces.
+// One address gets at most one confirmation a day, even if someone submits it many times.
 const RESEND_COOLDOWN_SECONDS = 24 * 60 * 60;
-// Tope de mensajes de contacto al día, por la misma razón.
+// Daily cap on contact messages, for the same reason.
 const DAILY_CONTACT_LIMIT = 30;
 const URLS = /https?:\/\/|www\./gi;
 const HAS_URL = /https?:\/\/|www\./i;
@@ -192,8 +192,8 @@ async function form(request: Request): Promise<FormData | null> {
   return request.formData();
 }
 
-// Valida el token de Turnstile en el servidor: tiene que ser correcto, de la acción del formulario y emitido en
-// el dominio de la web. Si Siteverify falla o no responde, se rechaza (falla cerrado).
+// Validates the Turnstile token on the server: it must be valid, for the form's action and issued on
+// the site's hostname. If Siteverify fails or does not answer, the request is rejected (fails closed).
 async function human(token: string, ip: string, c: Config, action = TURNSTILE_ACTION): Promise<boolean> {
   if (token === "" || token.length > 2048) {
     return false;
@@ -217,9 +217,9 @@ async function human(token: string, ip: string, c: Config, action = TURNSTILE_AC
   }
 }
 
-// Reserva un envío de confirmación: como mucho uno al día por correo y dailyLimit al día en total.
-// KV no es atómico, así que con muchas peticiones a la vez el tope puede pasarse por poco; basta para proteger el cupo.
-// El correo se guarda como HMAC, nunca en claro.
+// Reserves a confirmation email: at most one a day per address and dailyLimit a day in total.
+// KV is not atomic, so under many concurrent requests the cap can be slightly exceeded; enough to protect the quota.
+// The address is stored as an HMAC, never in clear.
 async function reserve(email: string, c: Config): Promise<"ok" | "recent" | "busy"> {
   const recentKey = `recent:${await sign(`limite:${email}`, c.secret)}`;
   if ((await c.limits.get(recentKey)) !== null) {
@@ -275,8 +275,8 @@ async function subscribe(request: Request, env: Env, c: Config): Promise<Respons
   return go(c.site, sent ? "pending" : "error");
 }
 
-// Reserva un hueco en el tope diario de mensajes de contacto. Como en reserve(), KV no es atómico y el tope puede
-// pasarse por poco con muchas peticiones a la vez.
+// Reserves a slot in the daily cap on contact messages. As in reserve(), KV is not atomic and the cap can be
+// slightly exceeded under many concurrent requests.
 async function reserveContact(c: Config): Promise<boolean> {
   const dayKey = `contact-day:${new Date().toISOString().slice(0, 10)}`;
   const sent = Number.parseInt((await c.limits.get(dayKey)) ?? "0", 10) || 0;
@@ -287,8 +287,8 @@ async function reserveContact(c: Config): Promise<boolean> {
   return true;
 }
 
-// Formulario de contacto: el mensaje llega al buzón de owner.email con reply_to al correo de quien escribe, así se
-// contesta directamente. Nunca se envía nada a la dirección que pone el formulario, para que no sirva para mandar spam.
+// Contact form: the message goes to the owner.email inbox with reply_to set to the sender's address, so a plain
+// reply works. Nothing is ever sent to the address typed in the form, so it cannot be used to send spam.
 async function contactMessage(request: Request, env: Env, c: Config): Promise<Response> {
   const data = await form(request);
   if (data === null) {
@@ -379,8 +379,8 @@ async function unsubscribe(request: Request, c: Config): Promise<Response> {
   return go(c.site, valid ? "unsubscribed" : "error");
 }
 
-// Rellena los campos ocultos de las páginas de confirmar y de baja con los datos del enlace del correo,
-// así esas páginas funcionan sin JavaScript y la CSP sigue sin permitir scripts.
+// Fills the hidden fields of the confirm and unsubscribe pages with the data from the email link,
+// so those pages work without JavaScript and the CSP still allows no scripts.
 async function linkPage(request: Request, env: Env, site: string): Promise<Response> {
   const query = new URL(request.url).searchParams;
   const email = clean(query.get("email"), 254).toLowerCase();

@@ -1,12 +1,12 @@
-// Datos de la página: todo el texto visible que se repite y los enlaces viven aquí.
+// Site data: all repeated visible text and the links live here.
 
 export const owner = {
   name: "Iván Martínez",
   handle: "acpdk",
   role: "Automoción y apps open source",
-  // Página de GitHub Sponsors. Vacía mientras GitHub la revisa: sin ella no se muestra ningún enlace de apoyo.
+  // GitHub Sponsors page. Empty while GitHub reviews it: without it no support link is shown.
   sponsors: "",
-  // Solo para los textos legales (la LSSI exige un correo) y como destino del formulario. La portada no lo muestra.
+  // Only for the legal texts (Spanish LSSI law requires an email) and as the contact form's destination. The home page does not show it.
   email: "hola@acpdk.com",
 };
 

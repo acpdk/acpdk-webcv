@@ -1,7 +1,7 @@
-// acpdk.com en Cloudflare Workers: archivos estáticos de dist/ y un Worker pequeño para la newsletter y el contacto.
-// Despliegue: `pnpm build` y después `npx wrangler deploy`, o Workers Builds conectado a este repo.
-// Secretos (Configuración → Variables y secretos del Worker): RESEND_API_KEY, UNSUBSCRIBE_SECRET, RESEND_SEGMENT_ID
-// y TURNSTILE_SECRET (clave secreta del widget de Turnstile «acpdk.com newsletter»).
+// acpdk.com on Cloudflare Workers: static assets from dist/ and a small Worker for the newsletter and the contact form.
+// Deploy: `pnpm build` then `npx wrangler deploy`, or Workers Builds connected to this repository.
+// Secrets (Worker Settings → Variables and Secrets): RESEND_API_KEY, UNSUBSCRIBE_SECRET, RESEND_SEGMENT_ID
+// and TURNSTILE_SECRET (secret key of the "acpdk.com newsletter" Turnstile widget).
 {
   "name": "acpdk-webcv",
   "main": "worker/index.ts",

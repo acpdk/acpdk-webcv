@@ -1,6 +1,6 @@
 ---
-// Diseño de los textos legales, el mismo que LegalLayout.astro de web-acpdk.
-// Sin el script que resalta el índice al hacer scroll: la CSP de esta página no permite scripts propios.
+// Layout of the legal texts, the same as LegalLayout.astro in web-acpdk.
+// Without the script that highlights the table of contents on scroll: this site's CSP allows no own scripts.
 
 import Icon from "#src/app/components/Icon.astro";
 import Layout from "#src/app/Layout.astro";
@@ -106,7 +106,7 @@ const n = (index: number) => String(index + 1).padStart(2, "0");
   @media (max-width: 559px) { .updated span + span::before { display: none; } }
   .updated span + span::before { content: "·"; margin-right: var(--acp-space-5); margin-left: calc(-1 * var(--acp-space-5) + 6px); color: var(--acp-text-faint); }
 
-  /* Resumen */
+  /* Summary */
   .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: var(--acp-space-3); margin-block: clamp(32px, 4vw, 48px); }
   .sum-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--acp-space-3); align-items: baseline; padding: clamp(16px, 3vw, 24px); background: var(--acp-surface); border: 1px solid var(--acp-line); border-radius: var(--acp-radius-panel); box-shadow: var(--acp-edge); }
   .sum-n { font-size: var(--acp-fs-xs); color: var(--acp-accent); }
@@ -114,7 +114,7 @@ const n = (index: number) => String(index + 1).padStart(2, "0");
   .sum-card h2 { margin-top: 0; font-size: var(--acp-fs-base); font-weight: var(--acp-fw-strong); line-height: var(--acp-lh-snug); }
   .sum-card p { margin-top: var(--acp-space-1); font-size: var(--acp-fs-sm); color: var(--acp-text-muted); }
 
-  /* Cuerpo: índice + texto */
+  /* Body: table of contents + text */
   .legal-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--acp-space-7); }
   .legal-body > * { min-width: 0; }
   @media (min-width: 960px) { .legal-body { grid-template-columns: 250px minmax(0, 1fr); gap: var(--acp-space-8); align-items: start; } .side { position: sticky; top: 84px; } }
@@ -131,7 +131,7 @@ const n = (index: number) => String(index + 1).padStart(2, "0");
   .help :global(.link) { margin: 0 -8px; word-break: break-all; }
   @media (max-width: 959px) { .help { display: none; } }
 
-  /* Texto */
+  /* Text */
   .prose { max-width: 760px; color: var(--acp-text-muted); font-size: var(--acp-fs-base); line-height: 1.7; counter-reset: sec; }
   .prose > :global(* + *) { margin-top: var(--acp-space-4); }
   .prose :global(h2) { counter-increment: sec; display: flex; gap: var(--acp-space-3); align-items: baseline; color: var(--acp-text); font-size: var(--acp-fs-xl); font-weight: var(--acp-fw-strong); letter-spacing: var(--acp-tracking-display); line-height: var(--acp-lh-tight); margin-top: var(--acp-space-8); padding-top: var(--acp-space-6); border-top: 1px solid var(--acp-line); scroll-margin-top: 84px; }
@@ -149,7 +149,7 @@ const n = (index: number) => String(index + 1).padStart(2, "0");
   .prose :global(dt) { color: var(--acp-text); font-weight: var(--acp-fw-medium); }
   @media (max-width: 559px) { .prose :global(dl) { grid-template-columns: 1fr; gap: 2px; } .prose :global(dd) { margin-bottom: var(--acp-space-3); } }
 
-  /* Tarjetas dentro del texto (una por finalidad, por derecho…) */
+  /* Cards inside the text (one per purpose, per right…) */
   .prose :global(.cards) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--acp-space-3); }
   .prose :global(.card) { padding: var(--acp-space-5); background: var(--acp-surface); border: 1px solid var(--acp-line); border-radius: var(--acp-radius-panel); font-size: var(--acp-fs-sm); line-height: 1.6; }
   .prose :global(.card h3) { margin-top: 0; font-size: var(--acp-fs-base); }
