@@ -48,7 +48,7 @@ export const skills = [
   "Desarrollo a medida",
 ];
 
-// Apps open source. Sin enlace (href) mientras el repositorio siga siendo privado.
+// Open source apps. No link (href) while the repository is still private.
 export const projects: { name: string; kind: string; text: string; status: string; href?: string }[] = [
   {
     name: "ObdNex",
