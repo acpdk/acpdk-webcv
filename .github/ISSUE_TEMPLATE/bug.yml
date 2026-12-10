@@ -1,0 +1,30 @@
+name: Bug report
+description: Something on the site is broken, wrong or hard to use.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: For security issues, do not use this form. Report them privately from the Security tab.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page, for example https://acpdk.com/.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what you expected
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device

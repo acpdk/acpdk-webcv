@@ -101,8 +101,8 @@ Filtros, en orden: origen, honeypot, nombre y mensaje mínimos, como mucho 3 enl
 
 Los tokens, la base, el símbolo y los iconos vienen de `web-acpdk` (`src/app/styles/tokens.css`, `src/app/styles/base.css`, `src/app/components/Mark.astro` e `Icon.astro`). Si cambian allí, hay que copiarlos aquí.
 
-## Licencia
+## License
 
-Repositorio privado. © 2026 Iván Martínez (acpdk). Todos los derechos reservados: el código, los textos y la marca no se pueden copiar ni reutilizar sin permiso.
+[MIT](LICENSE). To report a security issue, see [SECURITY.md](SECURITY.md); to contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Las fuentes de `public/fonts/` son de sus autores y mantienen su licencia SIL Open Font License 1.1 (ver `public/fonts/LICENSE.txt`).
+The fonts in `public/fonts/` belong to their authors and keep their SIL Open Font License 1.1 (see `public/fonts/LICENSE.txt`).
