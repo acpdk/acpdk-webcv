@@ -1,9 +1,9 @@
-// Textos de la newsletter, los mismos que en web-acpdk (src/app/messages/es.ts).
-// Los usan tanto las páginas como el Worker que envía los correos.
+// Newsletter texts, the same as in web-acpdk (src/app/messages/es.ts).
+// Used by both the pages and the Worker that sends the emails.
 
 export const NEWSLETTER = "/es/newsletter";
 
-// Acción del widget de Turnstile. El Worker comprueba que el token se emitió para ella.
+// Turnstile widget action. The Worker checks that the token was issued for it.
 export const TURNSTILE_ACTION = "newsletter";
 
 export const newsletter = {

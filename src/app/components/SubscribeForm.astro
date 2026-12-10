@@ -1,8 +1,8 @@
 ---
-// Formulario de suscripción: envía a /api/subscribe y el Worker redirige a la página de estado.
-// Lo protege Cloudflare Turnstile, que el Worker valida en el servidor. La clave pública del widget llega en el
-// build con PUBLIC_TURNSTILE_SITEKEY; sin ella el widget no se pinta y el Worker rechaza las altas. El script de
-// Turnstile lo carga Layout.astro, una sola vez para toda la página.
+// Subscription form: posts to /api/subscribe and the Worker redirects to the status page.
+// Protected by Cloudflare Turnstile, which the Worker validates on the server. The widget's public site key comes in
+// at build time through PUBLIC_TURNSTILE_SITEKEY; without it the widget is not rendered and the Worker rejects
+// sign-ups. Layout.astro loads the Turnstile script once for the whole page.
 import { PUBLIC_TURNSTILE_SITEKEY as sitekey } from "astro:env/client";
 import Icon from "#src/app/components/Icon.astro";
 import { legalPath } from "#src/app/legal.ts";

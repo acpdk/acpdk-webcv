@@ -1,8 +1,8 @@
-// Textos del formulario de contacto. Los usan la portada, las páginas de estado y el Worker que lo atiende.
+// Contact form texts. Used by the home page, the status pages and the Worker that handles the form.
 
 export const CONTACT = "/es/contacto";
 
-// Acción del widget de Turnstile. El Worker comprueba que el token se emitió para ella.
+// Turnstile widget action. The Worker checks that the token was issued for it.
 export const CONTACT_ACTION = "contact";
 
 export const LIMITS = { name: 80, email: 254, message: 4000, minMessage: 10, links: 3 };

@@ -1,56 +1,58 @@
 # acpdk-webcv
 
-Landing minimalista de Iván Martínez (acpdk), a modo de resumen o CV: una presentación breve, su trayectoria en automoción, en qué está centrado ahora ([adkos](https://adkos.dev/es/)) y enlaces a sus redes. Se publica en acpdk.com con el diseño y el stack de la web anterior: Astro genera HTML estático y Cloudflare Workers lo sirve. Un Worker pequeño (`worker/`) atiende la suscripción a la newsletter y el formulario de contacto con Resend.
+Minimal landing page of Iván Martínez (acpdk), as a short résumé: a brief introduction, his career in the automotive trade, what he is focused on now ([adkos](https://adkos.dev/es/)) and links to his profiles. It is published on acpdk.com with the design and stack of the previous site: Astro generates static HTML and Cloudflare Workers serves it. A small Worker (`worker/`) handles the newsletter subscription and the contact form with Resend.
 
-## Estructura
+The site's visible text is in Spanish; everything else in the repository is in English.
 
-| Ruta | Para qué |
+## Structure
+
+| Path | Purpose |
 |---|---|
-| `src/app/site.ts` | Datos del titular, enlaces y redes |
-| `src/app/cv.ts` | Trayectoria, cifras, aptitudes y datos de adkos |
-| `src/app/Layout.astro` | `<head>`, cabecera y pie comunes |
-| `src/app/components/` | Símbolo de acpdk (`Mark.astro`) e iconos |
-| `src/app/styles/` | Tokens DK y base, copiados de `web-acpdk`, y estilos de la portada |
-| `src/pages/` | Portada, textos legales en `es/legal/` y `404` |
-| `public/` | Fuentes, iconos, `robots.txt` y `_headers` (CSP y cabeceras de seguridad) |
-| `scripts/verify-dist.ts` | Comprueba el build: sin scripts ni estilos en línea, enlaces internos y peso |
-| `src/app/newsletter.ts` | Textos de la newsletter, compartidos por las páginas y el Worker |
-| `src/pages/es/newsletter/` | Páginas de confirmar, baja y estado, en las mismas rutas que la web anterior |
-| `worker/` | Worker: suscripción, confirmación y baja con Resend, y plantillas de correo |
-| `public/_redirects` | Rutas antiguas de acpdk.com que redirigen a la nueva |
-| `wrangler.jsonc` | Configuración de Cloudflare Workers |
+| `src/app/site.ts` | Owner details, links and profiles |
+| `src/app/cv.ts` | Career, figures, skills, projects and adkos details |
+| `src/app/Layout.astro` | Shared `<head>`, header and footer |
+| `src/app/components/` | acpdk mark (`Mark.astro`), icons and forms |
+| `src/app/styles/` | DK tokens and base, copied from `web-acpdk`, and home page styles |
+| `src/pages/` | Home page, legal texts in `es/legal/` and `404` |
+| `public/` | Fonts, icons, `robots.txt` and `_headers` (CSP and security headers) |
+| `scripts/verify-dist.ts` | Checks the build: no inline scripts or styles, internal links and size |
+| `src/app/newsletter.ts` | Newsletter texts, shared by the pages and the Worker |
+| `src/pages/es/newsletter/` | Confirm, unsubscribe and status pages, on the same routes as the previous site |
+| `worker/` | Worker: subscription, confirmation and unsubscribe with Resend, contact form, and email templates |
+| `public/_redirects` | Old acpdk.com routes that redirect to the new ones |
+| `wrangler.jsonc` | Cloudflare Workers configuration |
 
-## Desarrollo
+## Development
 
-Requisitos: Node.js 26 (`.nvmrc`) y pnpm 12.
+Requirements: Node.js 26 (`.nvmrc`) and pnpm 12.
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-| Script | Hace |
+| Script | Does |
 |---|---|
-| `pnpm dev` | Servidor de desarrollo en `http://localhost:4321` |
-| `pnpm check` | Biome, `astro check` y tipos del Worker |
-| `pnpm build` | Genera `dist/` y lo verifica |
-| `pnpm preview` | Sirve `dist/` en local |
+| `pnpm dev` | Development server on `http://localhost:4321` |
+| `pnpm check` | Biome, `astro check` and the Worker types |
+| `pnpm build` | Builds `dist/` and verifies it |
+| `pnpm preview` | Serves `dist/` locally |
 
-## Publicar en Cloudflare
+## Deploying to Cloudflare
 
-La web se publica como un Worker con archivos estáticos. `public/_headers` añade la CSP y las cabeceras de seguridad, igual que el Caddyfile de `web-acpdk`.
+The site is deployed as a Worker with static assets. `public/_headers` adds the CSP and the security headers, like the Caddyfile of `web-acpdk`.
 
-**Con Workers Builds (recomendado).** En el panel de Cloudflare: Workers y Pages → Crear → Importar un repositorio → `acpdk/acpdk-webcv`, con estos datos:
+**With Workers Builds (recommended).** In the Cloudflare dashboard: Workers & Pages → Create → Import a repository → `acpdk/acpdk-webcv`, with:
 
-| Campo | Valor |
+| Field | Value |
 |---|---|
-| Comando de build | `pnpm build` |
-| Comando de despliegue | `npx wrangler deploy` |
-| Variable de build | `SITE_ORIGIN`, opcional: el dominio final si no es `https://acpdk.com` |
+| Build command | `pnpm build` |
+| Deploy command | `npx wrangler deploy` |
+| Build variable | `SITE_ORIGIN`, optional: the final domain if it is not `https://acpdk.com` |
 
-Cada push a `main` publica la web. Después se añade el dominio en el Worker, en Configuración → Dominios y rutas.
+Every push to `main` deploys the site. Then add the domain to the Worker, under Settings → Domains & Routes.
 
-**A mano**, con una sesión de Wrangler iniciada:
+**By hand**, with a Wrangler session:
 
 ```sh
 pnpm build
@@ -59,47 +61,47 @@ npx wrangler deploy
 
 ## Newsletter
 
-El formulario de la portada envía a `/api/subscribe`. El Worker manda un correo de confirmación (doble opt-in) y, al confirmar, añade el contacto al segmento de Resend y envía la bienvenida con su enlace de baja y la cabecera `List-Unsubscribe` de un clic. No hay base de datos: los contactos viven en Resend y los enlaces van firmados con HMAC.
+The form on the home page posts to `/api/subscribe`. The Worker sends a confirmation email (double opt-in) and, once confirmed, adds the contact to the Resend segment and sends the welcome email with its unsubscribe link and a one-click `List-Unsubscribe` header. There is no database: contacts live in Resend and links are signed with HMAC.
 
-Los tokens se calculan igual que en `web-acpdk`. Si `UNSUBSCRIBE_SECRET` es el mismo de antes, los enlaces de baja y de confirmación de los correos ya enviados siguen funcionando.
+Tokens are computed as in `web-acpdk`. If `UNSUBSCRIBE_SECRET` is the same as before, the unsubscribe and confirmation links of emails already sent keep working.
 
-Secretos del Worker (Cloudflare → Worker → Configuración → Variables y secretos), los mismos que usaba la API de `web-acpdk`:
+Worker secrets (Cloudflare → Worker → Settings → Variables and Secrets), the same ones the `web-acpdk` API used:
 
-| Nombre | Tipo | Qué es |
+| Name | Type | What it is |
 |---|---|---|
-| `RESEND_API_KEY` | Secreto | Clave de la API de Resend |
-| `UNSUBSCRIBE_SECRET` | Secreto | Clave para firmar los enlaces. Usa la misma que antes |
-| `RESEND_SEGMENT_ID` | Secreto | Segmento de Resend de la newsletter |
-| `TURNSTILE_SECRET` | Secreto | Clave secreta del widget de Turnstile «acpdk.com newsletter» |
+| `RESEND_API_KEY` | Secret | Resend API key |
+| `UNSUBSCRIBE_SECRET` | Secret | Key that signs the links. Use the same one as before |
+| `RESEND_SEGMENT_ID` | Secret | Resend segment of the newsletter |
+| `TURNSTILE_SECRET` | Secret | Secret key of the "acpdk.com newsletter" Turnstile widget |
 
-La clave pública del widget está en `astro.config.ts`. `PUBLIC_TURNSTILE_SITEKEY` la sustituye en local, por ejemplo con la de pruebas. Los topes diarios se guardan en el KV `LIMITS`, ya enlazado en `wrangler.jsonc`.
+The widget's public site key is in `astro.config.ts`. `PUBLIC_TURNSTILE_SITEKEY` overrides it locally, for example with the testing key. Daily caps are stored in the `LIMITS` KV namespace, already bound in `wrangler.jsonc`.
 
-`SITE_URL` y `NEWSLETTER_FROM` están en `wrangler.jsonc`. El remitente tiene que ser de un dominio verificado en Resend.
+`SITE_URL` and `NEWSLETTER_FROM` are in `wrangler.jsonc`. The sender must belong to a domain verified in Resend.
 
-### Protección contra bots
+### Bot protection
 
-Antes de llamar a Resend, cada alta pasa por estos filtros, en orden:
+Before calling Resend, each sign-up goes through these filters, in order:
 
-1. Origen: solo se aceptan envíos desde la propia web.
-2. Honeypot: un campo oculto que solo rellenan los bots.
-3. Límite por IP: 2 intentos por minuto.
-4. Cloudflare Turnstile, validado en el servidor con Siteverify. El token tiene que ser válido, de la acción `newsletter` y del dominio de `SITE_URL`. Si Siteverify no responde, se rechaza.
-5. Topes diarios en KV: como mucho una confirmación al día por correo (guardado como HMAC, nunca en claro) y `DAILY_CONFIRM_LIMIT` (20) al día en total, para no agotar el cupo de Resend que comparten otras webs.
-6. Doble opt-in: nadie entra en la lista sin confirmar desde su buzón.
+1. Origin: only submissions from the site itself are accepted.
+2. Honeypot: a hidden field that only bots fill in.
+3. Per-IP limit: 2 attempts per minute.
+4. Cloudflare Turnstile, validated on the server with Siteverify. The token must be valid, for the `newsletter` action and for the `SITE_URL` hostname. If Siteverify does not answer, the sign-up is rejected.
+5. Daily caps in KV: at most one confirmation a day per address (stored as an HMAC, never in clear) and `DAILY_CONFIRM_LIMIT` (20) a day in total, so the Resend quota shared with other sites is not exhausted.
+6. Double opt-in: nobody joins the list without confirming from their inbox.
 
-Sin `TURNSTILE_SECRET` o sin el KV, el Worker rechaza todas las altas.
+Without `TURNSTILE_SECRET` or the KV namespace, the Worker rejects every sign-up.
 
-Para probarlo en local, crea `.dev.vars` con esas variables (no se sube al repo) y ejecuta `pnpm build && npx wrangler dev`. Con las [claves de prueba de Turnstile](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) no hace falta un widget real. `RESEND_BASE_URL` y `TURNSTILE_VERIFY_URL` permiten apuntar a servidores simulados.
+To try it locally, create `.dev.vars` with those variables (it is not committed) and run `pnpm build && npx wrangler dev`. With the [Turnstile testing keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) no real widget is needed. `RESEND_BASE_URL` and `TURNSTILE_VERIFY_URL` point the Worker at mock servers.
 
-## Formulario de contacto
+## Contact form
 
-La portada no muestra ningún correo: se escribe desde el formulario de la sección Contacto, que envía a `/api/contact`. El Worker manda el mensaje a `owner.email` (`src/app/site.ts`) desde `CONTACT_FROM`, con `reply_to` al correo de quien escribe, así que basta con responder. Nunca envía nada a la dirección que pone el formulario. Sin JavaScript propio: el Worker redirige a `/es/contacto/estado/<resultado>/`.
+The home page shows no email address: visitors write through the form in the Contact section, which posts to `/api/contact`. The Worker sends the message to `owner.email` (`src/app/site.ts`) from `CONTACT_FROM`, with `reply_to` set to the sender's address, so a plain reply works. It never sends anything to the address typed in the form. No custom JavaScript: the Worker redirects to `/es/contacto/estado/<result>/`.
 
-Filtros, en orden: origen, honeypot, nombre y mensaje mínimos, como mucho 3 enlaces, 2 envíos por minuto e IP (`CONTACT_LIMIT`), Turnstile con la acción `contact` (el mismo widget que la newsletter, en modo «solo si hace falta») y `DAILY_CONTACT_LIMIT` (30) mensajes al día en el KV `LIMITS`. Los textos están en `src/app/contact.ts`.
+Filters, in order: origin, honeypot, minimum name and message, at most 3 links, 2 submissions per minute and IP (`CONTACT_LIMIT`), Turnstile with the `contact` action (the same widget as the newsletter, in "only when needed" mode) and `DAILY_CONTACT_LIMIT` (30) messages a day in the `LIMITS` KV namespace. The texts are in `src/app/contact.ts`.
 
-## Mantener el diseño al día
+## Keeping the design up to date
 
-Los tokens, la base, el símbolo y los iconos vienen de `web-acpdk` (`src/app/styles/tokens.css`, `src/app/styles/base.css`, `src/app/components/Mark.astro` e `Icon.astro`). Si cambian allí, hay que copiarlos aquí.
+The tokens, base styles, mark and icons come from `web-acpdk` (`src/app/styles/tokens.css`, `src/app/styles/base.css`, `src/app/components/Mark.astro` and `Icon.astro`). If they change there, copy them here.
 
 ## License
 

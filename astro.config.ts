@@ -10,7 +10,7 @@ export default defineConfig({
   prefetch: false,
   env: {
     schema: {
-      // Clave pública del widget «acpdk.com newsletter». En local se puede usar la de pruebas 1x00000000000000000000AA.
+      // Public site key of the "acpdk.com newsletter" widget. Locally, the testing key 1x00000000000000000000AA works.
       PUBLIC_TURNSTILE_SITEKEY: envField.string({
         context: "client",
         access: "public",

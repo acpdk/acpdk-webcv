@@ -1,5 +1,5 @@
-// Comprueba el resultado del build antes de publicarlo: que la CSP de public/_headers no rompa nada
-// (sin scripts propios ni estilos en línea), que los enlaces internos existan y que el peso siga siendo pequeño.
+// Checks the build output before publishing: that the CSP in public/_headers breaks nothing
+// (no own scripts or inline styles), that internal links exist and that the size stays small.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,7 +23,7 @@ for (const entry of readdirSync(root, { recursive: true, withFileTypes: true }))
   const html = readFileSync(path, "utf8");
   const report = (problem: string) => problems.push(`${name}: ${problem}`);
 
-  // El único script permitido es el de Turnstile, el mismo origen que deja pasar la CSP de public/_headers.
+  // The only script allowed is Turnstile's, the same origin the CSP in public/_headers lets through.
   for (const [tag] of html.matchAll(/<script\b[^>]*>/gi)) {
     if (!tag.includes('src="https://challenges.cloudflare.com/turnstile/v0/api.js"')) {
       report(`contains a script the CSP blocks: ${tag}`);

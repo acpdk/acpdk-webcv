@@ -1,4 +1,4 @@
-// Plantillas de correo, con el mismo aspecto que las de web-acpdk (api/mail.ts).
+// Email templates, with the same look as those of web-acpdk (api/mail.ts).
 import { mail as m } from "../src/app/newsletter.ts";
 
 const COLORS = {

@@ -1,4 +1,4 @@
-// Trayectoria, sacada del CV de Iván. Sin ubicaciones a propósito.
+// Career, taken from Iván's résumé. No locations on purpose.
 
 export const stats = [
   { n: "20", suffix: "+", text: "años en automoción" },
