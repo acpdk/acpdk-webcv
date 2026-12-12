@@ -21,13 +21,14 @@
 }
 
 h1 {
-  font-size: clamp(2.5rem, 7vw, var(--acp-fs-4xl));
+  font-size: clamp(2.25rem, 6vw, 4rem);
   line-height: var(--acp-lh-display);
   letter-spacing: var(--acp-tracking-tight);
   font-weight: var(--acp-fw-strong);
 }
 
 h1 em {
+  display: block;
   font-style: normal;
   color: var(--acp-text-muted);
   font-weight: var(--acp-fw-regular);
@@ -157,6 +158,7 @@ h1 em {
   font-size: var(--acp-fs-md);
   color: var(--acp-accent);
   font-weight: var(--acp-fw-medium);
+  letter-spacing: 0;
   margin-left: 2px;
 }
 
@@ -218,14 +220,26 @@ h1 em {
   display: grid;
   gap: var(--acp-space-2);
   align-content: start;
-  padding: var(--acp-space-5);
+  padding: var(--acp-space-4);
   color: var(--acp-text-muted);
+}
+
+@media (min-width: 720px) {
+  .projects li {
+    padding: var(--acp-space-5);
+  }
 }
 
 .projects h3 {
   color: var(--acp-text);
-  font-size: var(--acp-fs-lg);
+  font-size: var(--acp-fs-md);
   font-weight: var(--acp-fw-strong);
+}
+
+@media (min-width: 720px) {
+  .projects h3 {
+    font-size: var(--acp-fs-lg);
+  }
 }
 
 .projects .kind {
@@ -267,51 +281,8 @@ h1 em {
   }
 }
 
-.socials {
-  margin-top: var(--acp-space-6);
-  display: grid;
-  gap: var(--acp-space-3);
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-}
-
-.socials a {
-  display: flex;
-  align-items: center;
-  gap: var(--acp-space-3);
-  padding: var(--acp-space-4);
-  transition:
-    border-color var(--acp-dur-fast) var(--acp-ease),
-    transform var(--acp-dur-fast) var(--acp-ease);
-}
-
-.socials a:hover {
-  border-color: var(--acp-line-strong);
-}
-
-.socials a:active {
-  transform: scale(var(--acp-press));
-}
-
-.socials svg {
-  width: 20px;
-  height: 20px;
-  color: var(--acp-accent);
-}
-
-.socials span {
-  display: grid;
-  min-width: 0;
-}
-
-.socials b {
-  font-weight: var(--acp-fw-medium);
-}
-
-.socials small {
-  font-size: var(--acp-fs-sm);
-  color: var(--acp-text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
+.profiles {
+  margin-top: var(--acp-space-5);
 }
 
 .prose {

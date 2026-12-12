@@ -12,7 +12,6 @@ export const owner = {
 
 export const site = {
   name: "acpdk",
-  claim: "Tecnología útil",
   themeColor: { light: "#1f7a6b", dark: "#10151d" },
 };
 
@@ -20,14 +19,11 @@ export const adkos = {
   url: "https://adkos.dev/es/",
   repo: "https://github.com/adkosdev/adkos",
   x: "https://x.com/adkosdev",
-  sponsors: "https://github.com/sponsors/adkosdev",
 };
 
-export type SocialIcon = "linkedin" | "github" | "adkos" | "mail";
-
-export const socials: { name: string; label: string; href: string; icon: SocialIcon; me: boolean }[] = [
-  { name: "LinkedIn", label: "in/acpdk", href: "https://www.linkedin.com/in/acpdk", icon: "linkedin", me: true },
-  { name: "GitHub", label: "@acpdk", href: "https://github.com/acpdk", icon: "github", me: true },
-  { name: "adkos", label: "adkos.dev", href: adkos.url, icon: "adkos", me: false },
-  { name: "Contacto", label: "Escríbeme", href: "#contacto", icon: "mail", me: false },
+// Profiles shown beside the contact form. `me` marks the ones that are Iván's own (rel="me").
+export const profiles: { name: string; href: string; me: boolean }[] = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/acpdk", me: true },
+  { name: "GitHub", href: "https://github.com/acpdk", me: true },
+  { name: "adkos.dev", href: adkos.url, me: false },
 ];

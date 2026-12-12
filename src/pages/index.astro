@@ -5,27 +5,28 @@ import Icon from "#src/app/components/Icon.astro";
 import { contact } from "#src/app/contact.ts";
 import { adkosFacts, adkosStats, adkosStatus, experience, lessons, repoGroups } from "#src/app/cv.ts";
 import Layout from "#src/app/Layout.astro";
-import { adkos, owner, socials } from "#src/app/site.ts";
+import { adkos, owner, profiles } from "#src/app/site.ts";
 ---
 
 <Layout
   turnstile
   title={`${owner.name} · ${owner.handle}`}
-  description="Iván Martínez (acpdk). Mecánico de oficio y programador por gusto, autodidacta. Hoy investiga cómo trabajar con la IA, y lo prueba con adkos, el sistema operativo que soñaba de niño."
+  description="Iván Martínez (acpdk), programador autodidacta. Investiga cómo trabajar con la IA y lo pone a prueba con adkos, un sistema operativo escrito en Rust."
 >
   <section class="wrap hero" aria-labelledby="h-hero">
     <p class="kicker">
       <span class="live"><span class="pulse" aria-hidden="true"></span>{owner.name} · {owner.handle}</span>
       <span>{owner.role}</span>
     </p>
-    <h1 id="h-hero">Mecánico de oficio. <em>Programador por gusto.</em></h1>
+    <h1 id="h-hero">Aprendí a programar solo. <em>Hoy construyo un sistema operativo con IA.</em></h1>
     <p class="lead">
-      Llevo más de veinte años entre coches, de mecánico a jefe de taller. Programar nunca fue mi trabajo: era lo que hacía
-      al llegar a casa. Aprendí solo. Sin carrera y sin grandes empresas detrás, más allá de las que monté yo.
+      Programar nunca ha sido mi trabajo. Mi oficio fue la automoción durante más de veinte años, y el código era lo que
+      hacía al llegar a casa. No tengo carrera ni he trabajado de desarrollador: lo que sé lo aprendí por mi cuenta,
+      haciendo cosas.
     </p>
     <p class="lead">
-      Hoy dedico casi todo mi tiempo a una pregunta: cómo trabajar con la IA para sacarle de verdad el partido. La respuesta
-      la busco en <b>adkos</b>, el sistema operativo que soñaba de niño.
+      Hoy dedico casi todo mi tiempo a una pregunta: cómo trabajar con la IA para sacarle partido. La respuesta la busco
+      en <b>adkos</b>, el sistema operativo que quería hacer desde pequeño.
     </p>
     <nav class="actions" aria-label="Enlaces principales">
       <a class="btn btn-primary" href="#adkos">Conoce adkos<Icon name="arrow" /></a>
@@ -36,16 +37,16 @@ import { adkos, owner, socials } from "#src/app/site.ts";
   <section id="trayectoria" class="section" aria-labelledby="h-path">
     <div class="wrap">
       <p class="eyebrow"><span class="mono">01</span>De dónde vengo</p>
-      <h2 id="h-path" class="h2">Empecé con las manos <em>en el motor.</em></h2>
+      <h2 id="h-path" class="h2">Vengo de la automoción, <em>no de la informática.</em></h2>
       <div class="prose">
         <p>
-          Fui mecánico trece años. Por el camino monté mis propias empresas: una digital, que hacía webs y automatizaciones
-          para negocios del motor, y otra de enganches, con taller propio y una red de talleres por toda España. Después
-          dirigí un taller con su equipo y monté desde cero el área de flota de una empresa.
+          Empecé de mecánico, después monté dos empresas y acabé llevando un taller y una flota. Ya no me dedico a ello. Lo
+          cuento porque de ahí saqué mi forma de trabajar: no doy nada por bueno sin comprobarlo, y quien firma un trabajo
+          responde de él.
         </p>
         <p>
-          Del taller me traje tres cosas que hoy uso cada día: no dar nada por bueno sin comprobarlo, cada pieza en su sitio,
-          y quien firma el trabajo responde de él.
+          Todo ese tiempo programé por mi cuenta: webs, automatizaciones, un simulador de coches y bastantes proyectos que
+          no llegué a terminar.
         </p>
       </div>
       <ol class="cv" aria-label="Trayectoria">
@@ -74,22 +75,21 @@ import { adkos, owner, socials } from "#src/app/site.ts";
         </p>
         <p>
           En 2010 llevaba tiempo haciendo un simulador de coches, en la línea de rFactor y netKar Pro. Ahí empecé con el
-          machine learning y a entender cómo funcionaba aquello. Me impactó. Tuve claro que llegaría lo que está pasando ahora, quizá
-          no tan rápido. A mi alrededor casi nadie se lo creía. El tiempo me ha dado la razón.
+          machine learning y a entender cómo funcionaba aquello. Me impactó. Tuve claro que llegaría lo que está pasando
+          ahora, aunque no pensé que fuera tan rápido.
         </p>
         <p>
           Ahora que ha llegado, mucha gente tiene dudas, y es normal. No vengo a convencer a nadie ni a quitarle el sitio a
-          nadie. Solo quiero enseñar, con algo grande y a la vista, lo que se puede construir con ella. Quizá no sea el
-          trabajo del futuro, pero creo que merece que pensemos más en ello.
+          nadie. Solo quiero enseñar, con un proyecto grande y abierto, lo que se puede construir con ella. No sé cómo será
+          el trabajo dentro de unos años, pero creo que merece la pena probarlo en serio.
         </p>
         <p>
-          La forma en que trabajo con ella la he ido puliendo con tiempo. No la copié de ningún sitio: es mucha prueba y error,
-          muchos fallos y proyectos que se quedaron por el camino, y de cada uno aprendí algo que hoy uso.
+          La forma en que trabajo con ella la he ido puliendo con tiempo. No la copié de ningún sitio: salió de mucha prueba
+          y error y de proyectos que se quedaron por el camino.
         </p>
         <p>
           Con la IA pasa como con un mecánico nuevo. Trabaja rápido, sabe mucho y a veces se equivoca muy seguro de sí mismo.
-          Por eso no firma nada solo: lo que escribe un modelo lo revisa otro, alguien intenta romperlo y las pruebas dicen
-          si funciona. Cambios pequeños, el modelo justo para cada tarea y yo decidiendo qué entra.
+          Por eso no firma nada solo: todo lo que escribe se revisa y se prueba antes de entrar, y qué entra lo decido yo.
         </p>
       </div>
     </div>
@@ -102,27 +102,25 @@ import { adkos, owner, socials } from "#src/app/site.ts";
         <div class="now-text">
           <h2 id="h-now" class="h2">adkos, <em>el sueño de niño.</em></h2>
           <p class="sec-lead">
-            Empecé a trastear con un ordenador de juguete y una especie de BASIC. Un sistema operativo propio siempre me quedó
-            grande. Con la IA, por fin lo estoy haciendo. Y llega después de muchos intentos que no salieron: de cada uno saqué algo
-            para este.
+            Empecé a trastear con un ordenador de juguete y una especie de BASIC. Hacer un sistema operativo propio siempre
+            me quedó grande. Con la IA, por fin lo estoy haciendo.
           </p>
           <p class="note">
-            Es una meta personal, y también una demostración: que con la IA se pueden construir cosas grandes de verdad si una
-            persona la dirige con cabeza. Un sistema operativo no perdona. Un fallo de memoria o de aislamiento no se queda escondido mucho tiempo. De momento, la
-            respuesta va siendo que sí: ya arranca en tres equipos reales.
+            Es una meta personal, y también una demostración: que con la IA se pueden construir cosas grandes si una
+            persona la dirige con cabeza. Elegí un sistema operativo porque ahí los errores se notan: un fallo de memoria o
+            de aislamiento acaba saliendo.
           </p>
           <p class="note">
             Está montado como un buen taller. Cada servicio trabaja en su box, con su propia llave, y nadie tiene llave
             maestra. Si uno se lía, se le cierra la puerta, se le releva y los demás siguen a lo suyo.
           </p>
           <p class="note">
-            Le queda camino. Aún no es para el día a día y nadie de fuera lo ha auditado. Lo que falta está apuntado, a la
-            vista, y lo voy cerrando. Es open source, sin anuncios y sin nada que vender.
+            Le queda camino. Lo que falta está apuntado en el propio repositorio y lo voy cerrando. Es open source, sin
+            anuncios y sin nada que vender.
           </p>
           <div class="links-inline">
             <a class="link" href={adkos.url} rel="noopener">adkos.dev<Icon name="arrow" /></a>
             <a class="link" href={adkos.repo} rel="noopener">Colabora en GitHub<Icon name="arrow" /></a>
-            <a class="link" href={adkos.sponsors} rel="noopener">Apóyalo<Icon name="arrow" /></a>
             <a class="link" href={adkos.x} rel="noopener">@adkosdev en X<Icon name="arrow" /></a>
           </div>
         </div>
@@ -156,8 +154,8 @@ import { adkos, owner, socials } from "#src/app/site.ts";
       <p class="eyebrow"><span class="mono">04</span>Lo que publico</p>
       <h2 id="h-projects" class="h2">Lo publico <em>por gusto.</em></h2>
       <p class="sec-lead next-lead">
-        No escondo nada. El código, las pruebas y lo que falla están en GitHub. Hay apps que uso yo, bases para no empezar
-        cada proyecto de cero y lo que rodea a adkos. Casi todo lo ha escrito la IA, y todo lo he dirigido yo.
+        Lo que publico, lo publico entero: el código, las pruebas y lo que falla. Hay apps que uso yo, bases para no
+        empezar cada proyecto de cero y lo que rodea a adkos. Casi todo lo ha escrito la IA, y todo lo he dirigido yo.
       </p>
       {
         repoGroups.map((group) => (
@@ -180,7 +178,7 @@ import { adkos, owner, socials } from "#src/app/site.ts";
         ))
       }
       <p class="note support">
-        <a class="link" href="https://github.com/acpdk" rel="me noopener">Todos mis repositorios en GitHub<Icon name="arrow" /></a>
+        <a class="link" href="https://github.com/acpdk" rel="me noopener">Mi perfil de GitHub<Icon name="arrow" /></a>
       </p>
       {
         owner.sponsors && (
@@ -199,30 +197,20 @@ import { adkos, owner, socials } from "#src/app/site.ts";
         <p class="eyebrow"><span class="mono">05</span>Contacto</p>
         <h2 id="h-contact" class="h2">{contact.title}</h2>
         <p class="sec-lead next-lead">{contact.lead}</p>
+        <ul class="links-inline profiles" aria-label="Dónde encontrarme">
+          {
+            profiles.map((profile) => (
+              <li>
+                <a class="link" href={profile.href} rel={profile.me ? "me noopener" : "noopener"}>
+                  {profile.name}<Icon name="arrow" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
       <ContactForm />
     </div>
   </section>
 
-  <section class="section" aria-labelledby="h-links">
-    <div class="wrap">
-      <p class="eyebrow"><span class="mono">06</span>Dónde encontrarme</p>
-      <h2 id="h-links" class="h2">Enlaces</h2>
-      <ul class="socials">
-        {
-          socials.map((social) => (
-            <li>
-              <a class="panel" href={social.href} rel={social.me ? "me noopener" : undefined}>
-                <Icon name={social.icon} />
-                <span>
-                  <b>{social.name}</b>
-                  <small>{social.label}</small>
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
 </Layout>

@@ -3,19 +3,24 @@
 // Career, short. Where he comes from, not what he is looking for.
 export const experience = [
   {
-    when: "2023–2025",
-    role: "Jefe de taller y responsable de flota",
-    text: "Un taller con su equipo a cargo. Después, el área de flota de una empresa de alquiler, montada desde cero.",
+    when: "Hoy",
+    role: "adkos y el trabajo con IA",
+    text: "A lo que dedico casi todo mi tiempo.",
   },
   {
-    when: "2016–2018",
-    role: "Cofundador de una empresa de enganches",
-    text: "Con taller propio y una red de más de cien talleres. Yo llevaba la parte técnica.",
+    when: "2023–2025",
+    role: "Jefe de taller y responsable de flota",
+    text: "Un taller con su equipo a cargo. Después, el área de flota de una empresa de alquiler, montada desde el principio.",
   },
   {
     when: "2015–2023",
     role: "Fundador de una empresa digital",
     text: "Webs, integraciones y automatizaciones para negocios del motor.",
+  },
+  {
+    when: "2016–2018",
+    role: "Cofundador de una empresa de enganches",
+    text: "Con taller propio y una red de más de cien talleres. Yo llevaba la parte técnica.",
   },
   {
     when: "2003–2016",
@@ -113,7 +118,7 @@ export const adkosFacts = [
 // adkos in figures, taken from its repository (merged pull requests and lines of Rust) and its README.
 export const adkosStats = [
   { n: "500", suffix: "+", text: "cambios revisados y aceptados" },
-  { n: "90", suffix: " mil", text: "líneas de Rust, casi todas de la IA" },
+  { n: "100", suffix: " mil", text: "líneas de Rust, casi todas de la IA" },
   { n: "3", suffix: "", text: "equipos reales donde ya arranca" },
 ];
 
@@ -121,30 +126,29 @@ export const adkosStats = [
 const pr = (n: number) => `https://github.com/adkosdev/adkos/pull/${n}`;
 export const lessons = [
   {
-    title: "Quien escribe no se revisa",
-    text: "Las primeras auditorías encontraron lo que el autor no vio: el cargador aceptaba código que se podía escribir y ejecutar a la vez. Desde entonces revisa siempre otro agente, y otro intenta atacar.",
+    title: "El autor no revisa su propio código",
+    text: "Las primeras auditorías encontraron fallos que no había visto el agente que escribió el código. Desde entonces cada cambio lo revisa otro agente, y uno más intenta atacarlo.",
     href: pr(144),
     ref: "PR #144",
   },
   {
-    title: "Lo bonito no siempre funciona",
-    text: "Redibujar la consola solo donde cambiaba parecía más eficiente. Gastaba más CPU y tumbó las pruebas de arranque. Se deshizo. Primero se mide.",
+    title: "Medir antes de optimizar",
+    text: "Redibujar la consola solo donde cambiaba parecía más eficiente. Resultó que gastaba más CPU y hacía fallar las pruebas de arranque, así que se deshizo.",
     href: pr(425),
     ref: "PR #425",
   },
   {
-    title: "Un fallo arreglado se queda de guardia",
-    text: "Todo lo que rompió algo en el fuzzing se guarda y se repite en cada ejecución. Si vuelve, salta.",
+    title: "Los fallos arreglados se guardan",
+    text: "Cada entrada que rompió algo en el fuzzing se queda en el repositorio y se vuelve a probar en cada ejecución, para que el fallo no vuelva sin que se note.",
     href: pr(487),
     ref: "PR #487",
   },
   {
-    title: "Lo que falta se apunta",
-    text: "La revisión de cierre encontró tres huecos. No se taparon deprisa: quedaron en la deuda pública, con la etapa que los cierra. Y en hardware real salieron cosas que QEMU no enseñaba.",
+    title: "Lo pendiente se apunta",
+    text: "La revisión de cierre de una etapa encontró tres huecos. No se taparon deprisa: quedaron en la deuda pública, con la etapa en la que se cierran. Y las pruebas en equipos reales sacaron problemas que en QEMU no aparecían.",
     href: pr(561),
     ref: "PR #561",
   },
 ];
 
-export const adkosStatus =
-  "Experimental: arranca en QEMU y en tres equipos reales. Aún no es para el día a día ni tiene auditoría externa.";
+export const adkosStatus = "Experimental. Aún no es para el día a día ni tiene auditoría externa.";
