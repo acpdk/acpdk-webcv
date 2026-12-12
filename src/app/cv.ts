@@ -60,4 +60,47 @@ export const adkosFacts = [
   { label: "propio", text: "Sistema de archivos adkfs con journal y pila de red TCP/IP." },
 ];
 
-export const adkosStatus = "Experimental: arranca en QEMU y ya en tres equipos reales. Aún no es para el día a día.";
+// adkos in figures, taken from its repository (merged pull requests and lines of Rust) and its README.
+export const adkosStats = [
+  { n: "500", suffix: "+", text: "pull requests revisados y fusionados" },
+  { n: "90", suffix: " mil", text: "líneas de Rust, casi todas escritas por IA" },
+  { n: "3", suffix: "", text: "equipos reales donde ya arranca" },
+];
+
+// Lessons from adkos. Each one is backed by a pull request of the adkos repository.
+const pr = (n: number) => `https://github.com/adkosdev/adkos/pull/${n}`;
+export const lessons = [
+  {
+    title: "Quien escribe no puede revisarse",
+    text: "Cada fase de adkos pasó una auditoría que encontró lo que el autor no vio: el cargador aceptaba código que se podía escribir y ejecutar a la vez, y el kernel arrancaba sin cortar las interrupciones del firmware. Desde entonces revisa siempre un agente nuevo, y otro intenta atacar cada cambio.",
+    href: pr(144),
+    ref: "La revisión atacante",
+  },
+  {
+    title: "Una mejora bonita puede romperlo todo",
+    text: "Redibujar la consola solo donde cambiaba parecía más eficiente. En QEMU gastaba más CPU que copiar la pantalla entera, el sistema dejó de estar en reposo y las pruebas de arranque fallaron. Se deshizo y volvió con un método más barato. Medir antes de creer.",
+    href: pr(425),
+    ref: "El cambio deshecho",
+  },
+  {
+    title: "Cada fallo se queda como prueba",
+    text: "Las entradas que rompieron algo en el fuzzing se guardan en el repositorio y se repiten en cada ejecución. Un error corregido no puede volver sin que salte una alarma.",
+    href: pr(487),
+    ref: "Las regresiones guardadas",
+  },
+  {
+    title: "Lo que falta se apunta, no se esconde",
+    text: "La revisión de cierre encontró tres huecos, como una transferencia con el TPM sin tiempo máximo. En vez de taparlos deprisa, quedaron en la deuda conocida, que es pública, con la etapa que los cierra.",
+    href: pr(561),
+    ref: "La deuda apuntada",
+  },
+  {
+    title: "El hardware real enseña lo que el emulador no",
+    text: "Al arrancar en un portátil, una torre y un mini PC aparecieron tiempos de consola y huecos de USB que en QEMU no existían. Por eso el banco de pruebas incluye máquinas de verdad.",
+    href: pr(561),
+    ref: "Las máquinas de referencia",
+  },
+];
+
+export const adkosStatus =
+  "Experimental: arranca en QEMU y en tres equipos reales. Aún no es para el día a día ni tiene auditoría externa.";

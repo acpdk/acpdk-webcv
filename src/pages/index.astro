@@ -3,7 +3,7 @@ import "#src/app/styles/home.css";
 import ContactForm from "#src/app/components/ContactForm.astro";
 import Icon from "#src/app/components/Icon.astro";
 import { contact } from "#src/app/contact.ts";
-import { adkosFacts, adkosStatus, experience, method, projects } from "#src/app/cv.ts";
+import { adkosFacts, adkosStats, adkosStatus, experience, lessons, method, projects } from "#src/app/cv.ts";
 import Layout from "#src/app/Layout.astro";
 import { adkos, owner, socials } from "#src/app/site.ts";
 ---
@@ -68,7 +68,7 @@ import { adkos, owner, socials } from "#src/app/site.ts";
           </p>
           <p class="note">
             Es <b>open source</b>, sin anuncios y sin nada que vender. Todavía no es para el día a día y nadie de fuera lo ha
-            auditado, y lo digo tal cual. Puedes leer el código, probarlo, abrir issues o mandar cambios, y si quieres
+            auditado: lo digo tal cual, y toda su deuda está apuntada y a la vista. Puedes leer el código, probarlo, abrir issues o mandar cambios, y si quieres
             apoyarlo, hacerlo en GitHub Sponsors.
           </p>
           <div class="links-inline">
@@ -83,12 +83,39 @@ import { adkos, owner, socials } from "#src/app/site.ts";
           <li class="status"><span class="mono">estado</span>{adkosStatus}</li>
         </ul>
       </div>
+      <ul class="stats panel" aria-label="adkos en cifras">
+        {adkosStats.map((stat) => <li><span class="n">{stat.n}<small>{stat.suffix}</small></span>{stat.text}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="aprendido" class="section" aria-labelledby="h-lessons">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">03</span>Lo que he aprendido</p>
+      <h2 id="h-lessons" class="h2">Lo que la IA <em>me ha enseñado.</em></h2>
+      <p class="sec-lead next-lead">
+        Sale de adkos, y cada punto tiene detrás un cambio real que puedes leer. Lo que falla me enseña más que lo que sale
+        bien.
+      </p>
+      <ol class="projects lessons">
+        {
+          lessons.map((lesson) => (
+            <li class="panel">
+              <h3>{lesson.title}</h3>
+              <p>{lesson.text}</p>
+              <a class="link" href={lesson.href} rel="noopener">
+                {lesson.ref}<Icon name="arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
   <section id="proyectos" class="section" aria-labelledby="h-projects">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">03</span>Otros proyectos</p>
+      <p class="eyebrow"><span class="mono">04</span>Otros proyectos</p>
       <h2 id="h-projects" class="h2">También <em>hechos con IA.</em></h2>
       <p class="sec-lead next-lead">
         Apps pequeñas que uso yo, construidas con el mismo método. Gratis, sin anuncios y con el código abierto.
@@ -123,7 +150,7 @@ import { adkos, owner, socials } from "#src/app/site.ts";
 
   <section class="section" aria-labelledby="h-path">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">04</span>De dónde vengo</p>
+      <p class="eyebrow"><span class="mono">05</span>De dónde vengo</p>
       <h2 id="h-path" class="h2">Del foso del taller <em>a la IA.</em></h2>
       <p class="sec-lead next-lead">
         Empecé como mecánico, luego dirigí talleres y monté empresas de tecnología. Del taller me traje lo que más me sirve
@@ -147,7 +174,7 @@ import { adkos, owner, socials } from "#src/app/site.ts";
   <section id="contacto" class="section" aria-labelledby="h-contact">
     <div class="wrap contact-grid">
       <div>
-        <p class="eyebrow"><span class="mono">05</span>Contacto</p>
+        <p class="eyebrow"><span class="mono">06</span>Contacto</p>
         <h2 id="h-contact" class="h2">{contact.title}</h2>
         <p class="sec-lead next-lead">{contact.lead}</p>
       </div>
@@ -157,7 +184,7 @@ import { adkos, owner, socials } from "#src/app/site.ts";
 
   <section class="section" aria-labelledby="h-links">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">06</span>Dónde encontrarme</p>
+      <p class="eyebrow"><span class="mono">07</span>Dónde encontrarme</p>
       <h2 id="h-links" class="h2">Enlaces</h2>
       <ul class="socials">
         {

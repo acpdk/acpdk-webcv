@@ -114,6 +114,52 @@ h1 em {
   color: var(--acp-warn);
 }
 
+.stats {
+  margin-top: var(--acp-space-6);
+  display: grid;
+}
+
+@media (min-width: 720px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stats li {
+  display: grid;
+  gap: var(--acp-space-1);
+  padding: var(--acp-space-5);
+  font-size: var(--acp-fs-sm);
+  color: var(--acp-text-muted);
+}
+
+.stats li + li {
+  border-top: 1px solid var(--acp-line);
+}
+
+@media (min-width: 720px) {
+  .stats li + li {
+    border-top: 0;
+    border-left: 1px solid var(--acp-line);
+  }
+}
+
+.stats .n {
+  font-size: var(--acp-fs-3xl);
+  font-weight: var(--acp-fw-strong);
+  letter-spacing: var(--acp-tracking-tight);
+  line-height: 1;
+  color: var(--acp-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats small {
+  font-size: var(--acp-fs-md);
+  color: var(--acp-accent);
+  font-weight: var(--acp-fw-medium);
+  margin-left: 2px;
+}
+
 .cv {
   list-style: none;
   margin-top: var(--acp-space-6);
@@ -260,4 +306,22 @@ h1 em {
   color: var(--acp-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.lessons {
+  counter-reset: lesson;
+}
+
+.lessons li {
+  counter-increment: lesson;
+}
+
+.lessons h3::before {
+  content: counter(lesson, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--acp-space-2);
+  font-family: var(--acp-font-mono);
+  font-size: var(--acp-fs-xs);
+  letter-spacing: var(--acp-tracking-code);
+  color: var(--acp-accent);
 }
