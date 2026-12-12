@@ -1,6 +1,6 @@
 ---
 import LegalLayout from "#src/app/components/LegalLayout.astro";
-import { holder, legalPath } from "#src/app/legal.ts";
+import { legalPath } from "#src/app/legal.ts";
 import { adkos, owner } from "#src/app/site.ts";
 
 const sections = [
@@ -9,7 +9,6 @@ const sections = [
   { slug: "uso", text: "Cómo puedes usarla" },
   { slug: "propiedad", text: "Textos, diseño y marcas" },
   { slug: "adkos", text: "adkos y el código abierto" },
-  { slug: "newsletter", text: "La newsletter" },
   { slug: "enlaces", text: "Enlaces a otras webs" },
   { slug: "disponibilidad", text: "Disponibilidad" },
   { slug: "responsabilidad", text: "Responsabilidad" },
@@ -19,15 +18,14 @@ const sections = [
 const summary = [
   { title: "Qué puedes hacer", text: "Leer, compartir y citar enlazando aquí. Para copiar textos enteros o usarlos con fines comerciales, pregúntame." },
   { title: "Qué no prometo", text: "Lo que cuento es información y opinión personal: no es una oferta de servicios ni sustituye un asesoramiento." },
-  { title: "adkos es un hobby", text: "Es código abierto y gratuito. Apoyarlo o colaborar es voluntario y se rige por GitHub." },
-  { title: "Newsletter libre", text: "Gratis, con doble confirmación y baja en un clic, sin explicaciones." },
+  { title: "adkos es abierto", text: "Es código abierto y gratuito. Apoyarlo o colaborar es voluntario y se rige por GitHub." },
 ];
 ---
 
 <LegalLayout
   title="Condiciones de uso"
-  description="Qué es acpdk.com, qué puedes hacer con lo que publico, cómo funciona la newsletter y qué responsabilidad asumo."
-  intro="Las reglas para usar esta web y recibir la newsletter, explicadas sin rodeos. Navegar por la web supone aceptarlas."
+  description="Qué es acpdk.com, qué puedes hacer con lo que publico y qué responsabilidad asumo."
+  intro="Las reglas para usar esta web, explicadas sin rodeos. Navegar por la web supone aceptarlas."
   summary={summary}
   sections={sections}
 >
@@ -40,9 +38,9 @@ const summary = [
   <h2 id="que-es">Qué es esta web</h2>
   <p>acpdk.com es mi página personal. Aquí encontrarás:</p>
   <ul>
-    <li>Un <b>resumen de mi trayectoria</b> profesional y de lo que busco.</li>
-    <li>Información sobre <b>adkos</b>, un proyecto de código abierto en el que trabajo como hobby.</li>
-    <li>Una <b>newsletter</b> gratuita, que llega por correo solo a quien se suscribe.</li>
+    <li>A qué me dedico: investigar cómo <b>trabajar con modelos de IA</b> para construir software.</li>
+    <li>Información sobre <b>adkos</b>, mi proyecto principal, de código abierto.</li>
+    <li>Un <b>resumen de mi trayectoria</b>.</li>
     <li>Los <b>enlaces</b> a mis perfiles y la forma de escribirme.</li>
   </ul>
   <p>Visitar la web es gratis y no necesitas registrarte. No vendo nada desde aquí ni hay publicidad.</p>
@@ -52,12 +50,11 @@ const summary = [
   <ul>
     <li>Intentes interrumpir la web, saltarte sus medidas de seguridad o sobrecargarla con peticiones automáticas.</li>
     <li>Envíes el formulario de forma automática o con datos falsos.</li>
-    <li>Apuntes a la newsletter a otras personas sin su permiso.</li>
   </ul>
 
   <h2 id="propiedad">Textos, diseño y marcas</h2>
   <p>
-    Los textos, las ediciones de la newsletter, el diseño, el logotipo y el código de esta web son míos, salvo que se indique
+    Los textos, el diseño, el logotipo y el código de esta web son míos, salvo que se indique
     otra cosa, y están protegidos por la ley de propiedad intelectual.
   </p>
   <ul>
@@ -66,7 +63,7 @@ const summary = [
       enlazando a la página original.
     </li>
     <li>
-      <b>Con mi permiso</b>: reproducir textos o ediciones completas, traducirlos, usarlos en otra web o newsletter, o
+      <b>Con mi permiso</b>: reproducir textos completos, traducirlos, usarlos en otra web, o
       cualquier uso comercial. Escríbeme y lo hablamos.
     </li>
   </ul>
@@ -77,28 +74,13 @@ const summary = [
 
   <h2 id="adkos">adkos y el código abierto</h2>
   <p>
-    <a href={adkos.url} rel="noopener">adkos</a> es un proyecto personal de código abierto, sin ánimo de lucro, que hago en
-    mi tiempo libre. Su código, su licencia y sus normas de colaboración están en su
+    <a href={adkos.url} rel="noopener">adkos</a> es mi proyecto personal principal: código abierto y sin ánimo de
+    lucro. Su código, su licencia y sus normas de colaboración están en su
     <a href={adkos.repo} rel="noopener">repositorio de GitHub</a>, y son esas condiciones las que se aplican al proyecto.
   </p>
   <p>
     Colaborar o apoyarlo con <a href={adkos.sponsors} rel="noopener">GitHub Sponsors</a> es voluntario. El pago lo gestiona
     GitHub según sus propias condiciones, y apoyar el proyecto no da derecho a soporte ni a funciones concretas.
-  </p>
-
-  <h2 id="newsletter">La newsletter</h2>
-  <ul>
-    <li>
-      <b>Alta:</b> das tu correo, aceptas la <a href={legalPath("privacy")}>política de privacidad</a> y confirmas desde el
-      enlace que te llega. Sin confirmación no hay suscripción.
-    </li>
-    <li><b>Envíos:</b> desde {holder.newsletterEmail}. Puedes responder a cualquiera de ellos y me llegará a {owner.email}.</li>
-    <li><b>Baja:</b> con el enlace del final de cada correo, cuando quieras, sin explicaciones y sin coste.</li>
-    <li><b>Cambios:</b> puedo dejar de enviarla, o cambiar su frecuencia o contenido, avisando antes en la propia newsletter.</li>
-  </ul>
-  <p>
-    Si alguna edición está patrocinada o es fruto de una colaboración con una marca, lo indicaré de forma clara al principio,
-    como exige el artículo 20 de la LSSI.
   </p>
 
   <h2 id="enlaces">Enlaces a otras webs</h2>

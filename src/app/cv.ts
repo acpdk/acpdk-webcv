@@ -1,54 +1,42 @@
-// Career, taken from Iván's résumé. No locations on purpose.
+// What Iván does now, his method, his background and his projects. No locations on purpose.
 
-export const stats = [
-  { n: "20", suffix: "+", text: "años en automoción" },
-  { n: "100", suffix: "+", text: "talleres asociados en red" },
-  { n: "10", suffix: "+", text: "clientes recurrentes de consultoría" },
+// How he works with AI models. Short and concrete: the method behind adkos and the other projects.
+export const method = [
+  {
+    name: "Dirigir, no teclear",
+    text: "Yo decido qué se construye, en qué orden y qué se acepta. Los agentes de IA escriben el código.",
+  },
+  {
+    name: "Cambios pequeños",
+    text: "Un cambio por tema, fácil de revisar y de deshacer. Nada entra sin que la CI esté en verde.",
+  },
+  {
+    name: "Revisión independiente",
+    text: "Cada cambio lo audita un agente nuevo, sin el contexto del que lo escribió, y otro intenta romperlo.",
+  },
+  {
+    name: "Modelo y esfuerzo a medida",
+    text: "Elijo el modelo y el nivel de esfuerzo según la tarea, y vigilo lo que cuesta en tokens.",
+  },
+  {
+    name: "Los fallos, a la vista",
+    text: "Las deudas y los errores se apuntan, no se esconden. De lo que falla es de donde más aprendo.",
+  },
+  {
+    name: "Comprobar, no suponer",
+    text: "Pruebas, fuzzing y verificación formal deciden si algo funciona, no lo que diga el modelo.",
+  },
 ];
 
+// Background, without figures or achievements: where he comes from, not what he is looking for.
 export const experience = [
-  {
-    when: "2025",
-    role: "Responsable de Flota",
-    company: "WC Loc España",
-    text: "Creé desde cero el área de flota en una empresa de 200 empleados y más de 10 M€ de facturación. Diseñé las bases para pasar del Excel a una gestión digital y coordiné delegaciones de todo el país con logística, producción y compras.",
-  },
-  {
-    when: "2023–2025",
-    role: "Jefe de Taller y Responsable Técnico",
-    company: "Feu Vert España",
-    text: "Dirigí un equipo de 7 técnicos: planificación diaria, asignación de trabajos y control de calidad. Renové la imagen y la organización del centro, y gestioné stock y equipos.",
-  },
-  {
-    when: "2015–2023",
-    role: "Fundador y consultor tecnológico",
-    company: "DigitalKatt",
-    text: "Consultora tecnológica para empresas de automoción: webs, backend, integraciones y automatizaciones para más de 10 clientes recurrentes.",
-  },
-  {
-    when: "2016–2018",
-    role: "Cofundador y Responsable Tecnológico",
-    company: "Enganchese",
-    text: "Llevé la empresa a ser el mayor distribuidor de enganches de Cataluña, con una red de más de 100 talleres asociados en toda España. Diseñé los procesos operativos y dirigí el equipo técnico.",
-  },
-  {
-    when: "2003–2016",
-    role: "Mecánico y oficial mecánico",
-    company: "CBF Navarro, Buggymania, TechMotor",
-    text: "Donde aprendí el oficio: recambios, diagnóstico, reparación, montaje de enganches y atención posventa.",
-  },
+  { when: "2023–2025", role: "Jefe de taller y responsable de flota", company: "Feu Vert España, WC Loc España" },
+  { when: "2015–2023", role: "Fundador de una consultora tecnológica", company: "DigitalKatt" },
+  { when: "2016–2018", role: "Cofundador y responsable tecnológico", company: "Enganchese" },
+  { when: "2003–2016", role: "Mecánico y oficial mecánico", company: "CBF Navarro, Buggymania, TechMotor" },
 ];
 
-export const skills = [
-  "Coordinación interdepartamental",
-  "Transformación digital",
-  "Optimización de procesos",
-  "Gestión de flotas y talleres",
-  "Automatización con IA",
-  "Desarrollo a medida",
-];
-
-// Open source apps. No link (href) while the repository is still private.
+// Other open source apps, built with the same method. No link (href) while the repository is still private.
 export const projects: { name: string; kind: string; text: string; status: string; href?: string }[] = [
   {
     name: "ObdNex",
@@ -72,4 +60,4 @@ export const adkosFacts = [
   { label: "propio", text: "Sistema de archivos adkfs con journal y pila de red TCP/IP." },
 ];
 
-export const adkosStatus = "Experimental: 5 de 8 hitos, de momento solo arranca en QEMU.";
+export const adkosStatus = "Experimental: arranca en QEMU y ya en tres equipos reales. Aún no es para el día a día.";

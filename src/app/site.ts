@@ -3,7 +3,7 @@
 export const owner = {
   name: "Iván Martínez",
   handle: "acpdk",
-  role: "Automoción y apps open source",
+  role: "Construir con IA",
   // GitHub Sponsors page. Empty while GitHub reviews it: without it no support link is shown.
   sponsors: "",
   // Only for the legal texts (Spanish LSSI law requires an email) and as the contact form's destination. The home page does not show it.
@@ -23,12 +23,11 @@ export const adkos = {
   sponsors: "https://github.com/sponsors/adkosdev",
 };
 
-export type SocialIcon = "linkedin" | "github" | "adkos" | "newsletter" | "mail";
+export type SocialIcon = "linkedin" | "github" | "adkos" | "mail";
 
 export const socials: { name: string; label: string; href: string; icon: SocialIcon; me: boolean }[] = [
   { name: "LinkedIn", label: "in/acpdk", href: "https://www.linkedin.com/in/acpdk", icon: "linkedin", me: true },
   { name: "GitHub", label: "@acpdk", href: "https://github.com/acpdk", icon: "github", me: true },
   { name: "adkos", label: "adkos.dev", href: adkos.url, icon: "adkos", me: false },
-  { name: "Newsletter", label: "Un correo al día", href: "#newsletter", icon: "newsletter", me: false },
   { name: "Contacto", label: "Escríbeme", href: "#contacto", icon: "mail", me: false },
 ];

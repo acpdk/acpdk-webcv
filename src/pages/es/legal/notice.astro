@@ -9,7 +9,6 @@ const rows = [
   { label: "NIF", value: holder.taxId },
   { label: "Domicilio", value: holder.address },
   { label: "Correo", value: owner.email, href: `mailto:${owner.email}` },
-  { label: "Correo de la newsletter", value: holder.newsletterEmail, href: `mailto:${holder.newsletterEmail}` },
   { label: "Web", value: origin.host, href: origin.origin },
 ];
 const sections = [
@@ -46,9 +45,9 @@ const summary = [
 
   <h2 id="servicio">Qué ofrece esta web</h2>
   <p>
-    acpdk.com es la página personal de {owner.name} ({owner.handle}): un resumen de mi trayectoria profesional, los enlaces a
-    mis perfiles, información sobre adkos, el proyecto de código abierto en el que trabajo como hobby, y una newsletter
-    gratuita que solo reciben quienes se suscriben. No vende nada ni tiene publicidad.
+    acpdk.com es la página personal de {owner.name} ({owner.handle}): a qué me dedico, información sobre adkos, mi
+    proyecto principal de código abierto, un resumen de mi trayectoria y los enlaces a mis perfiles. No vende nada ni
+    tiene publicidad.
   </p>
 
   <h2 id="textos-legales">Resto de textos legales</h2>
