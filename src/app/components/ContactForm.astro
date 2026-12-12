@@ -75,8 +75,9 @@ import { legalPath } from "#src/app/legal.ts";
     padding: 12px 14px;
     font: inherit;
     color: inherit;
-    background: var(--acp-surface-sunk);
-    border: 1px solid transparent;
+    background: var(--acp-surface);
+    /* Dark enough to tell the field from the page: at least 3:1 in both themes. */
+    border: 1px solid color-mix(in srgb, var(--acp-text-faint) 80%, var(--acp-bg));
     border-radius: var(--acp-radius-control);
     transition:
       border-color var(--acp-dur-fast) var(--acp-ease),
@@ -97,7 +98,7 @@ import { legalPath } from "#src/app/legal.ts";
   }
   input:hover,
   textarea:hover {
-    border-color: var(--acp-line);
+    border-color: var(--acp-text-muted);
   }
   input:focus,
   textarea:focus {

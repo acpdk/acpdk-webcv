@@ -1,39 +1,28 @@
-// acpdk.com Worker: serves the static assets from dist/ and handles the newsletter subscription and the contact
-// form.
-// It does the same as the web-acpdk API (api/handlers.ts) but without a database: Resend stores the
-// contacts and links are signed with HMAC. Tokens are the same as in web-acpdk, so the unsubscribe
-// links of emails already sent keep working as long as UNSUBSCRIBE_SECRET does not change.
+// acpdk.com Worker: serves the static assets from dist/ and handles the contact form.
+// The newsletter is closed: sign-ups are gone, but the unsubscribe link of emails already sent keeps working
+// (HMAC-signed, the same tokens as web-acpdk) as long as UNSUBSCRIBE_SECRET does not change.
 
 import { CONTACT_ACTION, type ContactResult, contactResultPath, LIMITS } from "../src/app/contact.ts";
-import { NEWSLETTER, type Result, resultPath, TURNSTILE_ACTION } from "../src/app/newsletter.ts";
+import { NEWSLETTER, type Result, resultPath } from "../src/app/newsletter.ts";
 import { owner } from "../src/app/site.ts";
-import { confirmMail, welcomeMail } from "./mail.ts";
 
 interface Env {
   ASSETS: Fetcher;
-  SUBSCRIBE_LIMIT?: RateLimit;
   CONTACT_LIMIT?: RateLimit;
   DAILY_CONTACT_LIMIT?: string;
   CONTACT_FROM?: string;
   LIMITS?: KVNamespace;
-  DAILY_CONFIRM_LIMIT?: string;
   TURNSTILE_SECRET?: string;
   TURNSTILE_SECRET_KEY?: string;
   TURNSTILE_VERIFY_URL?: string;
   RESEND_API_KEY?: string;
-  RESEND_SEGMENT_ID?: string;
   UNSUBSCRIBE_SECRET?: string;
-  NEWSLETTER_FROM?: string;
   SITE_URL?: string;
   RESEND_BASE_URL?: string;
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const BODY_BYTES = 8 * 1024;
-// Daily cap on confirmation emails, so an attack cannot exhaust the Resend quota shared with other sites.
-const DAILY_CONFIRM_LIMIT = 20;
-// One address gets at most one confirmation a day, even if someone submits it many times.
-const RESEND_COOLDOWN_SECONDS = 24 * 60 * 60;
 // Daily cap on contact messages, for the same reason.
 const DAILY_CONTACT_LIMIT = 30;
 const URLS = /https?:\/\/|www\./gi;
@@ -55,7 +44,6 @@ async function sign(value: string, secret: string): Promise<string> {
 }
 
 const unsubscribeToken = (email: string, secret: string) => sign(email, secret);
-const confirmToken = (email: string, secret: string) => sign(`confirmar:${email.trim().toLowerCase()}`, secret);
 
 function sameToken(a: string, b: string): boolean {
   if (a.length !== b.length) {
@@ -67,8 +55,6 @@ function sameToken(a: string, b: string): boolean {
   }
   return diff === 0;
 }
-
-const linkQuery = (email: string, token: string) => `email=${encodeURIComponent(email)}&token=${token}`;
 
 const noStore = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 
@@ -108,28 +94,6 @@ class Resend {
     return response.ok;
   }
 
-  async inSegment(email: string, segment: string): Promise<boolean> {
-    const response = await this.call("GET", `/contacts/${encodeURIComponent(email)}/segments`);
-    if (!response.ok) {
-      return false;
-    }
-    const list = (await response.json()) as { data?: { id?: string }[] };
-    return (list.data ?? []).some((item) => item.id === segment);
-  }
-
-  async addContact(email: string, segment: string): Promise<void> {
-    const created = await this.call("POST", "/contacts", { email, unsubscribed: false, segments: [{ id: segment }] });
-    if (created.ok) {
-      return;
-    }
-    const id = encodeURIComponent(email);
-    await this.call("PATCH", `/contacts/${id}`, { unsubscribed: false });
-    const added = await this.call("POST", `/contacts/${id}/segments/${encodeURIComponent(segment)}`);
-    if (!added.ok) {
-      console.error(`resend contact failed: ${added.status} ${await added.text()}`);
-    }
-  }
-
   async removeContact(email: string): Promise<void> {
     const response = await this.call("DELETE", `/contacts/${encodeURIComponent(email)}`);
     if (!response.ok && response.status !== 404) {
@@ -141,13 +105,10 @@ class Resend {
 interface Config {
   site: string;
   secret: string;
-  segment: string;
   turnstile: string;
   verifyUrl: string;
   limits: KVNamespace;
-  dailyLimit: number;
   dailyContactLimit: number;
-  from: string;
   contactFrom: string;
   resend: Resend;
 }
@@ -155,26 +116,19 @@ interface Config {
 function config(env: Env, request: Request): Config | null {
   const secret = env.UNSUBSCRIBE_SECRET ?? "";
   const key = env.RESEND_API_KEY ?? "";
-  const segment = env.RESEND_SEGMENT_ID ?? "";
   const turnstile = env.TURNSTILE_SECRET || env.TURNSTILE_SECRET_KEY || "";
-  if (secret === "" || key === "" || segment === "" || turnstile === "" || env.LIMITS === undefined) {
-    console.error(
-      "newsletter disabled: set UNSUBSCRIBE_SECRET, RESEND_API_KEY, RESEND_SEGMENT_ID, TURNSTILE_SECRET and the LIMITS KV",
-    );
+  if (secret === "" || key === "" || turnstile === "" || env.LIMITS === undefined) {
+    console.error("forms disabled: set UNSUBSCRIBE_SECRET, RESEND_API_KEY, TURNSTILE_SECRET and the LIMITS KV");
     return null;
   }
-  const daily = Number.parseInt(env.DAILY_CONFIRM_LIMIT ?? "", 10);
   const dailyContact = Number.parseInt(env.DAILY_CONTACT_LIMIT ?? "", 10);
   return {
     site: (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, ""),
     secret,
-    segment,
     turnstile,
     verifyUrl: env.TURNSTILE_VERIFY_URL || "https://challenges.cloudflare.com/turnstile/v0/siteverify",
     limits: env.LIMITS,
-    dailyLimit: Number.isFinite(daily) && daily >= 0 ? daily : DAILY_CONFIRM_LIMIT,
     dailyContactLimit: Number.isFinite(dailyContact) && dailyContact >= 0 ? dailyContact : DAILY_CONTACT_LIMIT,
-    from: env.NEWSLETTER_FROM || "acpdk <newsletter@acpdk.com>",
     contactFrom: env.CONTACT_FROM || "Web acpdk <web@acpdk.com>",
     resend: new Resend(key, (env.RESEND_BASE_URL || "https://api.resend.com").replace(/\/$/, "")),
   };
@@ -194,7 +148,7 @@ async function form(request: Request): Promise<FormData | null> {
 
 // Validates the Turnstile token on the server: it must be valid, for the form's action and issued on
 // the site's hostname. If Siteverify fails or does not answer, the request is rejected (fails closed).
-async function human(token: string, ip: string, c: Config, action = TURNSTILE_ACTION): Promise<boolean> {
+async function human(token: string, ip: string, c: Config, action: string): Promise<boolean> {
   if (token === "" || token.length > 2048) {
     return false;
   }
@@ -217,65 +171,7 @@ async function human(token: string, ip: string, c: Config, action = TURNSTILE_AC
   }
 }
 
-// Reserves a confirmation email: at most one a day per address and dailyLimit a day in total.
-// KV is not atomic, so under many concurrent requests the cap can be slightly exceeded; enough to protect the quota.
-// The address is stored as an HMAC, never in clear.
-async function reserve(email: string, c: Config): Promise<"ok" | "recent" | "busy"> {
-  const recentKey = `recent:${await sign(`limite:${email}`, c.secret)}`;
-  if ((await c.limits.get(recentKey)) !== null) {
-    return "recent";
-  }
-  const dayKey = `day:${new Date().toISOString().slice(0, 10)}`;
-  const sent = Number.parseInt((await c.limits.get(dayKey)) ?? "0", 10) || 0;
-  if (sent >= c.dailyLimit) {
-    return "busy";
-  }
-  await Promise.all([
-    c.limits.put(dayKey, String(sent + 1), { expirationTtl: 2 * 24 * 60 * 60 }),
-    c.limits.put(recentKey, "1", { expirationTtl: RESEND_COOLDOWN_SECONDS }),
-  ]);
-  return "ok";
-}
-
-async function subscribe(request: Request, env: Env, c: Config): Promise<Response> {
-  const data = await form(request);
-  if (data === null) {
-    return go(c.site, "error");
-  }
-  if (clean(data.get("website"), 200) !== "") {
-    return go(c.site, "pending");
-  }
-  const email = clean(data.get("email"), 254).toLowerCase();
-  if (!EMAIL.test(email)) {
-    return go(c.site, "invalid");
-  }
-  if (data.get("acepto") !== "si") {
-    return go(c.site, "consent");
-  }
-  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
-  if (env.SUBSCRIBE_LIMIT !== undefined && !(await env.SUBSCRIBE_LIMIT.limit({ key: ip })).success) {
-    return go(c.site, "limited");
-  }
-  if (!(await human(clean(data.get("cf-turnstile-response"), 4096), ip, c))) {
-    return go(c.site, "bot");
-  }
-  if (await c.resend.inSegment(email, c.segment)) {
-    return go(c.site, "already");
-  }
-  const slot = await reserve(email, c);
-  if (slot === "recent") {
-    return go(c.site, "pending");
-  }
-  if (slot === "busy") {
-    console.error("newsletter: daily confirmation limit reached");
-    return go(c.site, "busy");
-  }
-  const url = `${c.site}${NEWSLETTER}/confirmar/?${linkQuery(email, await confirmToken(email, c.secret))}`;
-  const sent = await c.resend.send({ from: c.from, reply_to: owner.email, to: [email], ...confirmMail(c.site, url) });
-  return go(c.site, sent ? "pending" : "error");
-}
-
-// Reserves a slot in the daily cap on contact messages. As in reserve(), KV is not atomic and the cap can be
+// Reserves a slot in the daily cap on contact messages. KV is not atomic and the cap can be
 // slightly exceeded under many concurrent requests.
 async function reserveContact(c: Config): Promise<boolean> {
   const dayKey = `contact-day:${new Date().toISOString().slice(0, 10)}`;
@@ -334,34 +230,6 @@ async function contactMessage(request: Request, env: Env, c: Config): Promise<Re
   return goContact(c.site, sent ? "sent" : "error");
 }
 
-async function confirm(request: Request, c: Config): Promise<Response> {
-  const data = await form(request);
-  const email = clean(data?.get("email") ?? null, 254).toLowerCase();
-  const token = clean(data?.get("token") ?? null, 64);
-  if (email === "" || !sameToken(token, await confirmToken(email, c.secret))) {
-    return go(c.site, "error");
-  }
-  if (await c.resend.inSegment(email, c.segment)) {
-    return go(c.site, "confirmed");
-  }
-  await c.resend.addContact(email, c.segment);
-  const query = linkQuery(email, await unsubscribeToken(email, c.secret));
-  await c.resend.send(
-    {
-      from: c.from,
-      reply_to: owner.email,
-      to: [email],
-      ...welcomeMail(c.site, `${c.site}${NEWSLETTER}/baja/?${query}`),
-      headers: {
-        "List-Unsubscribe": `<${c.site}/api/unsubscribe?${query}>`,
-        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-      },
-    },
-    `welcome/${email}`,
-  );
-  return go(c.site, "confirmed");
-}
-
 async function unsubscribe(request: Request, c: Config): Promise<Response> {
   const query = new URL(request.url).searchParams;
   const oneClick = query.has("email") && query.has("token");
@@ -379,7 +247,7 @@ async function unsubscribe(request: Request, c: Config): Promise<Response> {
   return go(c.site, valid ? "unsubscribed" : "error");
 }
 
-// Fills the hidden fields of the confirm and unsubscribe pages with the data from the email link,
+// Fills the hidden fields of the unsubscribe page with the data from the email link,
 // so those pages work without JavaScript and the CSP still allows no scripts.
 async function linkPage(request: Request, env: Env, site: string): Promise<Response> {
   const query = new URL(request.url).searchParams;
@@ -404,9 +272,7 @@ const routes: Record<
   string,
   { handler: (request: Request, env: Env, c: Config) => Promise<Response>; sameOrigin: boolean }
 > = {
-  "/api/subscribe": { handler: subscribe, sameOrigin: true },
   "/api/contact": { handler: contactMessage, sameOrigin: true },
-  "/api/confirm": { handler: (request, _env, c) => confirm(request, c), sameOrigin: true },
   "/api/unsubscribe": { handler: (request, _env, c) => unsubscribe(request, c), sameOrigin: false },
 };
 
@@ -414,10 +280,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const site = (env.SITE_URL || url.origin).replace(/\/$/, "");
-    if (
-      request.method === "GET" &&
-      (url.pathname === `${NEWSLETTER}/confirmar/` || url.pathname === `${NEWSLETTER}/baja/`)
-    ) {
+    if (request.method === "GET" && url.pathname === `${NEWSLETTER}/baja/`) {
       return linkPage(request, env, site);
     }
     const route = routes[url.pathname];

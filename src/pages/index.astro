@@ -2,60 +2,184 @@
 import "#src/app/styles/home.css";
 import ContactForm from "#src/app/components/ContactForm.astro";
 import Icon from "#src/app/components/Icon.astro";
-import SubscribeForm from "#src/app/components/SubscribeForm.astro";
 import { contact } from "#src/app/contact.ts";
-import { adkosFacts, adkosStatus, experience, projects, skills, stats } from "#src/app/cv.ts";
+import { adkosFacts, adkosStats, adkosStatus, experience, lessons, repoGroups } from "#src/app/cv.ts";
 import Layout from "#src/app/Layout.astro";
-import { newsletter } from "#src/app/newsletter.ts";
-import { adkos, owner, site, socials } from "#src/app/site.ts";
+import { adkos, owner, profiles } from "#src/app/site.ts";
 ---
 
 <Layout
   turnstile
   title={`${owner.name} · ${owner.handle}`}
-  description="Iván Martínez (acpdk): más de 20 años en automoción, del taller a la tecnología. Hace apps open source para el motor, como ObdNex y MyCheckCar, y por hobby escribe adkos, un sistema operativo en Rust hecho con IA."
+  description="Iván Martínez (acpdk), programador autodidacta. Investiga cómo trabajar con la IA y lo pone a prueba con adkos, un sistema operativo escrito en Rust."
 >
   <section class="wrap hero" aria-labelledby="h-hero">
     <p class="kicker">
       <span class="live"><span class="pulse" aria-hidden="true"></span>{owner.name} · {owner.handle}</span>
       <span>{owner.role}</span>
     </p>
-    <h1 id="h-hero">{site.claim}, <em>sin humo.</em></h1>
+    <h1 id="h-hero">Aprendí a programar solo. <em>Hoy construyo un sistema operativo con IA.</em></h1>
     <p class="lead">
-      Más de <b>20 años en automoción</b>. Empecé como mecánico, he dirigido talleres, he creado un área de flota desde
-      cero y he fundado empresas del sector. Lo mío es <b>unir operativa y tecnología</b>. Hoy hago <b>apps open source</b>
-      para el motor: las que yo mismo uso, compartidas por si a ti también te sirven.
+      Programar nunca ha sido mi trabajo. Mi oficio fue la automoción durante más de veinte años, y el código era lo que
+      hacía al llegar a casa. No tengo carrera ni he trabajado de desarrollador: lo que sé lo aprendí por mi cuenta,
+      haciendo cosas.
+    </p>
+    <p class="lead">
+      Hoy dedico casi todo mi tiempo a una pregunta: cómo trabajar con la IA para sacarle partido. La respuesta la busco
+      en <b>adkos</b>, el sistema operativo que quería hacer desde pequeño.
     </p>
     <nav class="actions" aria-label="Enlaces principales">
-      <a class="btn btn-primary" href="#proyectos">Ver mis proyectos<Icon name="arrow" /></a>
+      <a class="btn btn-primary" href="#adkos">Conoce adkos<Icon name="arrow" /></a>
       <a class="btn btn-secondary" href="#contacto">Escríbeme</a>
     </nav>
   </section>
 
-  <section id="proyectos" class="section" aria-labelledby="h-projects">
+  <section id="trayectoria" class="section" aria-labelledby="h-path">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">01</span>Proyectos</p>
-      <h2 id="h-projects" class="h2">Apps open source <em>que uso yo.</em></h2>
-      <p class="sec-lead next-lead">
-        Las hago porque a mí me sirven y las comparto por si a ti también. Gratis, sin anuncios y con el código abierto.
-      </p>
-      <ul class="projects">
+      <p class="eyebrow"><span class="mono">01</span>De dónde vengo</p>
+      <h2 id="h-path" class="h2">Vengo de la automoción, <em>no de la informática.</em></h2>
+      <div class="prose">
+        <p>
+          Empecé de mecánico, después monté dos empresas y acabé llevando un taller y una flota. Ya no me dedico a ello. Lo
+          cuento porque de ahí saqué mi forma de trabajar: no doy nada por bueno sin comprobarlo, y quien firma un trabajo
+          responde de él.
+        </p>
+        <p>
+          Todo ese tiempo programé por mi cuenta: webs, automatizaciones, un simulador de coches y bastantes proyectos que
+          no llegué a terminar.
+        </p>
+      </div>
+      <ol class="cv" aria-label="Trayectoria">
         {
-          projects.map((project) => (
-            <li class="panel">
-              <h3>{project.name}</h3>
-              <p class="kind">{project.kind}</p>
-              <p>{project.text}</p>
-              <p class="mono status">{project.status}</p>
-              {project.href && (
-                <a class="link" href={project.href} rel="noopener">
-                  Ver en GitHub<Icon name="arrow" />
-                </a>
-              )}
+          experience.map((job) => (
+            <li>
+              <span class="mono when">{job.when}</span>
+              <div>
+                <h3>{job.role}</h3>
+                <p>{job.text}</p>
+              </div>
             </li>
           ))
         }
+      </ol>
+    </div>
+  </section>
+
+  <section id="ia" class="section" aria-labelledby="h-ai">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">02</span>Por qué la IA</p>
+      <h2 id="h-ai" class="h2">La IA me acompaña <em>desde 2010.</em></h2>
+      <div class="prose">
+        <p>
+          Con ocho o nueve años soñaba con robots. Monté los primeros, pequeñitos, de los que venían en fascículos.
+        </p>
+        <p>
+          En 2010 llevaba tiempo haciendo un simulador de coches, en la línea de rFactor y netKar Pro. Ahí empecé con el
+          machine learning y a entender cómo funcionaba aquello. Me impactó. Tuve claro que llegaría lo que está pasando
+          ahora, aunque no pensé que fuera tan rápido.
+        </p>
+        <p>
+          Ahora que ha llegado, mucha gente tiene dudas, y es normal. No vengo a convencer a nadie ni a quitarle el sitio a
+          nadie. Solo quiero enseñar, con un proyecto grande y abierto, lo que se puede construir con ella. No sé cómo será
+          el trabajo dentro de unos años, pero creo que merece la pena probarlo en serio.
+        </p>
+        <p>
+          La forma en que trabajo con ella la he ido puliendo con tiempo. No la copié de ningún sitio: salió de mucha prueba
+          y error y de proyectos que se quedaron por el camino.
+        </p>
+        <p>
+          Con la IA pasa como con un mecánico nuevo. Trabaja rápido, sabe mucho y a veces se equivoca muy seguro de sí mismo.
+          Por eso no firma nada solo: todo lo que escribe se revisa y se prueba antes de entrar, y qué entra lo decido yo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="adkos" class="section" aria-labelledby="h-now">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">03</span>Mi gran proyecto</p>
+      <div class="now panel">
+        <div class="now-text">
+          <h2 id="h-now" class="h2">adkos, <em>el sueño de niño.</em></h2>
+          <p class="sec-lead">
+            Empecé a trastear con un ordenador de juguete y una especie de BASIC. Hacer un sistema operativo propio siempre
+            me quedó grande. Con la IA, por fin lo estoy haciendo.
+          </p>
+          <p class="note">
+            Es una meta personal, y también una demostración: que con la IA se pueden construir cosas grandes si una
+            persona la dirige con cabeza. Elegí un sistema operativo porque ahí los errores se notan: un fallo de memoria o
+            de aislamiento acaba saliendo.
+          </p>
+          <p class="note">
+            Está montado como un buen taller. Cada servicio trabaja en su box, con su propia llave, y nadie tiene llave
+            maestra. Si uno se lía, se le cierra la puerta, se le releva y los demás siguen a lo suyo.
+          </p>
+          <p class="note">
+            Le queda camino. Lo que falta está apuntado en el propio repositorio y lo voy cerrando. Es open source, sin
+            anuncios y sin nada que vender.
+          </p>
+          <div class="links-inline">
+            <a class="link" href={adkos.url} rel="noopener">adkos.dev<Icon name="arrow" /></a>
+            <a class="link" href={adkos.repo} rel="noopener">Colabora en GitHub<Icon name="arrow" /></a>
+            <a class="link" href={adkos.x} rel="noopener">@adkosdev en X<Icon name="arrow" /></a>
+          </div>
+        </div>
+        <ul class="facts" aria-label="Qué tiene adkos">
+          {adkosFacts.map((fact) => <li><span class="mono">{fact.label}</span>{fact.text}</li>)}
+          <li class="status"><span class="mono">estado</span>{adkosStatus}</li>
+        </ul>
+      </div>
+      <ul class="stats panel" aria-label="adkos en cifras">
+        {adkosStats.map((stat) => <li><span class="n">{stat.n}<small>{stat.suffix}</small></span>{stat.text}</li>)}
       </ul>
+      <h3 class="mono group-title lessons-title">Lo que me ha enseñado</h3>
+      <ol class="cv lessons-list">
+        {
+          lessons.map((lesson) => (
+            <li>
+              <a class="mono when" href={lesson.href} rel="noopener">{lesson.ref}</a>
+              <div>
+                <h3>{lesson.title}</h3>
+                <p>{lesson.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="proyectos" class="section" aria-labelledby="h-projects">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">04</span>Lo que publico</p>
+      <h2 id="h-projects" class="h2">Lo publico <em>por gusto.</em></h2>
+      <p class="sec-lead next-lead">
+        Lo que publico, lo publico entero: el código, las pruebas y lo que falla. Hay apps que uso yo, bases para no
+        empezar cada proyecto de cero y lo que rodea a adkos. Casi todo lo ha escrito la IA, y todo lo he dirigido yo.
+      </p>
+      {
+        repoGroups.map((group) => (
+          <div class="repo-group">
+            <h3 class="mono group-title">{group.title}</h3>
+            <ul class="projects">
+              {group.repos.map((repo) => (
+                <li class="panel">
+                  <h3>{repo.name}</h3>
+                  <p class="kind">{repo.kind}</p>
+                  <p>{repo.text}</p>
+                  {repo.status && <p class="mono status">{repo.status}</p>}
+                  <a class="link" href={repo.href} rel="noopener">
+                    Ver en GitHub<Icon name="arrow" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <p class="note support">
+        <a class="link" href="https://github.com/acpdk" rel="me noopener">Mi perfil de GitHub<Icon name="arrow" /></a>
+      </p>
       {
         owner.sponsors && (
           <p class="note support">
@@ -67,115 +191,26 @@ import { adkos, owner, site, socials } from "#src/app/site.ts";
     </div>
   </section>
 
-  <section class="section" aria-labelledby="h-now">
-    <div class="wrap">
-      <p class="eyebrow"><span class="mono">02</span>Por hobby</p>
-      <div class="now panel">
-        <div class="now-text">
-          <h2 id="h-now" class="h2">Mi proyecto hobby: <em>adkos</em>.</h2>
-          <p class="sec-lead">
-            El sistema operativo que soñaba de niño, escrito en Rust, con el código generado casi
-            por completo por IA bajo mi dirección. No tecleo cada línea: dirijo, decido qué sale y quién lo revisa.
-          </p>
-          <p class="note">
-            Es <b>open source</b> y mi banco de pruebas para ver hasta dónde llega una IA con una persona al mando. Lo hago por
-            gusto, sin anuncios y sin nada que vender. Si te interesa, puedes colaborar: leer el código, probarlo, abrir
-            issues o mandar cambios. Y si quieres apoyarlo, puedes hacerlo con una aportación en GitHub Sponsors.
-          </p>
-          <div class="links-inline">
-            <a class="link" href={adkos.url} rel="noopener">adkos.dev<Icon name="arrow" /></a>
-            <a class="link" href={adkos.repo} rel="noopener">Colabora en GitHub<Icon name="arrow" /></a>
-            <a class="link" href={adkos.sponsors} rel="noopener">Apóyalo<Icon name="arrow" /></a>
-            <a class="link" href={adkos.x} rel="noopener">@adkosdev en X<Icon name="arrow" /></a>
-          </div>
-        </div>
-        <ul class="facts" aria-label="Qué tiene adkos">
-          {adkosFacts.map((fact) => <li><span class="mono">{fact.label}</span>{fact.text}</li>)}
-          <li class="status"><span class="mono">estado</span>{adkosStatus}</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="h-path">
-    <div class="wrap">
-      <p class="eyebrow"><span class="mono">03</span>Trayectoria</p>
-      <h2 id="h-path" class="h2">Del foso del taller <em>a la tecnología.</em></h2>
-      <ul class="stats panel" aria-label="En cifras">
-        {stats.map((stat) => <li><span class="n">{stat.n}<small>{stat.suffix}</small></span>{stat.text}</li>)}
-      </ul>
-      <ol class="cv">
-        {
-          experience.map((job) => (
-            <li>
-              <span class="mono when">{job.when}</span>
-              <div>
-                <h3>
-                  {job.role} <span>· {job.company}</span>
-                </h3>
-                <p>{job.text}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="h-next">
-    <div class="wrap">
-      <p class="eyebrow"><span class="mono">04</span>Qué busco</p>
-      <h2 id="h-next" class="h2">Liderar la digitalización <em>del motor.</em></h2>
-      <p class="sec-lead next-lead">
-        Busco liderar equipos o proyectos de digitalización en automoción, flotas o posventa.
-      </p>
-      <ul class="topics" aria-label="Aptitudes principales">
-        {skills.map((skill) => <li class="chip">{skill}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section id="newsletter" class="section" aria-labelledby="h-newsletter">
-    <div class="wrap news">
-      <div>
-        <p class="eyebrow"><span class="mono">05</span>Newsletter</p>
-        <h2 id="h-newsletter" class="h2">{newsletter.name}</h2>
-        <p class="sec-lead next-lead">{newsletter.pitch}</p>
-      </div>
-      <SubscribeForm id="nl" />
-    </div>
-  </section>
-
   <section id="contacto" class="section" aria-labelledby="h-contact">
     <div class="wrap contact-grid">
       <div>
-        <p class="eyebrow"><span class="mono">06</span>Contacto</p>
+        <p class="eyebrow"><span class="mono">05</span>Contacto</p>
         <h2 id="h-contact" class="h2">{contact.title}</h2>
         <p class="sec-lead next-lead">{contact.lead}</p>
+        <ul class="links-inline profiles" aria-label="Dónde encontrarme">
+          {
+            profiles.map((profile) => (
+              <li>
+                <a class="link" href={profile.href} rel={profile.me ? "me noopener" : "noopener"}>
+                  {profile.name}<Icon name="arrow" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
       <ContactForm />
     </div>
   </section>
 
-  <section class="section" aria-labelledby="h-links">
-    <div class="wrap">
-      <p class="eyebrow"><span class="mono">07</span>Dónde encontrarme</p>
-      <h2 id="h-links" class="h2">Enlaces</h2>
-      <ul class="socials">
-        {
-          socials.map((social) => (
-            <li>
-              <a class="panel" href={social.href} rel={social.me ? "me noopener" : undefined}>
-                <Icon name={social.icon} />
-                <span>
-                  <b>{social.name}</b>
-                  <small>{social.label}</small>
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
 </Layout>

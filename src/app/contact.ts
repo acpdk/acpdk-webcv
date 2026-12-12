@@ -8,8 +8,8 @@ export const CONTACT_ACTION = "contact";
 export const LIMITS = { name: 80, email: 254, message: 4000, minMessage: 10, links: 3 };
 
 export const contact = {
-  title: "Escríbeme.",
-  lead: "¿Una duda sobre mis apps, una propuesta o un tema para la newsletter? Te contesto yo, normalmente en uno o dos días.",
+  title: "¿Hablamos?",
+  lead: "Esta web es mi carta de presentación. Si tienes un proyecto donde la IA tenga que trabajar de verdad, o quieres saber cómo lo hago, escríbeme. Contesto yo, normalmente en uno o dos días.",
   name: "Tu nombre",
   email: "Tu correo",
   emailHint: "Solo para contestarte.",

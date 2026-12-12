@@ -1,9 +1,7 @@
 ---
-// Stroke icons, from the same set as Icon.astro in web-acpdk.
-import type { SocialIcon } from "#src/app/site.ts";
-
+// The arrow that follows links and buttons, from the same set as Icon.astro in web-acpdk.
 interface Props {
-  name: SocialIcon | "arrow";
+  name: "arrow";
 }
 
 const { name } = Astro.props;
@@ -11,9 +9,4 @@ const { name } = Astro.props;
 
 <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
   {name === "arrow" && <path d="M5 12h14M13 6l6 6-6 6" />}
-  {name === "linkedin" && <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" /></>}
-  {name === "github" && <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />}
-  {name === "adkos" && <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 10 3 2-3 2M12 15h5" /></>}
-  {name === "newsletter" && <><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2Z" /><path d="M17 9h3v9a2 2 0 0 1-2 2M8 9h5M8 13h5" /></>}
-  {name === "mail" && <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>}
 </svg>

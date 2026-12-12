@@ -1,7 +1,8 @@
-// acpdk.com on Cloudflare Workers: static assets from dist/ and a small Worker for the newsletter and the contact form.
+// acpdk.com on Cloudflare Workers: static assets from dist/ and a small Worker for the contact form and the
+// unsubscribe link of the closed newsletter.
 // Deploy: `pnpm build` then `npx wrangler deploy`, or Workers Builds connected to this repository.
-// Secrets (Worker Settings → Variables and Secrets): RESEND_API_KEY, UNSUBSCRIBE_SECRET, RESEND_SEGMENT_ID
-// and TURNSTILE_SECRET (secret key of the "acpdk.com newsletter" Turnstile widget).
+// Secrets (Worker Settings → Variables and Secrets): RESEND_API_KEY, UNSUBSCRIBE_SECRET and TURNSTILE_SECRET
+// (secret key of the acpdk.com Turnstile widget). RESEND_SEGMENT_ID is no longer used.
 {
   "name": "acpdk-webcv",
   "main": "worker/index.ts",
@@ -11,23 +12,16 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/es/newsletter/confirmar/", "/es/newsletter/baja/"]
+    "run_worker_first": ["/api/*", "/es/newsletter/baja/"]
   },
   "vars": {
     "SITE_URL": "https://acpdk.com",
-    "NEWSLETTER_FROM": "acpdk <newsletter@acpdk.com>",
-    "DAILY_CONFIRM_LIMIT": "20",
     "CONTACT_FROM": "Web acpdk <web@acpdk.com>",
     "DAILY_CONTACT_LIMIT": "30"
   },
   "kv_namespaces": [{ "binding": "LIMITS", "id": "f04aaf4f4e3e4daba642bd20a922b379" }],
   "keep_vars": true,
   "ratelimits": [
-    {
-      "name": "SUBSCRIBE_LIMIT",
-      "namespace_id": "1001",
-      "simple": { "limit": 2, "period": 60 }
-    },
     {
       "name": "CONTACT_LIMIT",
       "namespace_id": "1002",

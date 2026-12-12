@@ -1,6 +1,6 @@
 # acpdk-webcv
 
-Minimal landing page of Iván Martínez (acpdk), as a short résumé: a brief introduction, his career in the automotive trade, what he is focused on now ([adkos](https://adkos.dev/es/)) and links to his profiles. It is published on acpdk.com with the design and stack of the previous site: Astro generates static HTML and Cloudflare Workers serves it. A small Worker (`worker/`) handles the newsletter subscription and the contact form with Resend.
+Minimal landing page of Iván Martínez (acpdk): what he does now (researching how to work with AI models to build software efficiently), his main project, [adkos](https://adkos.dev/es/), lessons learned, his public repositories, a short background and links to his profiles. It is published on acpdk.com with the design and stack of the previous site: Astro generates static HTML and Cloudflare Workers serves it. A small Worker (`worker/`) handles the contact form with Resend, and the unsubscribe link of the closed newsletter.
 
 The site's visible text is in Spanish; everything else in the repository is in English.
 
@@ -9,16 +9,16 @@ The site's visible text is in Spanish; everything else in the repository is in E
 | Path | Purpose |
 |---|---|
 | `src/app/site.ts` | Owner details, links and profiles |
-| `src/app/cv.ts` | Career, figures, skills, projects and adkos details |
+| `src/app/cv.ts` | Method, lessons, public repositories, background and adkos details |
 | `src/app/Layout.astro` | Shared `<head>`, header and footer |
 | `src/app/components/` | acpdk mark (`Mark.astro`), icons and forms |
 | `src/app/styles/` | DK tokens and base, copied from `web-acpdk`, and home page styles |
 | `src/pages/` | Home page, legal texts in `es/legal/` and `404` |
 | `public/` | Fonts, icons, `robots.txt` and `_headers` (CSP and security headers) |
 | `scripts/verify-dist.ts` | Checks the build: no inline scripts or styles, internal links and size |
-| `src/app/newsletter.ts` | Newsletter texts, shared by the pages and the Worker |
-| `src/pages/es/newsletter/` | Confirm, unsubscribe and status pages, on the same routes as the previous site |
-| `worker/` | Worker: subscription, confirmation and unsubscribe with Resend, contact form, and email templates |
+| `src/app/newsletter.ts` | Texts of the unsubscribe page of the closed newsletter, shared with the Worker |
+| `src/pages/es/newsletter/` | Unsubscribe and status pages, on the same routes as the previous site |
+| `worker/` | Worker: contact form and newsletter unsubscribe, with Resend |
 | `public/_redirects` | Old acpdk.com routes that redirect to the new ones |
 | `wrangler.jsonc` | Cloudflare Workers configuration |
 
@@ -59,37 +59,19 @@ pnpm build
 npx wrangler deploy
 ```
 
-## Newsletter
+## Newsletter (closed)
 
-The form on the home page posts to `/api/subscribe`. The Worker sends a confirmation email (double opt-in) and, once confirmed, adds the contact to the Resend segment and sends the welcome email with its unsubscribe link and a one-click `List-Unsubscribe` header. There is no database: contacts live in Resend and links are signed with HMAC.
+The newsletter is closed: there is no sign-up form and `/api/subscribe` and `/api/confirm` are gone. Only the unsubscribe link of emails already sent still works (`/es/newsletter/baja/` and `/api/unsubscribe`, with a one-click `List-Unsubscribe`), and it deletes the contact from Resend. Tokens are computed as in `web-acpdk`, so they keep working as long as `UNSUBSCRIBE_SECRET` does not change. Once the list in Resend is deleted, this part can go too.
 
-Tokens are computed as in `web-acpdk`. If `UNSUBSCRIBE_SECRET` is the same as before, the unsubscribe and confirmation links of emails already sent keep working.
-
-Worker secrets (Cloudflare → Worker → Settings → Variables and Secrets), the same ones the `web-acpdk` API used:
+Worker secrets (Cloudflare → Worker → Settings → Variables and Secrets):
 
 | Name | Type | What it is |
 |---|---|---|
 | `RESEND_API_KEY` | Secret | Resend API key |
-| `UNSUBSCRIBE_SECRET` | Secret | Key that signs the links. Use the same one as before |
-| `RESEND_SEGMENT_ID` | Secret | Resend segment of the newsletter |
-| `TURNSTILE_SECRET` | Secret | Secret key of the "acpdk.com newsletter" Turnstile widget |
+| `UNSUBSCRIBE_SECRET` | Secret | Key that signs the unsubscribe links. Use the same one as before |
+| `TURNSTILE_SECRET` | Secret | Secret key of the acpdk.com Turnstile widget (contact form) |
 
-The widget's public site key is in `astro.config.ts`. `PUBLIC_TURNSTILE_SITEKEY` overrides it locally, for example with the testing key. Daily caps are stored in the `LIMITS` KV namespace, already bound in `wrangler.jsonc`.
-
-`SITE_URL` and `NEWSLETTER_FROM` are in `wrangler.jsonc`. The sender must belong to a domain verified in Resend.
-
-### Bot protection
-
-Before calling Resend, each sign-up goes through these filters, in order:
-
-1. Origin: only submissions from the site itself are accepted.
-2. Honeypot: a hidden field that only bots fill in.
-3. Per-IP limit: 2 attempts per minute.
-4. Cloudflare Turnstile, validated on the server with Siteverify. The token must be valid, for the `newsletter` action and for the `SITE_URL` hostname. If Siteverify does not answer, the sign-up is rejected.
-5. Daily caps in KV: at most one confirmation a day per address (stored as an HMAC, never in clear) and `DAILY_CONFIRM_LIMIT` (20) a day in total, so the Resend quota shared with other sites is not exhausted.
-6. Double opt-in: nobody joins the list without confirming from their inbox.
-
-Without `TURNSTILE_SECRET` or the KV namespace, the Worker rejects every sign-up.
+`RESEND_SEGMENT_ID` is no longer used and can be deleted. The widget's public site key is in `astro.config.ts`. `PUBLIC_TURNSTILE_SITEKEY` overrides it locally, for example with the testing key. The daily cap of the contact form is stored in the `LIMITS` KV namespace, already bound in `wrangler.jsonc`.
 
 To try it locally, create `.dev.vars` with those variables (it is not committed) and run `pnpm build && npx wrangler dev`. With the [Turnstile testing keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) no real widget is needed. `RESEND_BASE_URL` and `TURNSTILE_VERIFY_URL` point the Worker at mock servers.
 
@@ -97,7 +79,7 @@ To try it locally, create `.dev.vars` with those variables (it is not committed)
 
 The home page shows no email address: visitors write through the form in the Contact section, which posts to `/api/contact`. The Worker sends the message to `owner.email` (`src/app/site.ts`) from `CONTACT_FROM`, with `reply_to` set to the sender's address, so a plain reply works. It never sends anything to the address typed in the form. No custom JavaScript: the Worker redirects to `/es/contacto/estado/<result>/`.
 
-Filters, in order: origin, honeypot, minimum name and message, at most 3 links, 2 submissions per minute and IP (`CONTACT_LIMIT`), Turnstile with the `contact` action (the same widget as the newsletter, in "only when needed" mode) and `DAILY_CONTACT_LIMIT` (30) messages a day in the `LIMITS` KV namespace. The texts are in `src/app/contact.ts`.
+Filters, in order: origin, honeypot, minimum name and message, at most 3 links, 2 submissions per minute and IP (`CONTACT_LIMIT`), Turnstile with the `contact` action (in "only when needed" mode), validated on the server with Siteverify for the `SITE_URL` hostname, and `DAILY_CONTACT_LIMIT` (30) messages a day in the `LIMITS` KV namespace. The texts are in `src/app/contact.ts`.
 
 ## Keeping the design up to date
 

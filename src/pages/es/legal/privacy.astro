@@ -19,15 +19,15 @@ const sections = [
 const summary = [
   { title: "Lo mínimo", text: "Solo pido lo que necesito para cada cosa. Leer la web no requiere darme ningún dato." },
   { title: "Nada se vende", text: "No vendo, alquilo ni cedo tus datos a marcas. Solo los ven los proveedores que hacen funcionar la web." },
-  { title: "Tú decides", text: "La newsletter funciona con tu consentimiento, y puedes retirarlo cuando quieras." },
-  { title: "Fácil de borrar", text: `Te das de baja con un clic, y cualquier otro derecho lo ejerces con un correo a ${owner.email}.` },
+  { title: "Tú decides", text: "Solo trato tus datos si me escribes, y puedes pedirme que los borre cuando quieras." },
+  { title: "Fácil de borrar", text: `Cualquier derecho lo ejerces con un correo a ${owner.email}.` },
 ];
 ---
 
 <LegalLayout
   title="Política de privacidad"
   description="Qué datos personales trato en acpdk.com, para qué, durante cuánto tiempo, con quién los comparto y cómo ejercer tus derechos."
-  intro="Tus datos son tuyos. Aquí te cuento, sin letra pequeña, qué hago con ellos cuando visitas la web, te suscribes a la newsletter o me escribes."
+  intro="Tus datos son tuyos. Aquí te cuento, sin letra pequeña, qué hago con ellos cuando visitas la web o me escribes."
   summary={summary}
   sections={sections}
 >
@@ -45,15 +45,6 @@ const summary = [
   <p>Cada uso tiene su propia base legal, que es el motivo por el que la ley permite tratar los datos.</p>
   <div class="cards">
     <div class="card">
-      <h3>Enviarte la newsletter</h3>
-      <p>Cuando te suscribes desde el formulario de la portada y confirmas con el enlace que te llega por correo.</p>
-      <dl>
-        <dt>Datos</dt><dd>Tu correo y la fecha en que confirmaste la suscripción.</dd>
-        <dt>Base legal</dt><dd>Tu consentimiento: marcas la casilla y lo confirmas desde tu correo (art. 6.1.a RGPD y art. 21 LSSI).</dd>
-        <dt>¿Obligatorio?</dt><dd>No. Sin tu correo, simplemente no puedo enviártela.</dd>
-      </dl>
-    </div>
-    <div class="card">
       <h3>Responder a tus mensajes</h3>
       <p>Cuando me escribes desde el formulario de contacto de la portada, por correo o por LinkedIn.</p>
       <dl>
@@ -64,14 +55,13 @@ const summary = [
     </div>
     <div class="card">
       <h3>Frenar bots y abusos</h3>
-      <p>Al enviar los formularios de la newsletter y de contacto, para comprobar que los envía una persona y no un programa automático.</p>
+      <p>Al enviar el formulario de contacto, para comprobar que los envía una persona y no un programa automático.</p>
       <dl>
         <dt>Datos</dt><dd>
-          Tu dirección IP y datos técnicos del navegador, que analiza Cloudflare Turnstile. Para limitar los correos de
-          confirmación guardo una huella irreversible de tu correo (un HMAC), nunca el correo en claro, durante 24 horas.
+          Tu dirección IP y datos técnicos del navegador, que analiza Cloudflare Turnstile.
         </dd>
         <dt>Base legal</dt><dd>Interés legítimo en evitar el abuso de los formularios y de los envíos de correo (art. 6.1.f RGPD).</dd>
-        <dt>¿Obligatorio?</dt><dd>Sí, para usar los formularios: sin esa comprobación no se envía nada.</dd>
+        <dt>¿Obligatorio?</dt><dd>Sí, para usar el formulario: sin esa comprobación no se envía nada.</dd>
       </dl>
     </div>
     <div class="card">
@@ -88,15 +78,17 @@ const summary = [
     No uso analítica, publicidad ni botones de redes sociales que te rastreen. Nunca te pediré datos especialmente sensibles
     (salud, ideología, religión…). Si me los envías por tu cuenta, los borraré.
   </p>
+  <p>
+    Hubo una newsletter que ya no se envía ni admite altas. Si te suscribiste en su día, tu correo solo se usa para
+    atender tu baja: el enlace de cualquier correo que recibiste lo borra de la lista al momento.
+  </p>
 
   <h2 id="plazos">Cuánto tiempo los guardo</h2>
   <div class="table">
     <table>
       <thead><tr><th>Dato</th><th>Cuánto tiempo</th></tr></thead>
       <tbody>
-        <tr><td>Suscripción confirmada</td><td>Hasta que te des de baja. En ese momento se borra de la lista de Resend</td></tr>
-        <tr><td>Altas sin confirmar</td><td>No se guardan: si no pulsas el enlace, tu correo no entra en la lista</td></tr>
-        <tr><td>Huella del correo para limitar envíos</td><td>24 horas</td></tr>
+        <tr><td>Lista de la antigua newsletter</td><td>Hasta que te des de baja o la borre. Ya no se envía nada</td></tr>
         <tr><td>Registro de los correos enviados</td><td>El que conserva Resend para operar su servicio, según sus plazos</td></tr>
         <tr><td>Mensajes que me escribes</td><td>12 meses desde la última respuesta</td></tr>
         <tr><td>Registros técnicos de Cloudflare</td><td>Unos días, como máximo 7</td></tr>
@@ -117,15 +109,15 @@ const summary = [
         <tr>
           <td>Cloudflare, Inc.</td>
           <td>
-            Aloja y sirve la web, ejecuta los formularios de la newsletter y de contacto, y comprueba con Turnstile que no los envía un bot.
+            Aloja y sirve la web, ejecuta el formulario de contacto y comprueba con Turnstile que no lo envía un bot.
             Ve tu IP y la página que pides
           </td>
         </tr>
         <tr>
           <td>Resend, Inc.</td>
           <td>
-            Enviar los correos: confirmación y bienvenida desde {holder.newsletterEmail} y cada edición de la newsletter.
-            Guarda la lista de suscriptores confirmados y me entrega los mensajes del formulario de contacto
+            Me entrega los mensajes del formulario de contacto. Guarda la lista de la antigua newsletter hasta que se
+            borre
           </td>
         </tr>
       </tbody>
@@ -161,10 +153,10 @@ const summary = [
   </div>
   <p>Cómo ejercerlos:</p>
   <ul>
-    <li><b>Newsletter:</b> el enlace de baja que va al final de cada correo. Es inmediato y borra tu correo de la lista.</li>
+    <li><b>Antigua newsletter:</b> el enlace de baja que va al final de cada correo. Es inmediato y borra tu correo de la lista.</li>
     <li>
       <b>Todo lo demás:</b> un correo a <a href={mail}>{owner.email}</a> contándome qué quieres. Si tengo dudas razonables
-      sobre tu identidad, puedo pedirte que lo confirmes desde el correo con el que te suscribiste.
+      sobre tu identidad, puedo pedirte que lo confirmes desde el correo con el que me escribiste.
     </li>
   </ul>
   <p>
@@ -180,11 +172,11 @@ const summary = [
   <ul>
     <li>
       Toda la web funciona con conexión cifrada (HTTPS) y una política de seguridad estricta: no carga scripts ni recursos de
-      terceros, salvo el de Turnstile en la portada, junto al formulario.
+      terceros, salvo el de Turnstile en la portada, junto al formulario de contacto.
     </li>
     <li>No hay servidor propio ni base de datos: la web son páginas estáticas que sirve Cloudflare.</li>
-    <li>Los enlaces de confirmación y de baja van firmados, para que nadie pueda apuntar o dar de baja a otra persona.</li>
-    <li>El formulario limita los intentos por IP y los correos de confirmación por dirección y por día.</li>
+    <li>Los enlaces de baja van firmados, para que nadie pueda dar de baja a otra persona.</li>
+    <li>El formulario limita los intentos por IP y los mensajes por día.</li>
     <li>Las claves de los servicios están guardadas como secretos cifrados y el acceso a las cuentas está restringido a mí.</li>
   </ul>
   <p>
@@ -194,21 +186,20 @@ const summary = [
 
   <h2 id="menores">Menores de edad</h2>
   <p>
-    La newsletter no está pensada para menores de 14 años, que es la edad a partir de la cual la ley española permite dar
-    el consentimiento por uno mismo. Si descubro que me ha llegado el correo de un menor de 14 años sin permiso de su padre,
-    madre o tutor, lo borraré.
+    Esta web no está pensada para menores de 14 años, que es la edad a partir de la cual la ley española permite dar el
+    consentimiento por uno mismo. Si descubro que me ha escrito un menor de 14 años sin permiso de su padre, madre o
+    tutor, borraré sus datos.
   </p>
 
   <h2 id="perfiles">Perfiles y decisiones automáticas</h2>
   <p>
-    No hago perfiles con tus datos ni tomo decisiones automáticas que te afecten. Todos los suscriptores reciben la misma
-    newsletter. La comprobación de Turnstile solo decide si el formulario se envía; si te bloquea por error, escríbeme y te
-    apunto a mano.
+    No hago perfiles con tus datos ni tomo decisiones automáticas que te afecten. La comprobación de Turnstile solo decide
+    si el formulario se envía; si te bloquea por error, escríbeme por correo o por LinkedIn.
   </p>
 
   <h2 id="cambios">Cambios en esta política</h2>
   <p>
-    Si la cambio, actualizaré la fecha de arriba. Si el cambio es importante y te afecta como suscriptor, te lo contaré en la
-    newsletter antes de que entre en vigor. Si cambia la finalidad para la que diste tu consentimiento, te lo volveré a pedir.
+    Si la cambio, actualizaré la fecha de arriba. Si cambia la finalidad para la que diste tu consentimiento, te lo volveré
+    a pedir.
   </p>
 </LegalLayout>

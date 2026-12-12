@@ -94,10 +94,6 @@ svg {
   font-weight: var(--acp-fw-strong);
 }
 
-.wordmark .wm-desc {
-  color: var(--acp-text-muted);
-}
-
 .wordmark .mark {
   width: 28px;
   height: 28px;
@@ -137,8 +133,7 @@ svg {
 }
 
 .btn svg,
-.link svg,
-.socials svg {
+.link svg {
   stroke: currentColor;
   fill: none;
   stroke-width: 2;

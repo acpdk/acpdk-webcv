@@ -1,5 +1,6 @@
 # Routes of the previous acpdk.com that may still be linked from elsewhere.
-/es/newsletter/ /#newsletter 301
+/es/newsletter/ / 301
+/es/newsletter/confirmar/ / 301
 /aviso-legal/ /es/legal/notice/ 301
 /es/ / 301
 /es/obdnex/ /#proyectos 301

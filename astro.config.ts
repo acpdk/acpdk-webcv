@@ -10,7 +10,7 @@ export default defineConfig({
   prefetch: false,
   env: {
     schema: {
-      // Public site key of the "acpdk.com newsletter" widget. Locally, the testing key 1x00000000000000000000AA works.
+      // Public site key of the acpdk.com Turnstile widget (contact form). Locally, the testing key 1x00000000000000000000AA works.
       PUBLIC_TURNSTILE_SITEKEY: envField.string({
         context: "client",
         access: "public",
