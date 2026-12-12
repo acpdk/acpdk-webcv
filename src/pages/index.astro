@@ -3,7 +3,7 @@ import "#src/app/styles/home.css";
 import ContactForm from "#src/app/components/ContactForm.astro";
 import Icon from "#src/app/components/Icon.astro";
 import { contact } from "#src/app/contact.ts";
-import { adkosFacts, adkosStats, adkosStatus, experience, lessons, repoGroups } from "#src/app/cv.ts";
+import { adkosFacts, adkosStats, adkosStatus, experience, lessons, repoGroups, steps } from "#src/app/cv.ts";
 import Layout from "#src/app/Layout.astro";
 import { adkos, owner, socials } from "#src/app/site.ts";
 ---
@@ -88,12 +88,24 @@ import { adkos, owner, socials } from "#src/app/site.ts";
         </p>
         <p>
           Con la IA pasa como con un mecánico nuevo. Trabaja rápido, sabe mucho y a veces se equivoca muy seguro de sí mismo.
-          Por eso no firma nada solo. Lo que escribe un modelo lo revisa otro que no lo ha visto, y un tercero intenta
-          romperlo. Las pruebas dicen si funciona. Yo decido qué entra.
+          Por eso no firma nada solo. Así es como trabajo con ella, y lo que hay detrás de adkos:
         </p>
-        <p>
-          Cada cambio es pequeño y va de uno en uno. Elijo el modelo según el trabajo, y miro lo que cuesta.
-        </p>
+      </div>
+      <ol class="cv steps">
+        {
+          steps.map((step, index) => (
+            <li>
+              <span class="mono when">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="prose">
+        <p>Elijo el modelo y el esfuerzo según la tarea, y gasto los tokens justos. Yo decido qué entra.</p>
       </div>
     </div>
   </section>
