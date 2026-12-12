@@ -162,7 +162,7 @@ h1 em {
 
 .cv {
   list-style: none;
-  margin-top: var(--acp-space-6);
+  margin-top: var(--acp-space-7);
   display: grid;
 }
 
@@ -194,6 +194,12 @@ h1 em {
 .cv h3 span {
   color: var(--acp-text-muted);
   font-weight: var(--acp-fw-regular);
+}
+
+.cv p {
+  margin-top: var(--acp-space-1);
+  color: var(--acp-text-muted);
+  max-width: 64ch;
 }
 
 .projects {

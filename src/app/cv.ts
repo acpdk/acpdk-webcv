@@ -28,12 +28,52 @@ export const method = [
   },
 ];
 
-// Background, without figures or achievements: where he comes from, not what he is looking for.
+// Who Iván is, said plainly: self-taught, not a professional developer, his trade has been the motor trade.
+export const honest = [
+  {
+    title: "Autodidacta",
+    text: "Empecé a programar de crío en un juguete con BASIC y todo lo que sé lo he aprendido por mi cuenta.",
+  },
+  {
+    title: "No soy desarrollador profesional",
+    text: "Nunca he trabajado de programador en plantilla ni en grandes empresas: solo en las que he montado yo.",
+  },
+  {
+    title: "Mi oficio, la automoción",
+    text: "Más de veinte años: de mecánico a jefe de taller. Ahí he aplicado la tecnología siempre que he podido.",
+  },
+  {
+    title: "Mi pasión, programar",
+    text: "Webs, automatizaciones y herramientas para talleres y negocios, por mi cuenta. Con la IA llego a lo que antes me quedaba grande.",
+  },
+];
+
+// Career, short. Where he comes from, not what he is looking for.
 export const experience = [
-  { when: "2023–2025", role: "Jefe de taller y responsable de flota", company: "Feu Vert España, WC Loc España" },
-  { when: "2015–2023", role: "Fundador de una consultora tecnológica", company: "DigitalKatt" },
-  { when: "2016–2018", role: "Cofundador y responsable tecnológico", company: "Enganchese" },
-  { when: "2003–2016", role: "Mecánico y oficial mecánico", company: "CBF Navarro, Buggymania, TechMotor" },
+  {
+    when: "2023–2025",
+    role: "Jefe de taller y responsable de flota",
+    company: "Feu Vert España, WC Loc España",
+    text: "Dirigí un taller con su equipo y después monté desde cero el área de flota de una empresa de alquiler.",
+  },
+  {
+    when: "2015–2023",
+    role: "Fundador",
+    company: "DigitalKatt",
+    text: "Mi pequeña consultora: webs, integraciones y automatizaciones para negocios del motor.",
+  },
+  {
+    when: "2016–2018",
+    role: "Cofundador",
+    company: "Enganchese",
+    text: "Distribución y montaje de enganches con una red de talleres. Llevé la parte técnica y la tecnología.",
+  },
+  {
+    when: "2003–2016",
+    role: "Mecánico y oficial mecánico",
+    company: "CBF Navarro, Buggymania, TechMotor",
+    text: "Donde aprendí el oficio: diagnóstico, reparación, montaje y atención al cliente.",
+  },
 ];
 
 // Public repositories, grouped. Only public ones: a private repository is never listed here.

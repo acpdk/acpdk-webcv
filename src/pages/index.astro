@@ -3,7 +3,7 @@ import "#src/app/styles/home.css";
 import ContactForm from "#src/app/components/ContactForm.astro";
 import Icon from "#src/app/components/Icon.astro";
 import { contact } from "#src/app/contact.ts";
-import { adkosFacts, adkosStats, adkosStatus, experience, lessons, method, repoGroups } from "#src/app/cv.ts";
+import { adkosFacts, adkosStats, adkosStatus, experience, honest, lessons, method, repoGroups } from "#src/app/cv.ts";
 import Layout from "#src/app/Layout.astro";
 import { adkos, owner, socials } from "#src/app/site.ts";
 ---
@@ -11,7 +11,7 @@ import { adkos, owner, socials } from "#src/app/site.ts";
 <Layout
   turnstile
   title={`${owner.name} · ${owner.handle}`}
-  description="Iván Martínez (acpdk) investiga cómo trabajar con modelos de IA para sacarles el máximo partido y construir software de forma eficiente. Su gran proyecto es adkos, un sistema operativo en Rust construido con IA."
+  description="Iván Martínez (acpdk): autodidacta, con la automoción como oficio y la programación como pasión. Investiga cómo trabajar con modelos de IA para construir software de forma eficiente, y lo prueba con adkos, un sistema operativo en Rust."
 >
   <section class="wrap hero" aria-labelledby="h-hero">
     <p class="kicker">
@@ -20,9 +20,10 @@ import { adkos, owner, socials } from "#src/app/site.ts";
     </p>
     <h1 id="h-hero">Construir con IA, <em>sin humo.</em></h1>
     <p class="lead">
-      Soy Iván. Llevo más de veinte años haciendo que las cosas funcionen: primero coches, después talleres y empresas.
-      Ahora investigo cómo <b>trabajar con modelos de IA</b> para sacarles todo el partido y <b>construir software de
-      forma eficiente</b>. Lo pruebo en público con <b>adkos</b>, un sistema operativo que yo solo no podría hacer.
+      Soy Iván. Mi oficio ha sido la automoción y mi pasión, desde crío, programar. Soy autodidacta y no soy
+      desarrollador profesional. Ahora investigo cómo <b>trabajar con modelos de IA</b> para sacarles todo el partido y
+      <b>construir software de forma eficiente</b>, y lo pruebo en público con <b>adkos</b>, un sistema operativo que yo
+      solo no podría hacer.
     </p>
     <nav class="actions" aria-label="Enlaces principales">
       <a class="btn btn-primary" href="#adkos">Conoce adkos<Icon name="arrow" /></a>
@@ -30,9 +31,46 @@ import { adkos, owner, socials } from "#src/app/site.ts";
     </nav>
   </section>
 
+  <section id="quien" class="section" aria-labelledby="h-who">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">01</span>Quién soy</p>
+      <h2 id="h-who" class="h2">Autodidacta, <em>sin rodeos.</em></h2>
+      <p class="sec-lead next-lead">
+        Prefiero decirlo claro desde el principio, como hago en adkos: aquí no hay nada inflado. Del taller me traje lo que
+        más me sirve hoy con la IA: no dar nada por bueno sin comprobarlo, cada pieza en su sitio y quien firma el trabajo
+        responde de él.
+      </p>
+      <ul class="projects">
+        {
+          honest.map((item) => (
+            <li class="panel">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <ol class="cv" aria-label="Trayectoria">
+        {
+          experience.map((job) => (
+            <li>
+              <span class="mono when">{job.when}</span>
+              <div>
+                <h3>
+                  {job.role} <span>· {job.company}</span>
+                </h3>
+                <p>{job.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
   <section id="metodo" class="section" aria-labelledby="h-method">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">01</span>A qué me dedico</p>
+      <p class="eyebrow"><span class="mono">02</span>A qué me dedico</p>
       <h2 id="h-method" class="h2">Cómo trabajo <em>con la IA.</em></h2>
       <p class="sec-lead next-lead">
         La IA escribe muy rápido, pero también se equivoca con mucha seguridad. Lo que investigo es cómo repartir el
@@ -53,7 +91,7 @@ import { adkos, owner, socials } from "#src/app/site.ts";
 
   <section id="adkos" class="section" aria-labelledby="h-now">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">02</span>Mi gran proyecto</p>
+      <p class="eyebrow"><span class="mono">03</span>Mi gran proyecto</p>
       <div class="now panel">
         <div class="now-text">
           <h2 id="h-now" class="h2">adkos, <em>hecho con IA.</em></h2>
@@ -91,7 +129,7 @@ import { adkos, owner, socials } from "#src/app/site.ts";
 
   <section id="aprendido" class="section" aria-labelledby="h-lessons">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">03</span>Lo que he aprendido</p>
+      <p class="eyebrow"><span class="mono">04</span>Lo que he aprendido</p>
       <h2 id="h-lessons" class="h2">Lo que la IA <em>me ha enseñado.</em></h2>
       <p class="sec-lead next-lead">
         Sale de adkos, y cada punto tiene detrás un cambio real que puedes leer. Lo que falla me enseña más que lo que sale
@@ -115,7 +153,7 @@ import { adkos, owner, socials } from "#src/app/site.ts";
 
   <section id="proyectos" class="section" aria-labelledby="h-projects">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">04</span>En abierto</p>
+      <p class="eyebrow"><span class="mono">05</span>En abierto</p>
       <h2 id="h-projects" class="h2">Todo lo publico <em>en GitHub.</em></h2>
       <p class="sec-lead next-lead">
         Publico mis proyectos porque me gusta: el código, las pruebas y la deuda, a la vista de cualquiera. Casi todo está
@@ -152,29 +190,6 @@ import { adkos, owner, socials } from "#src/app/site.ts";
           </p>
         )
       }
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="h-path">
-    <div class="wrap">
-      <p class="eyebrow"><span class="mono">05</span>De dónde vengo</p>
-      <h2 id="h-path" class="h2">Del foso del taller <em>a la IA.</em></h2>
-      <p class="sec-lead next-lead">
-        Empecé como mecánico, luego dirigí talleres y monté empresas de tecnología. Del taller me traje lo que más me sirve
-        hoy con la IA: no dar nada por bueno sin comprobarlo, cada pieza en su sitio y quien firma el trabajo responde de él.
-      </p>
-      <ol class="cv">
-        {
-          experience.map((job) => (
-            <li>
-              <span class="mono when">{job.when}</span>
-              <h3>
-                {job.role} <span>· {job.company}</span>
-              </h3>
-            </li>
-          ))
-        }
-      </ol>
     </div>
   </section>
 
