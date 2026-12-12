@@ -3,7 +3,7 @@
 export const owner = {
   name: "Iván Martínez",
   handle: "acpdk",
-  role: "Construir con IA",
+  role: "Autodidacta",
   // GitHub Sponsors page. Empty while GitHub reviews it: without it no support link is shown.
   sponsors: "",
   // Only for the legal texts (Spanish LSSI law requires an email) and as the contact form's destination. The home page does not show it.

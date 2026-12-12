@@ -9,7 +9,7 @@ export const LIMITS = { name: 80, email: 254, message: 4000, minMessage: 10, lin
 
 export const contact = {
   title: "Escríbeme.",
-  lead: "¿Quieres hablar de cómo trabajar con IA, de adkos o colaborar en el código? Te contesto yo, normalmente en uno o dos días.",
+  lead: "¿Quieres hablar de IA, de adkos o de algo que has visto aquí? Escríbeme. Contesto yo, normalmente en uno o dos días.",
   name: "Tu nombre",
   email: "Tu correo",
   emailHint: "Solo para contestarte.",
