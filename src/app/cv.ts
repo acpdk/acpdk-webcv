@@ -5,25 +5,21 @@ export const experience = [
   {
     when: "2023–2025",
     role: "Jefe de taller y responsable de flota",
-    company: "Feu Vert España, WC Loc España",
     text: "Un taller con su equipo a cargo. Después, el área de flota de una empresa de alquiler, montada desde cero.",
   },
   {
     when: "2016–2018",
-    role: "Cofundador",
-    company: "Enganchese",
-    text: "Enganches, con taller propio y una red de más de cien talleres. Yo llevaba la parte técnica.",
+    role: "Cofundador de una empresa de enganches",
+    text: "Con taller propio y una red de más de cien talleres. Yo llevaba la parte técnica.",
   },
   {
     when: "2015–2023",
-    role: "Fundador",
-    company: "DigitalKatt",
-    text: "Mi empresa digital: webs, integraciones y automatizaciones para negocios del motor.",
+    role: "Fundador de una empresa digital",
+    text: "Webs, integraciones y automatizaciones para negocios del motor.",
   },
   {
     when: "2003–2016",
     role: "Mecánico y oficial mecánico",
-    company: "CBF Navarro, Buggymania, TechMotor",
     text: "Donde aprendí el oficio: diagnóstico, reparación y montaje.",
   },
 ];
