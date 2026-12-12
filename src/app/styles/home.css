@@ -325,3 +325,18 @@ h1 em {
   letter-spacing: var(--acp-tracking-code);
   color: var(--acp-accent);
 }
+
+.repo-group {
+  margin-top: var(--acp-space-7);
+}
+
+.group-title {
+  font-size: var(--acp-fs-xs);
+  letter-spacing: var(--acp-tracking-code);
+  text-transform: uppercase;
+  color: var(--acp-text-muted);
+}
+
+.repo-group .projects {
+  margin-top: var(--acp-space-4);
+}

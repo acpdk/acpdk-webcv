@@ -3,7 +3,7 @@ import "#src/app/styles/home.css";
 import ContactForm from "#src/app/components/ContactForm.astro";
 import Icon from "#src/app/components/Icon.astro";
 import { contact } from "#src/app/contact.ts";
-import { adkosFacts, adkosStats, adkosStatus, experience, lessons, method, projects } from "#src/app/cv.ts";
+import { adkosFacts, adkosStats, adkosStatus, experience, lessons, method, repoGroups } from "#src/app/cv.ts";
 import Layout from "#src/app/Layout.astro";
 import { adkos, owner, socials } from "#src/app/site.ts";
 ---
@@ -115,28 +115,35 @@ import { adkos, owner, socials } from "#src/app/site.ts";
 
   <section id="proyectos" class="section" aria-labelledby="h-projects">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">04</span>Otros proyectos</p>
-      <h2 id="h-projects" class="h2">También <em>hechos con IA.</em></h2>
+      <p class="eyebrow"><span class="mono">04</span>En abierto</p>
+      <h2 id="h-projects" class="h2">Todo lo publico <em>en GitHub.</em></h2>
       <p class="sec-lead next-lead">
-        Apps pequeñas que uso yo, construidas con el mismo método. Gratis, sin anuncios y con el código abierto.
+        Publico mis proyectos porque me gusta: el código, las pruebas y la deuda, a la vista de cualquiera. Casi todo está
+        escrito por IA con el mismo método. Hay apps que uso yo, bases para no empezar de cero y lo que rodea a adkos.
       </p>
-      <ul class="projects">
-        {
-          projects.map((project) => (
-            <li class="panel">
-              <h3>{project.name}</h3>
-              <p class="kind">{project.kind}</p>
-              <p>{project.text}</p>
-              <p class="mono status">{project.status}</p>
-              {project.href && (
-                <a class="link" href={project.href} rel="noopener">
-                  Ver en GitHub<Icon name="arrow" />
-                </a>
-              )}
-            </li>
-          ))
-        }
-      </ul>
+      {
+        repoGroups.map((group) => (
+          <div class="repo-group">
+            <h3 class="mono group-title">{group.title}</h3>
+            <ul class="projects">
+              {group.repos.map((repo) => (
+                <li class="panel">
+                  <h3>{repo.name}</h3>
+                  <p class="kind">{repo.kind}</p>
+                  <p>{repo.text}</p>
+                  {repo.status && <p class="mono status">{repo.status}</p>}
+                  <a class="link" href={repo.href} rel="noopener">
+                    Ver en GitHub<Icon name="arrow" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <p class="note support">
+        <a class="link" href="https://github.com/acpdk" rel="me noopener">Todos mis repositorios en GitHub<Icon name="arrow" /></a>
+      </p>
       {
         owner.sponsors && (
           <p class="note support">

@@ -1,6 +1,6 @@
 # acpdk-webcv
 
-Minimal landing page of Iván Martínez (acpdk): what he does now (researching how to work with AI models to build software efficiently), his main project, [adkos](https://adkos.dev/es/), other projects built with AI, a short background and links to his profiles. It is published on acpdk.com with the design and stack of the previous site: Astro generates static HTML and Cloudflare Workers serves it. A small Worker (`worker/`) handles the contact form with Resend, and the unsubscribe link of the closed newsletter.
+Minimal landing page of Iván Martínez (acpdk): what he does now (researching how to work with AI models to build software efficiently), his main project, [adkos](https://adkos.dev/es/), lessons learned, his public repositories, a short background and links to his profiles. It is published on acpdk.com with the design and stack of the previous site: Astro generates static HTML and Cloudflare Workers serves it. A small Worker (`worker/`) handles the contact form with Resend, and the unsubscribe link of the closed newsletter.
 
 The site's visible text is in Spanish; everything else in the repository is in English.
 
@@ -9,7 +9,7 @@ The site's visible text is in Spanish; everything else in the repository is in E
 | Path | Purpose |
 |---|---|
 | `src/app/site.ts` | Owner details, links and profiles |
-| `src/app/cv.ts` | Method, background, projects and adkos details |
+| `src/app/cv.ts` | Method, lessons, public repositories, background and adkos details |
 | `src/app/Layout.astro` | Shared `<head>`, header and footer |
 | `src/app/components/` | acpdk mark (`Mark.astro`), icons and forms |
 | `src/app/styles/` | DK tokens and base, copied from `web-acpdk`, and home page styles |

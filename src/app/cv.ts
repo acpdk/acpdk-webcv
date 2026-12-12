@@ -36,20 +36,82 @@ export const experience = [
   { when: "2003–2016", role: "Mecánico y oficial mecánico", company: "CBF Navarro, Buggymania, TechMotor" },
 ];
 
-// Other open source apps, built with the same method. No link (href) while the repository is still private.
-export const projects: { name: string; kind: string; text: string; status: string; href?: string }[] = [
+// Public repositories, grouped. Only public ones: a private repository is never listed here.
+const gh = (repo: string) => `https://github.com/${repo}`;
+export const repoGroups: {
+  title: string;
+  repos: { name: string; kind: string; text: string; status?: string; href: string }[];
+}[] = [
   {
-    name: "ObdNex",
-    kind: "Diagnosis OBD-II para Android",
-    text: "Lee y borra averías con el móvil y un adaptador ELM327, revisa todos los módulos y muestra datos en directo. Sin anuncios ni pagos.",
-    status: "En desarrollo · pronto en Google Play",
-    href: "https://github.com/acpdk/obdnex",
+    title: "Apps y webs",
+    repos: [
+      {
+        name: "ObdNex",
+        kind: "Diagnosis OBD-II para Android",
+        text: "Lee y borra averías con el móvil y un adaptador ELM327, revisa todos los módulos y muestra datos en directo. Sin anuncios ni pagos.",
+        status: "En desarrollo · pronto en Google Play",
+        href: gh("acpdk/obdnex"),
+      },
+      {
+        name: "MyCheckCar",
+        kind: "Gastos y mantenimiento del coche",
+        text: "Repostajes, mantenimientos y cualquier otro gasto, con el consumo, el coste por kilómetro y avisos de revisión. Sin cuentas y sin nada que salga del móvil.",
+        status: "En desarrollo",
+        href: gh("acpdk/mycheckcar"),
+      },
+      {
+        name: "acpdk-webcv",
+        kind: "Astro · Cloudflare Workers",
+        text: "El código de esta misma web, con sus textos legales y su formulario.",
+        href: gh("acpdk/acpdk-webcv"),
+      },
+    ],
   },
   {
-    name: "MyCheckCar",
-    kind: "Gastos y mantenimiento del coche",
-    text: "Repostajes, mantenimientos, seguro y cualquier otro gasto, con el consumo, el coste por kilómetro y un aviso antes de la próxima revisión.",
-    status: "En desarrollo · código abierto muy pronto",
+    title: "Bases para construir",
+    repos: [
+      {
+        name: "backend-boilerplate",
+        kind: "Rust · Axum · PostgreSQL",
+        text: "La base de un backend SaaS: cuentas, passkeys, organizaciones, facturación y privacidad, desplegado con Docker.",
+        href: gh("acpdk/backend-boilerplate"),
+      },
+      {
+        name: "frontend-boilerplate",
+        kind: "React",
+        text: "La aplicación web de esa base, con todos sus flujos de usuario y el sistema de diseño DK.",
+        href: gh("acpdk/frontend-boilerplate"),
+      },
+      {
+        name: "web-boilerplate",
+        kind: "Astro",
+        text: "La web pública: HTML estático, blog bilingüe, textos legales para la UE y SEO.",
+        href: gh("acpdk/web-boilerplate"),
+      },
+      {
+        name: "game-boilerplate",
+        kind: "Rust · Bevy",
+        text: "El punto de partida de un juego para Windows, Linux y macOS con un solo código. Aún muy temprano.",
+        href: gh("acpdk/game-boilerplate"),
+      },
+    ],
+  },
+  {
+    title: "Alrededor de adkos",
+    repos: [
+      {
+        name: "adkos",
+        kind: "Sistema operativo · Rust",
+        text: "El microkernel, sus drivers y servicios, con la deuda y la hoja de ruta a la vista.",
+        href: gh("adkosdev/adkos"),
+      },
+      {
+        name: "design",
+        kind: "Sistema de diseño",
+        text: "Un solo aspecto y una sola voz para la web, la terminal y cada app de adkos.",
+        href: gh("adkosdev/design"),
+      },
+    ],
   },
 ];
 
