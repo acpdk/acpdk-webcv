@@ -1,29 +1,5 @@
 // What Iván does now, his method, his background and his projects. No locations on purpose.
 
-// How Iván works with AI, in five steps. The public side of the method behind adkos.
-export const steps = [
-  {
-    title: "Primero, el plan",
-    text: "Antes de escribir nada se mira el camino entero y se busca si ya existe algo bueno y revisado. Mejor algo un poco más difícil hoy que rehacerlo mañana.",
-  },
-  {
-    title: "Cambios pequeños",
-    text: "Cada cambio tiene un solo objetivo y trae su documentación. Lo escribe la IA.",
-  },
-  {
-    title: "Lo revisa otro",
-    text: "Un agente nuevo, que solo ve el código y no lo que pensó el autor, busca fallos, lo simplifica y comprueba que una persona puede seguirlo.",
-  },
-  {
-    title: "Alguien intenta romperlo",
-    text: "Cada semana, y en cada cambio delicado, otra revisión ataca el código. Solo cuenta lo que trae una prueba que falla.",
-  },
-  {
-    title: "Las pruebas deciden",
-    text: "Tests, fuzzing, pruebas formales y arranques en QEMU y en equipos reales. Si todo está en verde, entra. Lo que falta se apunta como deuda, a la vista.",
-  },
-];
-
 // Career, short. Where he comes from, not what he is looking for.
 export const experience = [
   {

@@ -352,8 +352,3 @@ h1 em {
 .repo-group .projects {
   margin-top: var(--acp-space-4);
 }
-
-.steps {
-  margin-top: var(--acp-space-5);
-  margin-bottom: var(--acp-space-5);
-}
