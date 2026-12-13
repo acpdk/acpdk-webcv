@@ -13,12 +13,14 @@ const sections = [
 ];
 const summary = [
   { title: "Objetivo", text: "Cumplir las pautas WCAG 2.2 en el nivel AA, la referencia europea de accesibilidad." },
-  { title: "Diseño sencillo", text: "Una sola página, sin JavaScript propio, que respeta tus preferencias de color y movimiento." },
+  { title: "Diseño sencillo", text: "Páginas sencillas, sin JavaScript propio, que respetan tus preferencias de color y movimiento." },
   { title: "Dime si algo falla", text: `Escríbeme a ${owner.email} y te contesto en 10 días hábiles como máximo.` },
 ];
 ---
 
 <LegalLayout
+  lang="es"
+  slug="accessibility"
   title="Declaración de accesibilidad"
   description="El nivel de accesibilidad de acpdk.com, las limitaciones conocidas y cómo comunicar una barrera."
   intro="Quiero que todas las personas puedan usar esta web, también quienes navegan con teclado, lector de pantalla o ampliación."
@@ -33,7 +35,7 @@ const summary = [
 
   <h2 id="situacion">Situación</h2>
   <p>
-    Esta web es <b>parcialmente conforme</b>: cumple la mayoría de requisitos, pero todavía no se ha hecho una auditoría
+    Esta web es <b>parcialmente conforme</b>: cumple la mayoría de los requisitos, pero todavía no se ha hecho una auditoría
     manual completa.
   </p>
 
@@ -45,12 +47,13 @@ const summary = [
     <li>Si tu sistema pide reducir el movimiento, se desactivan las animaciones.</li>
     <li>Se puede ampliar hasta el 400 % sin perder contenido.</li>
     <li>No hay JavaScript propio: todo el contenido está en el HTML.</li>
+    <li>La web está en español y en inglés, y cada página indica su idioma para que el lector de pantalla lo pronuncie bien.</li>
   </ul>
 
   <h2 id="limitaciones">Limitaciones conocidas</h2>
   <ul>
     <li>
-      La comprobación anti-bots del formulario de contacto (Cloudflare Turnstile) viene de Cloudflare y necesita
+      La comprobación antibots del formulario de contacto (Cloudflare Turnstile) viene de Cloudflare y necesita
       JavaScript; su accesibilidad depende de Cloudflare. Si no puedes completarla, escríbeme por correo.
     </li>
   </ul>

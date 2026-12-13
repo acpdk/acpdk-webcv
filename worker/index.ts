@@ -3,6 +3,7 @@
 // (HMAC-signed, the same tokens as web-acpdk) as long as UNSUBSCRIBE_SECRET does not change.
 
 import { CONTACT_ACTION, type ContactResult, contactResultPath, LIMITS } from "../src/app/contact.ts";
+import { type Lang, langOf } from "../src/app/i18n.ts";
 import { NEWSLETTER, type Result, resultPath } from "../src/app/newsletter.ts";
 import { owner } from "../src/app/site.ts";
 
@@ -60,7 +61,17 @@ const noStore = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosnif
 
 const redirect = (location: string) => new Response(null, { status: 303, headers: { ...noStore, Location: location } });
 const go = (site: string, result: Result) => redirect(`${site}${resultPath(result)}`);
-const goContact = (site: string, result: ContactResult) => redirect(`${site}${contactResultPath(result)}`);
+const goContact = (site: string, lang: Lang, result: ContactResult) =>
+  redirect(`${site}${contactResultPath(lang, result)}`);
+
+// Language of the page that sent a request, for the errors raised before the form is read.
+function refererLang(request: Request): Lang {
+  try {
+    return langOf(new URL(request.headers.get("referer") ?? "").pathname);
+  } catch {
+    return "es";
+  }
+}
 
 const text = (status: number, body: string, extra: Record<string, string> = {}) =>
   new Response(body, { status, headers: { ...noStore, "Content-Type": "text/plain; charset=utf-8", ...extra } });
@@ -188,46 +199,48 @@ async function reserveContact(c: Config): Promise<boolean> {
 async function contactMessage(request: Request, env: Env, c: Config): Promise<Response> {
   const data = await form(request);
   if (data === null) {
-    return goContact(c.site, "error");
+    return goContact(c.site, refererLang(request), "error");
   }
+  // The form says which language it was sent from, so the status page answers in the same one.
+  const lang: Lang = data.get("lang") === "en" ? "en" : "es";
   if (clean(data.get("website"), 200) !== "") {
-    return goContact(c.site, "sent");
+    return goContact(c.site, lang, "sent");
   }
   const name = clean(data.get("name"), LIMITS.name);
   const email = clean(data.get("email"), LIMITS.email).toLowerCase();
   const raw = typeof data.get("message") === "string" ? (data.get("message") as string) : "";
   const message = raw.replace(/\r\n?/g, "\n").trim().slice(0, LIMITS.message);
   if (!EMAIL.test(email)) {
-    return goContact(c.site, "invalid");
+    return goContact(c.site, lang, "invalid");
   }
   if (name === "" || message.length < LIMITS.minMessage) {
-    return goContact(c.site, "short");
+    return goContact(c.site, lang, "short");
   }
   if ((message.match(URLS) ?? []).length > LIMITS.links || HAS_URL.test(name)) {
-    return goContact(c.site, "links");
+    return goContact(c.site, lang, "links");
   }
   if (data.get("acepto") !== "si") {
-    return goContact(c.site, "consent");
+    return goContact(c.site, lang, "consent");
   }
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
   if (env.CONTACT_LIMIT !== undefined && !(await env.CONTACT_LIMIT.limit({ key: ip })).success) {
-    return goContact(c.site, "limited");
+    return goContact(c.site, lang, "limited");
   }
   if (!(await human(clean(data.get("cf-turnstile-response"), 4096), ip, c, CONTACT_ACTION))) {
-    return goContact(c.site, "bot");
+    return goContact(c.site, lang, "bot");
   }
   if (!(await reserveContact(c))) {
     console.error("contact: daily limit reached");
-    return goContact(c.site, "busy");
+    return goContact(c.site, lang, "busy");
   }
   const sent = await c.resend.send({
     from: c.contactFrom,
     to: [owner.email],
     reply_to: email,
-    subject: `Contacto web: ${name}`,
+    subject: `Contacto web${lang === "en" ? " (en inglés)" : ""}: ${name}`,
     text: `${name} <${email}> te ha escrito desde ${new URL(c.site).hostname}:\n\n${message}\n\n--\nResponde a este correo para contestarle.`,
   });
-  return goContact(c.site, sent ? "sent" : "error");
+  return goContact(c.site, lang, sent ? "sent" : "error");
 }
 
 async function unsubscribe(request: Request, c: Config): Promise<Response> {
@@ -293,7 +306,8 @@ export default {
     if (route.sameOrigin && request.headers.get("origin") !== new URL(site).origin) {
       return text(403, "cross-site request");
     }
-    const fail = () => (url.pathname === "/api/contact" ? goContact(site, "error") : go(site, "error"));
+    const fail = () =>
+      url.pathname === "/api/contact" ? goContact(site, refererLang(request), "error") : go(site, "error");
     const c = config(env, request);
     if (c === null) {
       return fail();

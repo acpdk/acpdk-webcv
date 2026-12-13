@@ -1,0 +1,98 @@
+---
+import LegalLayout from "#src/app/components/LegalLayout.astro";
+import { legalPath } from "#src/app/legal.ts";
+
+const sections = [
+  { slug: "what", text: "What cookies are" },
+  { slug: "necessary", text: "Strictly necessary" },
+  { slug: "optional", text: "Optional" },
+  { slug: "browser", text: "How to delete or block them" },
+  { slug: "third-party", text: "Third-party cookies" },
+  { slug: "changes", text: "Changes to this policy" },
+];
+const summary = [
+  { title: "No cookies of my own", text: "This website stores nothing in your browser: no cookies and no local storage." },
+  { title: "No tracking", text: "There are no analytics, ads or social media buttons. Nobody follows you around the internet from here." },
+  { title: "Security only", text: "Cloudflare may use a technical cookie to tell people from bots. It is exempt from consent." },
+  { title: "Hence no banner", text: "Since nothing is optional, I don't ask you anything when you arrive." },
+];
+---
+
+<LegalLayout
+  lang="en"
+  slug="cookies"
+  title="Cookie policy"
+  description="What acpdk.com stores in your browser, why and for how long."
+  intro="What this website stores in your browser, why and for how long. It complies with article 22.2 of the Spanish Information Society Services Act (LSSI) and the cookie guidelines of the Spanish Data Protection Agency."
+  summary={summary}
+  sections={sections}
+>
+  <h2 id="what">What cookies are</h2>
+  <p>
+    Cookies are small files that a website stores in your browser to remember something from one visit to the next.
+    <b>Local storage</b> (<code>localStorage</code> and <code>sessionStorage</code>) does something very similar. On this
+    page I use the word "cookies" for all of it, because the law treats them the same way.
+  </p>
+  <p>
+    Some cookies are essential for a website to work and do not need your permission; others, such as analytics cookies,
+    can only be used if you accept them. This website <b>uses no cookies of its own of any kind</b>.
+  </p>
+
+  <h2 id="necessary">Strictly necessary</h2>
+  <p>They keep the website secure. That is why they are exempt from consent.</p>
+  <div class="table">
+    <table>
+      <thead><tr><th>Name</th><th>Type and owner</th><th>Purpose</th><th>Duration</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>__cf_bm</code>, <code>cf_clearance</code></td>
+          <td>Cloudflare cookies</td>
+          <td>Telling people from bots when Cloudflare detects suspicious traffic. They only appear in that case</td>
+          <td>From 30 minutes to a few hours</td>
+        </tr>
+        <tr>
+          <td>Turnstile</td>
+          <td>Cloudflare, on its own domain (challenges.cloudflare.com)</td>
+          <td>Checking that the contact form is sent by a person. It only loads on the home page, next to the form</td>
+          <td>As long as the check lasts</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    This website remembers nothing else about you: not your light or dark theme (your system decides it), not your
+    language (it is in the address) and not what you read.
+  </p>
+
+  <h2 id="optional">Optional</h2>
+  <p>
+    None. I use no analytics, advertising, embedded videos or social media buttons. That is why this website shows you no
+    cookie banner: there is nothing to accept or reject.
+  </p>
+
+  <h2 id="browser">How to delete or block them</h2>
+  <p>
+    Every browser lets you view, delete and block cookies. For example, in
+    <a href="https://support.google.com/chrome/answer/95647" rel="noopener">Chrome</a>,
+    <a href="https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox" rel="noopener">Firefox</a>,
+    <a href="https://support.apple.com/guide/safari/sfri11471/mac" rel="noopener">Safari</a> and
+    <a href="https://support.microsoft.com/microsoft-edge" rel="noopener">Edge</a>. If you block Cloudflare's cookies, the
+    website still reads the same, although the bot check may ask you for an extra step when you send the contact form.
+  </p>
+
+  <h2 id="third-party">Third-party cookies</h2>
+  <p>
+    The security cookies belong to <b>Cloudflare, Inc.</b>, which hosts the website and processes that data as my
+    processor (<a href="https://www.cloudflare.com/cookie-policy/" rel="noopener">its cookie policy</a> and
+    <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Turnstile's</a>). Some of this data may
+    be processed in the United States, with the safeguards explained in the
+    <a href={legalPath("en", "privacy")}>privacy policy</a>.
+  </p>
+  <p>The links to LinkedIn, GitHub or adkos.dev load nothing until you click them; when you do, their own policies apply.</p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>
+    If I add a service that uses cookies, I will list it here before turning it on and, if it is not essential, I will ask
+    for your permission before using it. The date at the top tells you when it last changed.
+  </p>
+</LegalLayout>

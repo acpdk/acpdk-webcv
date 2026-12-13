@@ -1,0 +1,28 @@
+---
+// Status page of the contact form, the same in both languages: the Worker redirects here after each submission.
+import NewsletterPage from "#src/app/components/NewsletterPage.astro";
+import { type ContactResult, contact, contactResultPath, contactResults } from "#src/app/contact.ts";
+import { home } from "#src/app/home.ts";
+import { homePath, type Lang, other } from "#src/app/i18n.ts";
+
+interface Props {
+  lang: Lang;
+  result: ContactResult;
+}
+
+const { lang, result } = Astro.props;
+const { title, text } = contactResults[lang][result];
+const t = contact[lang];
+---
+
+<NewsletterPage title={title} lead={text} section={t.section} lang={lang} alternate={contactResultPath(other(lang), result)}>
+  <p class="back">
+    {
+      result === "sent" ? (
+        <a class="btn btn-secondary" href={homePath(lang)}>{t.back}</a>
+      ) : (
+        <a class="btn btn-secondary" href={`${homePath(lang)}#${home[lang].ids.contact}`}>{t.again}</a>
+      )
+    }
+  </p>
+</NewsletterPage>

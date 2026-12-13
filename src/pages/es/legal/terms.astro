@@ -23,6 +23,8 @@ const summary = [
 ---
 
 <LegalLayout
+  lang="es"
+  slug="terms"
   title="Condiciones de uso"
   description="Qué es acpdk.com, qué puedes hacer con lo que publico y qué responsabilidad asumo."
   intro="Las reglas para usar esta web, explicadas sin rodeos. Navegar por la web supone aceptarlas."
@@ -32,7 +34,7 @@ const summary = [
   <h2 id="quien">Quién está detrás</h2>
   <p>
     Esta web es de {owner.name} ({owner.handle}), que trabaja por cuenta propia. Mis datos completos están en el
-    <a href={legalPath("notice")}>aviso legal</a> y puedes escribirme a <a href={`mailto:${owner.email}`}>{owner.email}</a>.
+    <a href={legalPath("es", "notice")}>aviso legal</a> y puedes escribirme a <a href={`mailto:${owner.email}`}>{owner.email}</a>.
   </p>
 
   <h2 id="que-es">Qué es esta web</h2>
@@ -68,13 +70,13 @@ const summary = [
     </li>
   </ul>
   <p>
-    Las marcas, logotipos y nombres de empresas que aparecen, incluidas las de mi trayectoria profesional, pertenecen a sus
+    Las marcas, logotipos y nombres de empresas que aparecen, incluidos los de mi trayectoria profesional, pertenecen a sus
     dueños. Los menciono solo para informar, sin que eso suponga que hablo en su nombre.
   </p>
 
   <h2 id="adkos">adkos y el código abierto</h2>
   <p>
-    <a href={adkos.url} rel="noopener">adkos</a> es mi proyecto personal principal: código abierto y sin ánimo de
+    <a href={adkos.url.es} rel="noopener">adkos</a> es mi proyecto personal principal: código abierto y sin ánimo de
     lucro. Su código, su licencia y sus normas de colaboración están en su
     <a href={adkos.repo} rel="noopener">repositorio de GitHub</a>, y son esas condiciones las que se aplican al proyecto.
   </p>

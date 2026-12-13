@@ -1,0 +1,72 @@
+---
+import LegalLayout from "#src/app/components/LegalLayout.astro";
+import { owner } from "#src/app/site.ts";
+
+const mail = `mailto:${owner.email}`;
+const sections = [
+  { slug: "standard", text: "Standard" },
+  { slug: "status", text: "Compliance status" },
+  { slug: "done", text: "What has been done" },
+  { slug: "limitations", text: "Known limitations" },
+  { slug: "barrier", text: "Reporting a barrier" },
+  { slug: "complaints", text: "Complaints procedure" },
+];
+const summary = [
+  { title: "Goal", text: "To meet WCAG 2.2 at level AA, the European accessibility benchmark." },
+  { title: "Simple design", text: "Simple pages, with no JavaScript of my own, that respect your color and motion preferences." },
+  { title: "Tell me if something fails", text: `Write to me at ${owner.email} and I will reply within 10 business days at most.` },
+];
+---
+
+<LegalLayout
+  lang="en"
+  slug="accessibility"
+  title="Accessibility statement"
+  description="How accessible acpdk.com is, its known limitations and how to report a barrier."
+  intro="I want everyone to be able to use this website, including people who browse with a keyboard, a screen reader or magnification."
+  summary={summary}
+  sections={sections}
+>
+  <h2 id="standard">Standard</h2>
+  <p>
+    I aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, which are the reference for the
+    European standard EN 301 549, the European Accessibility Act (Directive (EU) 2019/882) and Spanish Law 11/2023.
+  </p>
+
+  <h2 id="status">Compliance status</h2>
+  <p>
+    This website is <b>partially compliant</b>: it meets most of the requirements, but a full manual audit has not been
+    carried out yet.
+  </p>
+
+  <h2 id="done">What has been done</h2>
+  <ul>
+    <li>It can be used entirely with a keyboard, with the focus always visible.</li>
+    <li>It works with screen readers: a heading structure, clear names on links and buttons, and labeled forms.</li>
+    <li>Colors meet the minimum contrast, and the website follows your light or dark mode preference.</li>
+    <li>If your system asks for reduced motion, animations are turned off.</li>
+    <li>It can be zoomed up to 400% without losing content.</li>
+    <li>There is no JavaScript of my own: all the content is in the HTML.</li>
+    <li>The website is in Spanish and English, and every page declares its language so screen readers pronounce it correctly.</li>
+  </ul>
+
+  <h2 id="limitations">Known limitations</h2>
+  <ul>
+    <li>
+      The bot check on the contact form (Cloudflare Turnstile) comes from Cloudflare and needs JavaScript; its
+      accessibility depends on Cloudflare. If you cannot complete it, write to me by email.
+    </li>
+  </ul>
+
+  <h2 id="barrier">Reporting a barrier</h2>
+  <p>
+    If you find something you cannot use, write to me at <a href={mail}>{owner.email}</a> with the page and the problem. I
+    will reply within 10 business days at most and, if you need it, give you the information in another format.
+  </p>
+
+  <h2 id="complaints">Complaints procedure</h2>
+  <p>
+    If you are not satisfied with the reply, you can contact the market surveillance authority for accessibility in your
+    region or country.
+  </p>
+</LegalLayout>

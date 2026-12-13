@@ -1,0 +1,175 @@
+---
+// The home page, the same in both languages: src/pages/index.astro (Spanish) and src/pages/en/index.astro (English).
+import "#src/app/styles/home.css";
+import ContactForm from "#src/app/components/ContactForm.astro";
+import Icon from "#src/app/components/Icon.astro";
+import { contact } from "#src/app/contact.ts";
+import { adkosFacts, adkosStats, adkosStatus, experience, lessons, repoGroups } from "#src/app/cv.ts";
+import { home } from "#src/app/home.ts";
+import { homePath, type Lang, other } from "#src/app/i18n.ts";
+import Layout from "#src/app/Layout.astro";
+import { adkos, owner, profiles } from "#src/app/site.ts";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = home[lang];
+const ids = t.ids;
+---
+
+<Layout
+  turnstile
+  lang={lang}
+  alternate={homePath(other(lang))}
+  title={`${owner.name} · ${owner.handle}`}
+  description={t.description}
+>
+  <section class="wrap hero" aria-labelledby="h-hero">
+    <p class="kicker">
+      <span class="live"><span class="pulse" aria-hidden="true"></span>{owner.name} · {owner.handle}</span>
+      <span>{owner.role[lang]}</span>
+    </p>
+    <h1 id="h-hero" set:html={t.hero.title} />
+    {t.hero.lead.map((text) => <p class="lead" set:html={text} />)}
+    <nav class="actions" aria-label={t.hero.nav}>
+      <a class="btn btn-primary" href={`#${ids.adkos}`}>{t.hero.primary}<Icon name="arrow" /></a>
+      <a class="btn btn-secondary" href={`#${ids.contact}`}>{t.hero.secondary}</a>
+    </nav>
+  </section>
+
+  <section id={ids.path} class="section" aria-labelledby="h-path">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">01</span>{t.path.eyebrow}</p>
+      <h2 id="h-path" class="h2" set:html={t.path.title} />
+      <div class="prose">
+        {t.path.text.map((text) => <p>{text}</p>)}
+      </div>
+      <ol class="cv" aria-label={t.path.list}>
+        {
+          experience[lang].map((job) => (
+            <li>
+              <span class="mono when">{job.when}</span>
+              <div>
+                <h3>{job.role}</h3>
+                <p>{job.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id={ids.ai} class="section" aria-labelledby="h-ai">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">02</span>{t.ai.eyebrow}</p>
+      <h2 id="h-ai" class="h2" set:html={t.ai.title} />
+      <div class="prose">
+        {t.ai.text.map((text) => <p>{text}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section id={ids.adkos} class="section" aria-labelledby="h-now">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">03</span>{t.adkos.eyebrow}</p>
+      <div class="now panel">
+        <div class="now-text">
+          <h2 id="h-now" class="h2" set:html={t.adkos.title} />
+          <p class="sec-lead">{t.adkos.lead}</p>
+          {t.adkos.text.map((text) => <p class="note">{text}</p>)}
+          <div class="links-inline">
+            <a class="link" href={adkos.url[lang]} rel="noopener">adkos.dev<Icon name="arrow" /></a>
+            <a class="link" href={adkos.repo} rel="noopener">{t.adkos.repo}<Icon name="arrow" /></a>
+            <a class="link" href={adkos.x} rel="noopener">{t.adkos.x}<Icon name="arrow" /></a>
+          </div>
+        </div>
+        <ul class="facts" aria-label={t.adkos.facts}>
+          {adkosFacts[lang].map((fact) => <li><span class="mono">{fact.label}</span>{fact.text}</li>)}
+          <li class="status"><span class="mono">{t.adkos.status}</span>{adkosStatus[lang]}</li>
+        </ul>
+      </div>
+      <ul class="stats panel" aria-label={t.adkos.stats}>
+        {adkosStats[lang].map((stat) => <li><span class="n">{stat.n}<small>{stat.suffix}</small></span>{stat.text}</li>)}
+      </ul>
+      <h3 class="mono group-title lessons-title">{t.adkos.lessons}</h3>
+      <ol class="cv lessons-list">
+        {
+          lessons[lang].map((lesson) => (
+            <li>
+              <a class="mono when" href={lesson.href} rel="noopener">{lesson.ref}</a>
+              <div>
+                <h3>{lesson.title}</h3>
+                <p>{lesson.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id={ids.projects} class="section" aria-labelledby="h-projects">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">04</span>{t.projects.eyebrow}</p>
+      <h2 id="h-projects" class="h2" set:html={t.projects.title} />
+      <p class="sec-lead next-lead">{t.projects.lead}</p>
+      {
+        repoGroups[lang].map((group) => (
+          <div class="repo-group">
+            <h3 class="mono group-title">{group.title}</h3>
+            <ul class="projects">
+              {group.repos.map((repo) => (
+                <li class="panel">
+                  <h3>{repo.name}</h3>
+                  <p class="kind">{repo.kind}</p>
+                  <p>{repo.text}</p>
+                  {repo.status && <p class="mono status">{repo.status}</p>}
+                  <a class="link" href={repo.href} rel="noopener">
+                    {t.projects.view}<Icon name="arrow" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <p class="note support">
+        <a class="link" href="https://github.com/acpdk" rel="me noopener">{t.projects.profile}<Icon name="arrow" /></a>
+      </p>
+      {
+        owner.sponsors && (
+          <p class="note support">
+            {t.projects.sponsors}{" "}
+            <a class="link" href={owner.sponsors} rel="noopener">GitHub Sponsors<Icon name="arrow" /></a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <section id={ids.contact} class="section" aria-labelledby="h-contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow"><span class="mono">05</span>{t.contact.eyebrow}</p>
+        <h2 id="h-contact" class="h2">{contact[lang].title}</h2>
+        <p class="sec-lead next-lead">{contact[lang].lead}</p>
+        <ul class="links-inline profiles" aria-label={t.contact.profiles}>
+          {
+            profiles(lang).map((profile) => (
+              <li>
+                <a class="link" href={profile.href} rel={profile.me ? "me noopener" : "noopener"}>
+                  {profile.name}<Icon name="arrow" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <ContactForm lang={lang} />
+    </div>
+  </section>
+
+</Layout>

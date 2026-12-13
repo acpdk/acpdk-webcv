@@ -1,0 +1,10 @@
+---
+import ContactStatus from "#src/app/components/ContactStatus.astro";
+import { type ContactResult, contactResults } from "#src/app/contact.ts";
+
+export function getStaticPaths() {
+  return Object.keys(contactResults.en).map((result) => ({ params: { result } }));
+}
+---
+
+<ContactStatus lang="en" result={Astro.params.result as ContactResult} />

@@ -32,7 +32,9 @@ for (const entry of readdirSync(root, { recursive: true, withFileTypes: true }))
   if (/<style\b/i.test(html)) report("contains an inline <style>, which the CSP blocks");
   if (/\sstyle=/i.test(html)) report("contains a style attribute, which the CSP blocks");
   if (/\son[a-z]+=/i.test(html)) report("contains an inline event handler");
-  if (!/<html lang="es"/.test(html)) report("missing lang");
+  // Everything under /en/ is English; the rest is Spanish.
+  const lang = name.startsWith("/en/") ? "en" : "es";
+  if (!html.includes(`<html lang="${lang}"`)) report(`missing lang="${lang}"`);
   if (!/<title>[^<]+<\/title>/.test(html)) report("missing title");
   if (!/<meta name="description" content="[^"]+"/.test(html)) report("missing description");
 
@@ -48,7 +50,7 @@ for (const entry of readdirSync(root, { recursive: true, withFileTypes: true }))
   if (css > BUDGET.css) report(`css over ${BUDGET.css / 1024} KB gzip`);
 }
 
-for (const required of ["/index.html", "/404.html", "/_headers", "/robots.txt"]) {
+for (const required of ["/index.html", "/404.html", "/en/index.html", "/en/404.html", "/_headers", "/robots.txt"]) {
   if (!exists(required)) problems.push(`missing ${required}`);
 }
 
