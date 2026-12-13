@@ -40,8 +40,8 @@ export const experience: Record<Lang, { when: string; role: string; text: string
     },
     {
       when: "2023–2025",
-      role: "Workshop manager and fleet manager",
-      text: "A workshop, with its team under me. Then the fleet department of a rental company, which I set up from scratch.",
+      role: "Shop manager and fleet manager",
+      text: "A repair shop, with its team reporting to me. Then the fleet department of a rental company, which I set up from scratch.",
     },
     {
       when: "2015–2023",
@@ -50,13 +50,13 @@ export const experience: Record<Lang, { when: string; role: string; text: string
     },
     {
       when: "2016–2018",
-      role: "Co-founder of a tow bar company",
-      text: "With its own workshop and a network of more than a hundred garages. I ran the technical side.",
+      role: "Co-founder of a trailer hitch company",
+      text: "With its own workshop and a network of more than a hundred repair shops. I ran the technical side.",
     },
     {
       when: "2003–2016",
       role: "Mechanic, then senior mechanic",
-      text: "Where I learned the trade: diagnostics, repair and fitting.",
+      text: "Where I learned the trade: diagnostics, repair and installation.",
     },
   ],
 };
@@ -273,7 +273,7 @@ export const lessons: Record<Lang, { title: string; text: string; href: string; 
   en: [
     {
       title: "Authors don't review their own code",
-      text: "The first audits found bugs that the agent who wrote the code had missed. Since then, every change is reviewed by another agent, and one more tries to attack it.",
+      text: "The first audits found bugs that the agent that wrote the code had missed. Since then, every change is reviewed by another agent, and one more tries to attack it.",
       ...pr(144),
     },
     {

@@ -35,7 +35,7 @@ export const home = {
         "En 2010 llevaba tiempo haciendo un simulador de coches, en la línea de rFactor y netKar Pro. Ahí empecé con el machine learning y a entender cómo funcionaba aquello. Me impactó. Tuve claro que llegaría lo que está pasando ahora, aunque no pensé que fuera tan rápido.",
         "Ahora que ha llegado, mucha gente tiene dudas, y es normal. No vengo a convencer a nadie ni a quitarle el sitio a nadie. Solo quiero enseñar, con un proyecto grande y abierto, lo que se puede construir con ella. No sé cómo será el trabajo dentro de unos años, pero creo que merece la pena probarlo en serio.",
         "La forma en que trabajo con ella la he ido puliendo con el tiempo. No la copié de ningún sitio: salió de mucha prueba y error, y de proyectos que se quedaron por el camino.",
-        "Con la IA pasa como con un mecánico nuevo: trabaja rápido, sabe mucho y a veces se equivoca muy seguro de sí mismo. Por eso no firma nada solo: todo lo que escribe se revisa y se prueba antes de entrar, y qué entra lo decido yo.",
+        "Con la IA pasa como con un mecánico nuevo. Trabaja rápido, sabe mucho y a veces se equivoca muy seguro de sí mismo. Por eso no firma nada solo: todo lo que escribe se revisa y se prueba antes de entrar, y qué entra lo decido yo.",
       ],
     },
     adkos: {
@@ -71,18 +71,18 @@ export const home = {
     hero: {
       title: "I taught myself to code. <em>Now I'm building an operating system with AI.</em>",
       lead: [
-        "Programming has never been my job. For more than twenty years my trade was the motor industry, and code was what I did when I got home. I have no degree and have never worked as a developer: what I know, I learned on my own, by building things.",
+        "Programming has never been my job. For more than twenty years I worked in the auto industry, and code was what I did when I got home. I have no degree and have never worked as a developer: what I know, I learned on my own, by building things.",
         "Today I spend almost all my time on one question: how to work with AI to get the most out of it. I'm looking for the answer in <b>adkos</b>, the operating system I've wanted to build since I was a kid.",
       ],
       nav: "Main links",
-      primary: "Discover adkos",
+      primary: "Meet adkos",
       secondary: "Write to me",
     },
     path: {
       eyebrow: "Where I come from",
-      title: "I come from the motor trade, <em>not from IT.</em>",
+      title: "I come from the auto industry, <em>not from tech.</em>",
       text: [
-        "I started out as a mechanic, then set up two companies and ended up running a workshop and a fleet. I no longer work in that field. I mention it because that's where my way of working comes from: I don't take anything as good without checking it, and whoever signs off on a job answers for it.",
+        "I started out as a mechanic, then set up two companies and ended up running a repair shop and a fleet. I no longer work in that field. I mention it because that's where my way of working comes from: I don't call anything good until I've checked it, and whoever signs off on a job answers for it.",
         "All that time I was programming on my own: websites, automations, a car simulator and quite a few projects I never finished.",
       ],
       list: "Background",
@@ -92,10 +92,10 @@ export const home = {
       title: "AI has been with me <em>since 2010.</em>",
       text: [
         "At eight or nine I dreamed of robots. I built my first ones, tiny ones, the kind that came piece by piece with a magazine series.",
-        "By 2010 I had been working on a car simulator for a while, along the lines of rFactor and netKar Pro. That's where I got into machine learning and started to understand how it worked. It made a deep impression on me. I was sure that what is happening now would come, though I didn't think it would come so fast.",
-        "Now that it's here, a lot of people have doubts, and that's only natural. I'm not here to convince anyone or to take anyone's place. I just want to show, with a big open project, what can be built with it. I don't know what work will look like in a few years, but I think it's worth putting to a serious test.",
+        "In 2010 I had been building a car simulator for a while, along the lines of rFactor and netKar Pro. That's when I got into machine learning and started to understand how it worked. It made a deep impression on me. I was sure that what is happening now would come, though I didn't think it would come so fast.",
+        "Now that it's here, a lot of people have doubts, and that's only natural. I'm not here to convince anyone or to take anyone's place. I just want to show, with a big open project, what can be built with it. I don't know what work will look like in a few years, but I think it's worth giving it a serious try.",
         "I've refined the way I work with it over time. I didn't copy it from anywhere: it came out of a lot of trial and error, and of projects that fell by the wayside.",
-        "AI is like a new mechanic: it works fast, knows a lot and is sometimes wrong while sounding completely sure of itself. That's why it never signs off on anything alone: everything it writes is reviewed and tested before it goes in, and I decide what goes in.",
+        "AI is like a new mechanic. It works fast, knows a lot and is sometimes confidently wrong. That's why it never signs off on anything alone: everything it writes is reviewed and tested before it goes in, and I decide what goes in.",
       ],
     },
     adkos: {
@@ -104,7 +104,7 @@ export const home = {
       lead: "I started out tinkering with a toy computer and a sort of BASIC. Building my own operating system always felt out of reach. With AI, I'm finally doing it.",
       text: [
         "It's a personal goal, and also a demonstration: that with AI you can build big things if a person directs it with good judgment. I chose an operating system because that's where mistakes show: a memory or isolation bug always comes out in the end.",
-        "It's organized like a good workshop. Each service works in its own bay, with its own key, and nobody has a master key. If one of them messes up, its door is shut, it's replaced, and the rest carry on with their work.",
+        "It's run like a good repair shop. Each service works in its own bay, with its own key, and nobody has a master key. If one of them messes up, its door is shut, it's replaced, and the rest carry on with their work.",
         "There's still a way to go. What's missing is written down in the repository itself, and I'm working through it. It's open source, with no ads and nothing to sell.",
       ],
       repo: "Contribute on GitHub",
@@ -116,7 +116,7 @@ export const home = {
     },
     projects: {
       eyebrow: "What I publish",
-      title: "I publish it <em>because I enjoy it.</em>",
+      title: "I publish it <em>for the fun of it.</em>",
       lead: "What I publish, I publish in full: the code, the tests and what fails. There are apps I use myself, foundations so I don't start every project from scratch, and what surrounds adkos. AI wrote almost all of it, and I directed all of it.",
       view: "View on GitHub",
       profile: "My GitHub profile",

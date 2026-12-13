@@ -3,7 +3,7 @@
 import type { Lang } from "#src/app/i18n.ts";
 
 // Base path of the contact status pages in each language.
-export const CONTACT = { es: "/es/contacto", en: "/en/contact" } as const satisfies Record<Lang, string>;
+export const CONTACT = { es: "/es/contacto/estado", en: "/en/contact/status" } as const satisfies Record<Lang, string>;
 
 // Turnstile widget action. The Worker checks that the token was issued for it.
 export const CONTACT_ACTION = "contact";
@@ -25,14 +25,14 @@ export const contact = {
     consentAfter: " y acepto que use estos datos para contestarte.",
     button: "Enviar mensaje",
     infoTitle: "Información sobre protección de datos",
-    info: "Responsable: Iván Martínez (acpdk). Finalidad: contestar a tu mensaje. Base legal: tu consentimiento. Destinatarios: Cloudflare (alojamiento y verificación anti-bots) y Resend (entrega del mensaje); no se ceden a nadie más. Derechos: acceso, rectificación, supresión y los demás que explica la política de privacidad.",
+    info: "Responsable: Iván Martínez (acpdk). Finalidad: contestar a tu mensaje. Base legal: tu consentimiento. Destinatarios: Cloudflare (alojamiento y verificación antibots) y Resend (entrega del mensaje); no se ceden a nadie más. Derechos: acceso, rectificación, supresión y los demás que explica la política de privacidad.",
     section: "Contacto",
     back: "Volver al inicio",
     again: "Volver al formulario",
   },
   en: {
-    title: "Shall we talk?",
-    lead: "This website is my introduction. If you have a project where AI has to do real work, or you want to know how I do it, write to me. I reply myself, usually within a day or two.",
+    title: "Want to talk?",
+    lead: "This site is how I introduce myself. If you have a project where AI has to do real work, or you want to know how I do it, write to me. I reply personally, usually within a day or two.",
     name: "Your name",
     email: "Your email",
     emailHint: "Only so I can reply.",
@@ -40,7 +40,7 @@ export const contact = {
     placeholder: "Tell me…",
     consentBefore: "I have read the ",
     consentLink: "privacy policy",
-    consentAfter: " and agree to you using this data to reply to me.",
+    consentAfter: " and I agree to this data being used to reply to me.",
     button: "Send message",
     infoTitle: "Data protection information",
     info: "Controller: Iván Martínez (acpdk). Purpose: replying to your message. Legal basis: your consent. Recipients: Cloudflare (hosting and bot check) and Resend (message delivery); your data is not shared with anyone else. Rights: access, rectification, erasure and the others explained in the privacy policy.",
@@ -80,7 +80,7 @@ export const contactResults = {
   en: {
     sent: {
       title: "Message sent",
-      text: "Thanks for writing to me. I'll reply to your email, usually within a day or two.",
+      text: "Thanks for writing to me. I'll reply by email, usually within a day or two.",
     },
     invalid: { title: "That email doesn't look right", text: "Check the @ and the domain: I need it to reply to you." },
     short: {
@@ -94,7 +94,7 @@ export const contactResults = {
     consent: { title: "Your consent is missing", text: "Check the box to accept the privacy policy." },
     limited: { title: "Too many attempts in a row", text: "Try again in a minute." },
     bot: {
-      title: "We couldn't confirm you're a person",
+      title: "I couldn't confirm you're a person",
       text: "Go back to the home page, wait a few seconds and try again. If you use a blocker, allow challenges.cloudflare.com.",
     },
     busy: {
@@ -110,5 +110,4 @@ export const contactResults = {
 
 export type ContactResult = keyof (typeof contactResults)["es"];
 
-export const contactResultPath = (lang: Lang, result: ContactResult) =>
-  `${CONTACT[lang]}/${lang === "es" ? "estado" : "status"}/${result}/`;
+export const contactResultPath = (lang: Lang, result: ContactResult) => `${CONTACT[lang]}/${result}/`;
