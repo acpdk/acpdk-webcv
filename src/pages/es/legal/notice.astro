@@ -25,6 +25,8 @@ const summary = [
 ---
 
 <LegalLayout
+  lang="es"
+  slug="notice"
   title="Aviso legal"
   description="Quién está detrás de acpdk.com y cómo contactarme: los datos que exige la Ley de servicios de la sociedad de la información."
   intro="Lo que la ley obliga a contar sobre esta web, sin rodeos: quién soy, cómo localizarme y dónde están el resto de reglas del sitio."
@@ -54,11 +56,11 @@ const summary = [
   <p>Estas páginas completan el aviso legal:</p>
   <ul>
     {
-      legalPages
+      legalPages.es
         .filter((page) => page.slug !== "notice")
         .map((page) => (
           <li>
-            <a href={legalPath(page.slug)}>{page.label}</a>: {page.text}.
+            <a href={legalPath("es", page.slug)}>{page.label}</a>: {page.text}.
           </li>
         ))
     }

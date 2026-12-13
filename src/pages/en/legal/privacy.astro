@@ -1,0 +1,204 @@
+---
+import LegalLayout from "#src/app/components/LegalLayout.astro";
+import { holder, legalPath, supervisoryAuthority } from "#src/app/legal.ts";
+import { owner } from "#src/app/site.ts";
+
+const mail = `mailto:${owner.email}`;
+const sections = [
+  { slug: "controller", text: "Who the controller is" },
+  { slug: "purposes", text: "What data I process and why" },
+  { slug: "retention", text: "How long I keep it" },
+  { slug: "recipients", text: "Who else sees it" },
+  { slug: "transfers", text: "Data outside the European Union" },
+  { slug: "rights", text: "Your rights" },
+  { slug: "security", text: "How I protect it" },
+  { slug: "minors", text: "Minors" },
+  { slug: "profiling", text: "Profiling and automated decisions" },
+  { slug: "changes", text: "Changes to this policy" },
+];
+const summary = [
+  { title: "The minimum", text: "I only ask for what I need for each thing. Reading the website requires no data from you." },
+  { title: "Nothing is sold", text: "I don't sell, rent or hand over your data to brands. Only the providers that run the website see it." },
+  { title: "You decide", text: "I only process your data if you write to me, and you can ask me to delete it whenever you want." },
+  { title: "Easy to delete", text: `You can exercise any right with an email to ${owner.email}.` },
+];
+---
+
+<LegalLayout
+  lang="en"
+  slug="privacy"
+  title="Privacy policy"
+  description="What personal data I process on acpdk.com, why, for how long, who I share it with and how to exercise your rights."
+  intro="Your data is yours. Here I tell you, with no small print, what I do with it when you visit the website or write to me."
+  summary={summary}
+  sections={sections}
+>
+  <h2 id="controller">Who the controller is</h2>
+  <p>
+    The controller of your data is me, {holder.legalName} ({owner.handle}), as a private individual. That means I decide
+    what it is used for and I am answerable for it. My tax ID and address are in the
+    <a href={legalPath("en", "notice")}>legal notice</a>.
+  </p>
+  <p>
+    For any question about your data, write to me at <a href={mail}>{owner.email}</a>. I have no data protection officer
+    because, given the size and type of the activity, the law does not require one.
+  </p>
+
+  <h2 id="purposes">What data I process and why</h2>
+  <p>Each use has its own legal basis, which is the reason the law allows the data to be processed.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Replying to your messages</h3>
+      <p>When you write to me through the contact form on the home page, by email or on LinkedIn.</p>
+      <dl>
+        <dt>Data</dt><dd>Your name, your email and whatever you tell me in the message.</dd>
+        <dt>Legal basis</dt><dd>Your consent when you write to me; on the form, you also tick the box (art. 6.1.a GDPR).</dd>
+        <dt>Required?</dt><dd>Only your email: without it I cannot reply.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Stopping bots and abuse</h3>
+      <p>When you send the contact form, to check that it is sent by a person and not by an automated program.</p>
+      <dl>
+        <dt>Data</dt><dd>Your IP address and technical data from your browser, analyzed by Cloudflare Turnstile.</dd>
+        <dt>Legal basis</dt><dd>Legitimate interest in preventing abuse of the forms and of email sending (art. 6.1.f GDPR).</dd>
+        <dt>Required?</dt><dd>Yes, to use the form: without that check nothing is sent.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Keeping the website secure</h3>
+      <p>What is essential to serve the website and get it to your browser.</p>
+      <dl>
+        <dt>Data</dt><dd>Your IP address and technical connection data, which Cloudflare sees when serving each page.</dd>
+        <dt>Legal basis</dt><dd>Legitimate interest in the website working and being secure (art. 6.1.f GDPR).</dd>
+        <dt>Required?</dt><dd>Yes: without that technical data the website cannot reach your browser.</dd>
+      </dl>
+    </div>
+  </div>
+  <p>
+    I use no analytics, advertising or social media buttons that track you. I will never ask you for especially sensitive
+    data (health, beliefs, religion…). If you send it to me on your own initiative, I will delete it.
+  </p>
+  <p>
+    There used to be a newsletter, which is no longer sent and accepts no sign-ups. If you subscribed back then, your email
+    is only used to handle your unsubscribe request: the link in any email you received removes it from the list at once.
+  </p>
+
+  <h2 id="retention">How long I keep it</h2>
+  <div class="table">
+    <table>
+      <thead><tr><th>Data</th><th>How long</th></tr></thead>
+      <tbody>
+        <tr><td>List of the former newsletter</td><td>Until you unsubscribe or I delete it. Nothing is sent anymore</td></tr>
+        <tr><td>Log of sent emails</td><td>Whatever Resend keeps to run its service, according to its own periods</td></tr>
+        <tr><td>Messages you send me</td><td>12 months from the last reply</td></tr>
+        <tr><td>Cloudflare technical logs</td><td>A few days, 7 at most</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="recipients">Who else sees it</h2>
+  <p>
+    I don't hand over your data to anyone unless a law requires me to (for example, a court order). To run the website I
+    rely on these providers, which access the data only to provide their service to me, following my instructions and
+    under a contract that obliges them to protect it (data processors):
+  </p>
+  <div class="table">
+    <table>
+      <thead><tr><th>Provider</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Cloudflare, Inc.</td>
+          <td>
+            Hosts and serves the website, runs the contact form and checks with Turnstile that it is not sent by a bot.
+            It sees your IP and the page you request
+          </td>
+        </tr>
+        <tr>
+          <td>Resend, Inc.</td>
+          <td>Delivers the messages from the contact form to me. It keeps the list of the former newsletter until it is deleted</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    To improve its bot detection, Cloudflare also uses part of the Turnstile data on its own behalf, under the
+    <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Turnstile privacy policy</a>.
+  </p>
+
+  <h2 id="transfers">Data outside the European Union</h2>
+  <p>
+    Cloudflare and Resend are US companies and may process some data in the United States. That is an international
+    transfer, and it is only allowed with safeguards: the EU-US Data Privacy Framework for the companies that have joined
+    it and, in any case, the standard contractual clauses approved by the European Commission, which are part of their
+    contracts.
+  </p>
+
+  <h2 id="rights">Your rights</h2>
+  <p>You can ask me, free of charge and whenever you want, for:</p>
+  <div class="table">
+    <table>
+      <thead><tr><th>Right</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Access</td><td>Knowing whether I hold data about you and getting a copy</td></tr>
+        <tr><td>Rectification</td><td>Correcting data that is wrong or incomplete</td></tr>
+        <tr><td>Erasure</td><td>Deleting it, once it is no longer needed or you withdraw your consent</td></tr>
+        <tr><td>Objection</td><td>Stopping a specific use of it</td></tr>
+        <tr><td>Restriction</td><td>Keeping it without using it while a complaint of yours is resolved</td></tr>
+        <tr><td>Portability</td><td>Receiving it in a format you can take to another service</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>How to exercise them:</p>
+  <ul>
+    <li><b>Former newsletter:</b> the unsubscribe link at the end of every email. It is immediate and removes your email from the list.</li>
+    <li>
+      <b>Everything else:</b> an email to <a href={mail}>{owner.email}</a> telling me what you want. If I have reasonable
+      doubts about your identity, I may ask you to confirm it from the address you wrote to me from.
+    </li>
+  </ul>
+  <p>
+    I will reply within one month at most; if the case is complex, that period can be extended by two more months and I
+    will let you know. Withdrawing your consent does not affect what was lawfully done before.
+  </p>
+  <p>
+    If you are not satisfied, you can file a complaint with the
+    <a href={supervisoryAuthority.url} rel="noopener">{supervisoryAuthority.name}</a> (Spanish Data Protection Agency). I
+    would appreciate it if you wrote to me first, so I can try to fix it.
+  </p>
+
+  <h2 id="security">How I protect it</h2>
+  <ul>
+    <li>
+      The whole website runs over an encrypted connection (HTTPS) with a strict security policy: it loads no third-party
+      scripts or resources, except Turnstile's on the home page, next to the contact form.
+    </li>
+    <li>There is no server or database of my own: the website is static pages served by Cloudflare.</li>
+    <li>Unsubscribe links are signed, so nobody can unsubscribe someone else.</li>
+    <li>The form limits attempts per IP and messages per day.</li>
+    <li>Service keys are stored as encrypted secrets, and access to the accounts is restricted to me.</li>
+  </ul>
+  <p>
+    If there were a security breach affecting your data, I would report it to the Spanish Data Protection Agency within
+    72 hours and, if it puts you at risk, to you as well.
+  </p>
+
+  <h2 id="minors">Minors</h2>
+  <p>
+    This website is not intended for children under 14, the age from which Spanish law allows people to give consent on
+    their own. If I find out that a child under 14 has written to me without permission from a parent or guardian, I
+    will delete their data.
+  </p>
+
+  <h2 id="profiling">Profiling and automated decisions</h2>
+  <p>
+    I don't build profiles with your data or make automated decisions that affect you. The Turnstile check only decides
+    whether the form is sent; if it blocks you by mistake, write to me by email or on LinkedIn.
+  </p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>
+    If I change it, I will update the date at the top. If the purpose you gave your consent for changes, I will ask for
+    it again.
+  </p>
+</LegalLayout>

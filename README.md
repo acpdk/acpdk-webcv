@@ -2,18 +2,20 @@
 
 Minimal landing page of Iván Martínez (acpdk): what he does now (researching how to work with AI models to build software efficiently), his main project, [adkos](https://adkos.dev/es/), lessons learned, his public repositories, a short background and links to his profiles. It is published on acpdk.com with the design and stack of the previous site: Astro generates static HTML and Cloudflare Workers serves it. A small Worker (`worker/`) handles the contact form with Resend, and the unsubscribe link of the closed newsletter.
 
-The site's visible text is in Spanish; everything else in the repository is in English.
+The site is in Spanish and English, like adkos.dev: Spanish at the root (`/`, `/es/legal/…`) and English under `/en/`, with a language link in the header and `hreflang` alternates. The closed newsletter's unsubscribe pages stay in Spanish only. Everything else in the repository is in English.
 
 ## Structure
 
 | Path | Purpose |
 |---|---|
+| `src/app/i18n.ts` | Languages, home paths and the texts of the header and footer |
 | `src/app/site.ts` | Owner details, links and profiles |
-| `src/app/cv.ts` | Method, lessons, public repositories, background and adkos details |
+| `src/app/home.ts` | Home page texts, in Spanish and English |
+| `src/app/cv.ts` | Lessons, public repositories, background and adkos details, in Spanish and English |
 | `src/app/Layout.astro` | Shared `<head>`, header and footer |
 | `src/app/components/` | acpdk mark (`Mark.astro`), icons and forms |
 | `src/app/styles/` | DK tokens and base, copied from `web-acpdk`, and home page styles |
-| `src/pages/` | Home page, legal texts in `es/legal/` and `404` |
+| `src/pages/` | Home page and `404` in each language, legal texts in `es/legal/` and `en/legal/` (the Spanish text prevails) |
 | `public/` | Fonts, icons, `robots.txt` and `_headers` (CSP and security headers) |
 | `scripts/verify-dist.ts` | Checks the build: no inline scripts or styles, internal links and size |
 | `src/app/newsletter.ts` | Texts of the unsubscribe page of the closed newsletter, shared with the Worker |
@@ -77,7 +79,7 @@ To try it locally, create `.dev.vars` with those variables (it is not committed)
 
 ## Contact form
 
-The home page shows no email address: visitors write through the form in the Contact section, which posts to `/api/contact`. The Worker sends the message to `owner.email` (`src/app/site.ts`) from `CONTACT_FROM`, with `reply_to` set to the sender's address, so a plain reply works. It never sends anything to the address typed in the form. No custom JavaScript: the Worker redirects to `/es/contacto/estado/<result>/`.
+The home page shows no email address: visitors write through the form in the Contact section, which posts to `/api/contact`. The Worker sends the message to `owner.email` (`src/app/site.ts`) from `CONTACT_FROM`, with `reply_to` set to the sender's address, so a plain reply works. It never sends anything to the address typed in the form. No custom JavaScript: the form sends its language in a hidden `lang` field, and the Worker redirects to `/es/contacto/estado/<result>/` or `/en/contact/status/<result>/`.
 
 Filters, in order: origin, honeypot, minimum name and message, at most 3 links, 2 submissions per minute and IP (`CONTACT_LIMIT`), Turnstile with the `contact` action (in "only when needed" mode), validated on the server with Siteverify for the `SITE_URL` hostname, and `DAILY_CONTACT_LIMIT` (30) messages a day in the `LIMITS` KV namespace. The texts are in `src/app/contact.ts`.
 

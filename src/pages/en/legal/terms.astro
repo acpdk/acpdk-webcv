@@ -1,0 +1,112 @@
+---
+import LegalLayout from "#src/app/components/LegalLayout.astro";
+import { legalPath } from "#src/app/legal.ts";
+import { adkos, owner } from "#src/app/site.ts";
+
+const sections = [
+  { slug: "who", text: "Who is behind it" },
+  { slug: "what", text: "What this website is" },
+  { slug: "use", text: "How you can use it" },
+  { slug: "ownership", text: "Texts, design and trademarks" },
+  { slug: "adkos", text: "adkos and open source" },
+  { slug: "links", text: "Links to other websites" },
+  { slug: "availability", text: "Availability" },
+  { slug: "liability", text: "Liability" },
+  { slug: "changes", text: "Changes to these terms" },
+  { slug: "law", text: "Governing law" },
+];
+const summary = [
+  { title: "What you can do", text: "Read, share and quote with a link back here. To copy whole texts or use them commercially, ask me." },
+  { title: "What I don't promise", text: "What I write here is information and personal opinion: it is not an offer of services or a substitute for advice." },
+  { title: "adkos is open", text: "It is free and open source. Supporting it or contributing is voluntary and governed by GitHub." },
+];
+---
+
+<LegalLayout
+  lang="en"
+  slug="terms"
+  title="Terms of use"
+  description="What acpdk.com is, what you can do with what I publish and what liability I accept."
+  intro="The rules for using this website, explained plainly. Browsing the website means accepting them."
+  summary={summary}
+  sections={sections}
+>
+  <h2 id="who">Who is behind it</h2>
+  <p>
+    This website belongs to {owner.name} ({owner.handle}), who is self-employed. My full details are in the
+    <a href={legalPath("en", "notice")}>legal notice</a>, and you can write to me at
+    <a href={`mailto:${owner.email}`}>{owner.email}</a>.
+  </p>
+
+  <h2 id="what">What this website is</h2>
+  <p>acpdk.com is my personal website. Here you will find:</p>
+  <ul>
+    <li>What I do: researching how to <b>work with AI models</b> to build software.</li>
+    <li>Information about <b>adkos</b>, my main project, which is open source.</li>
+    <li>A <b>summary of my background</b>.</li>
+    <li>The <b>links</b> to my profiles and the way to write to me.</li>
+  </ul>
+  <p>Visiting the website is free and you don't need to sign up. I sell nothing here and there is no advertising.</p>
+
+  <h2 id="use">How you can use it</h2>
+  <p>You can browse, read and share links freely. I ask you not to:</p>
+  <ul>
+    <li>Try to disrupt the website, get around its security measures or overload it with automated requests.</li>
+    <li>Send the form automatically or with false data.</li>
+  </ul>
+
+  <h2 id="ownership">Texts, design and trademarks</h2>
+  <p>
+    The texts, design, logo and code of this website are mine, unless stated otherwise, and are protected by intellectual
+    property law.
+  </p>
+  <ul>
+    <li>
+      <b>Without asking me</b>, you can read, share links and quote short excerpts, stating that they are from acpdk and
+      linking to the original page.
+    </li>
+    <li>
+      <b>With my permission</b>: reproducing whole texts, translating them, using them on another website, or any commercial
+      use. Write to me and we'll talk about it.
+    </li>
+  </ul>
+  <p>
+    The trademarks, logos and company names that appear, including those from my professional background, belong to their
+    owners. I mention them for information only, and that does not mean I speak on their behalf.
+  </p>
+
+  <h2 id="adkos">adkos and open source</h2>
+  <p>
+    <a href={adkos.url.en} rel="noopener">adkos</a> is my main personal project: open source and non-profit. Its code,
+    its license and its contribution rules are in its <a href={adkos.repo} rel="noopener">GitHub repository</a>, and those
+    are the terms that apply to the project.
+  </p>
+
+  <h2 id="links">Links to other websites</h2>
+  <p>
+    I link to other websites, such as LinkedIn, GitHub or adkos.dev. I don't control their content and I am not
+    responsible for it, and each one has its own terms and privacy policies.
+  </p>
+
+  <h2 id="availability">Availability</h2>
+  <p>
+    I try to keep the website available at all times, but there may be interruptions for maintenance, updates or reasons
+    beyond my control. I may change the design or content of the website whenever I see fit.
+  </p>
+
+  <h2 id="liability">Liability</h2>
+  <p>
+    What I write here is information about me and personal opinion. I am not liable for any damage that may arise from
+    using it without proper professional advice, or for the content of the websites I link to. Nothing in these terms
+    limits any liability that the law does not allow to be limited.
+  </p>
+
+  <h2 id="changes">Changes to these terms</h2>
+  <p>If I change them, I will update the date at the top. Changes apply from the moment they are published.</p>
+
+  <h2 id="law">Governing law</h2>
+  <p>
+    These terms are governed by Spanish law. If you are a consumer, you keep the protection of the mandatory rules of the
+    country where you live and can bring a claim before its courts.
+  </p>
+</LegalLayout>

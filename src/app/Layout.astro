@@ -3,37 +3,54 @@ import "#src/app/styles/tokens.css";
 import "#src/app/styles/base.css";
 import { PUBLIC_TURNSTILE_SITEKEY as sitekey } from "astro:env/client";
 import Mark from "#src/app/components/Mark.astro";
+import { homePath, type Lang, locales, other, ui } from "#src/app/i18n.ts";
 import { legalPages, legalPath } from "#src/app/legal.ts";
-import { owner, site } from "#src/app/site.ts";
+import { linkedin, owner, site } from "#src/app/site.ts";
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  lang?: Lang;
+  // Path of this same page in the other language. Without it, the language switch leads to the other home page.
+  alternate?: string | undefined;
   // Loads the Turnstile script once, for every form on the page.
   turnstile?: boolean;
 }
 
-const { title, description, noindex = false, turnstile = false } = Astro.props;
+const { title, description, noindex = false, turnstile = false, lang = "es", alternate } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const to = other(lang);
+const t = ui[lang];
+// hreflang pairs for pages that exist in both languages. Spanish, the original, is the default.
+const versions =
+  alternate === undefined || noindex
+    ? []
+    : [
+        { hreflang: lang, href: canonical.href },
+        { hreflang: to, href: new URL(alternate, Astro.site).href },
+        { hreflang: "x-default", href: new URL(lang === "es" ? Astro.url.pathname : alternate, Astro.site).href },
+      ];
 const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
+    {versions.map((version) => <link rel="alternate" hreflang={version.hreflang} href={version.href} />)}
     <meta name="theme-color" content={site.themeColor.light} media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content={site.themeColor.dark} media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={locales[lang]} />
+    {versions.length > 0 && <meta property="og:locale:alternate" content={locales[to]} />}
     <meta property="og:image" content={new URL("/og.png", Astro.site).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -47,11 +64,14 @@ const year = new Date().getFullYear();
   </head>
   <body>
     <header class="wrap top">
-      <a href="/" class="wordmark" aria-label={`${site.name}, inicio`}>
+      <a href={homePath(lang)} class="wordmark" aria-label={`${site.name}, ${t.home}`}>
         <Mark />
         <b>{site.name}</b>
       </a>
-      <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/acpdk" rel="me noopener">LinkedIn</a>
+      <div class="top-links">
+        <a class="lang" href={alternate ?? homePath(to)} hreflang={to} lang={to}>{t.switchLabel}</a>
+        <a class="btn btn-secondary btn-sm" href={linkedin} rel="me noopener">LinkedIn</a>
+      </div>
     </header>
 
     <main>
@@ -60,9 +80,9 @@ const year = new Date().getFullYear();
 
     <footer class="wrap foot">
       <p>© {year} {site.name} · {owner.name}</p>
-      <nav aria-label="Textos legales">
+      <nav aria-label={t.legal}>
         <ul class="legal-links">
-          {legalPages.map((page) => <li><a href={legalPath(page.slug)}>{page.label}</a></li>)}
+          {legalPages[lang].map((page) => <li><a href={legalPath(lang, page.slug)}>{page.label}</a></li>)}
         </ul>
       </nav>
     </footer>
@@ -76,6 +96,24 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     gap: var(--acp-space-4);
     padding-block: var(--acp-space-5);
+  }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: var(--acp-space-4);
+  }
+  .lang {
+    font-size: var(--acp-fs-sm);
+    font-weight: var(--acp-fw-medium);
+    color: var(--acp-text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--acp-line);
+    transition: color var(--acp-dur-fast) var(--acp-ease);
+  }
+  .lang:hover {
+    color: var(--acp-text);
+    text-decoration-color: currentColor;
   }
   .foot {
     display: flex;

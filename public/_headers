@@ -21,3 +21,9 @@
 
 /es/contacto/*
   X-Robots-Tag: noindex
+
+/en/legal/*
+  X-Robots-Tag: noindex
+
+/en/contact/*
+  X-Robots-Tag: noindex

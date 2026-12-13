@@ -1,4 +1,18 @@
+import { rename, rmdir } from "node:fs/promises";
+import type { AstroIntegration } from "astro";
 import { defineConfig, envField } from "astro/config";
+
+// Astro only writes the root 404 page as 404.html; any other one ends up in 404/index.html. Cloudflare serves the
+// nearest 404.html to the missing path, so the English one is moved to en/404.html.
+const englishNotFound: AstroIntegration = {
+  name: "english-404",
+  hooks: {
+    "astro:build:done": async ({ dir }) => {
+      await rename(new URL("en/404/index.html", dir), new URL("en/404.html", dir));
+      await rmdir(new URL("en/404/", dir));
+    },
+  },
+};
 
 export default defineConfig({
   site: process.env.SITE_ORIGIN ?? "https://acpdk.com",
@@ -7,6 +21,7 @@ export default defineConfig({
   build: { format: "directory", inlineStylesheets: "never" },
   compressHTML: true,
   devToolbar: { enabled: false },
+  integrations: [englishNotFound],
   prefetch: false,
   env: {
     schema: {

@@ -4,11 +4,20 @@
 // Layout.astro loads the Turnstile script once for the whole page.
 import { PUBLIC_TURNSTILE_SITEKEY as sitekey } from "astro:env/client";
 import Icon from "#src/app/components/Icon.astro";
-import { CONTACT_ACTION, LIMITS, contact as t } from "#src/app/contact.ts";
+import { CONTACT_ACTION, contact, LIMITS } from "#src/app/contact.ts";
+import type { Lang } from "#src/app/i18n.ts";
 import { legalPath } from "#src/app/legal.ts";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = contact[lang];
 ---
 
 <form class="contact" action="/api/contact" method="post">
+  <input type="hidden" name="lang" value={lang} />
   <div class="row">
     <p>
       <label for="c-name">{t.name}</label>
@@ -25,10 +34,10 @@ import { legalPath } from "#src/app/legal.ts";
     <textarea id="c-message" name="message" rows="5" minlength={LIMITS.minMessage} maxlength={LIMITS.message} placeholder={t.placeholder} required></textarea>
   </p>
   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-  {sitekey !== "" && <div class="cf-turnstile" data-sitekey={sitekey} data-action={CONTACT_ACTION} data-appearance="interaction-only" data-language="es" data-size="flexible"></div>}
+  {sitekey !== "" && <div class="cf-turnstile" data-sitekey={sitekey} data-action={CONTACT_ACTION} data-appearance="interaction-only" data-language={lang} data-size="flexible"></div>}
   <div class="consent">
     <input id="c-consent" type="checkbox" name="acepto" value="si" required />
-    <label for="c-consent">He leído la <a href={legalPath("privacy")}>política de privacidad</a> y acepto que use estos datos para contestarte.</label>
+    <label for="c-consent">{t.consentBefore}<a href={legalPath(lang, "privacy")}>{t.consentLink}</a>{t.consentAfter}</label>
   </div>
   <div class="send">
     <button class="btn btn-primary" type="submit">{t.button}<Icon name="arrow" /></button>

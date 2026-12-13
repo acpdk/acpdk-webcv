@@ -1,0 +1,40 @@
+---
+// 404 page in each language. Cloudflare serves the nearest 404.html, so /en/ paths get the English one.
+import { homePath, type Lang } from "#src/app/i18n.ts";
+import Layout from "#src/app/Layout.astro";
+import { site } from "#src/app/site.ts";
+
+interface Props {
+  lang: Lang;
+}
+
+const texts = {
+  es: { title: "Página no encontrada", eyebrow: "No encontrada", text: "Esta página no existe.", back: "Volver al inicio" },
+  en: { title: "Page not found", eyebrow: "Not found", text: "This page doesn't exist.", back: "Back to the home page" },
+} as const satisfies Record<Lang, Record<string, string>>;
+
+const { lang } = Astro.props;
+const t = texts[lang];
+---
+
+<Layout title={`${t.title} · ${site.name}`} description={t.text} lang={lang} noindex>
+  <div class="wrap missing">
+    <p class="eyebrow"><span class="mono">404</span>{t.eyebrow}</p>
+    <h1>{t.text}</h1>
+    <p><a class="btn btn-primary" href={homePath(lang)}>{t.back}</a></p>
+  </div>
+</Layout>
+
+<style>
+  .missing {
+    padding-block: clamp(56px, 10vw, 120px);
+  }
+  h1 {
+    font-size: clamp(var(--acp-fs-xl), 5vw, var(--acp-fs-2xl));
+    font-weight: var(--acp-fw-strong);
+    letter-spacing: var(--acp-tracking-tight);
+  }
+  p:last-child {
+    margin-top: var(--acp-space-6);
+  }
+</style>

@@ -1,5 +1,7 @@
 ---
-// Shared frame of the status pages: contact form and the unsubscribe link of the closed newsletter.
+// Shared frame of the status pages: contact form, in both languages, and the unsubscribe link of the closed
+// newsletter, only in Spanish.
+import type { Lang } from "#src/app/i18n.ts";
 import Layout from "#src/app/Layout.astro";
 import { site } from "#src/app/site.ts";
 
@@ -7,12 +9,15 @@ interface Props {
   title: string;
   lead: string;
   section?: string;
+  lang?: Lang;
+  // Path of this page in the other language, if it has one. The newsletter pages are only in Spanish.
+  alternate?: string;
 }
 
-const { title, lead, section = "Newsletter" } = Astro.props;
+const { title, lead, section = "Newsletter", lang = "es", alternate } = Astro.props;
 ---
 
-<Layout title={`${title} · ${site.name}`} description={lead} noindex>
+<Layout title={`${title} · ${site.name}`} description={lead} lang={lang} alternate={alternate} noindex>
   <div class="wrap page">
     <p class="eyebrow"><span class="mono">{section}</span>acpdk</p>
     <h1>{title}</h1>

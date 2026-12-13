@@ -1,0 +1,75 @@
+---
+import LegalLayout from "#src/app/components/LegalLayout.astro";
+import { holder, legalPages, legalPath, supervisoryAuthority } from "#src/app/legal.ts";
+import { owner } from "#src/app/site.ts";
+
+const origin = Astro.site ?? Astro.url;
+const rows = [
+  { label: "Owner", value: holder.legalName },
+  { label: "Tax ID (NIF)", value: holder.taxId },
+  { label: "Address", value: holder.address },
+  { label: "Email", value: owner.email, href: `mailto:${owner.email}` },
+  { label: "Website", value: origin.host, href: origin.origin },
+];
+const sections = [
+  { slug: "owner", text: "Owner of the website" },
+  { slug: "service", text: "What this website offers" },
+  { slug: "legal-texts", text: "Other legal texts" },
+  { slug: "authority", text: "Supervisory authority" },
+];
+const summary = [
+  { title: "Who I am", text: "Iván Martínez, known as acpdk. I am self-employed." },
+  { title: "How to reach me", text: `By email, at ${owner.email}. I reply myself, usually within one or two working days.` },
+  { title: "The rules", text: "How to use the website, your data and cookies each have their own page, linked below." },
+];
+---
+
+<LegalLayout
+  lang="en"
+  slug="notice"
+  title="Legal notice"
+  description="Who is behind acpdk.com and how to contact me: the details required by the Spanish Information Society Services Act."
+  intro="What the law requires me to tell you about this website, plainly: who I am, how to reach me and where the rest of the site's rules are."
+  summary={summary}
+  sections={sections}
+>
+  <h2 id="owner">Owner of the website</h2>
+  <dl>
+    {
+      rows.map((row) => (
+        <>
+          <dt>{row.label}</dt>
+          <dd>{row.href === undefined ? row.value : <a href={row.href}>{row.value}</a>}</dd>
+        </>
+      ))
+    }
+  </dl>
+
+  <h2 id="service">What this website offers</h2>
+  <p>
+    acpdk.com is the personal website of {owner.name} ({owner.handle}): what I do, information about adkos, my main
+    open source project, a summary of my background and links to my profiles. It sells nothing and has no advertising.
+  </p>
+
+  <h2 id="legal-texts">Other legal texts</h2>
+  <p>These pages complete the legal notice:</p>
+  <ul>
+    {
+      legalPages.en
+        .filter((page) => page.slug !== "notice")
+        .map((page) => (
+          <li>
+            <a href={legalPath("en", page.slug)}>{page.label}</a>: {page.text}.
+          </li>
+        ))
+    }
+  </ul>
+
+  <h2 id="authority">Supervisory authority</h2>
+  <p>
+    If you believe I have not handled your personal data properly, you can file a complaint with the data protection
+    authority. If you like, write to me first and we will try to sort it out.{" "}
+    <a href={supervisoryAuthority.url} rel="noopener" target="_blank">{supervisoryAuthority.name}</a> (Spanish Data
+    Protection Agency).
+  </p>
+</LegalLayout>
