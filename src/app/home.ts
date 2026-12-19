@@ -7,7 +7,7 @@ export const home = {
   es: {
     description:
       "Iván Martínez (acpdk), programador autodidacta. Investiga cómo trabajar con la IA y lo pone a prueba con adkos, un sistema operativo escrito en Rust.",
-    ids: { path: "trayectoria", ai: "ia", adkos: "adkos", projects: "proyectos", contact: "contacto" },
+    ids: { path: "trayectoria", ai: "ia", adkos: "adkos", games: "juegos", projects: "proyectos", contact: "contacto" },
     hero: {
       title: "Aprendí a programar solo. <em>Hoy construyo un sistema operativo con IA.</em>",
       lead: [
@@ -54,10 +54,23 @@ export const home = {
       stats: "adkos en cifras",
       lessons: "Lo que me ha enseñado",
     },
+    games: {
+      eyebrow: "Juegos",
+      title: "Los juegos, <em>por donde entré.</em>",
+      text: [
+        "Mi primer proyecto grande fue un simulador de coches, y con él llegué al machine learning. Los juegos no me han soltado desde entonces: son de lo más difícil de programar, porque juntan código, arte, sonido, música y diseño, y todo tiene que encajar.",
+        "Ahora los hago con IA, y lo que aprendo lo voy juntando en ForjIA, para que cualquiera pueda hacer el suyo sin conocer antes las herramientas. También tengo juegos propios en marcha, en Rust. Los enseñaré cuando estén listos.",
+      ],
+      lead: "Hacer juegos con IA, desde uno de una sola pantalla hasta un proyecto 3D grande, sin conocer antes las herramientas.",
+      note: "Le da a cualquier agente de IA (Claude, Codex, Gemini CLI, OpenCode, Cursor y otros) el oficio de cada disciplina de un juego y las órdenes para manejar los motores y las herramientas de contenido. Le cuentas la idea, te hace unas pocas preguntas y construye el juego entero, revisando cada paso.",
+      repo: "ForjIA en GitHub",
+      facts: "Qué tiene ForjIA",
+      status: "estado",
+    },
     projects: {
       eyebrow: "Lo que publico",
       title: "Lo publico <em>por gusto.</em>",
-      lead: "Lo que publico, lo publico entero: el código, las pruebas y lo que falla. Hay apps que uso yo, bases para no empezar cada proyecto de cero y lo que rodea a adkos. Casi todo lo ha escrito la IA, y todo lo he dirigido yo.",
+      lead: "Lo que publico, lo publico entero: el código, las pruebas y lo que falla. Hay apps que uso yo, bases para no empezar cada proyecto de cero, herramientas para hacer juegos y lo que rodea a adkos. Casi todo lo ha escrito la IA, y todo lo he dirigido yo.",
       view: "Ver en GitHub",
       profile: "Mi perfil de GitHub",
       sponsors: "Si te gusta mi trabajo, puedes apoyarlo en",
@@ -67,7 +80,7 @@ export const home = {
   en: {
     description:
       "Iván Martínez (acpdk), self-taught programmer. He researches how to work with AI and puts it to the test with adkos, an operating system written in Rust.",
-    ids: { path: "background", ai: "ai", adkos: "adkos", projects: "projects", contact: "contact" },
+    ids: { path: "background", ai: "ai", adkos: "adkos", games: "games", projects: "projects", contact: "contact" },
     hero: {
       title: "I taught myself to code. <em>Now I'm building an operating system with AI.</em>",
       lead: [
@@ -114,10 +127,23 @@ export const home = {
       stats: "adkos in numbers",
       lessons: "What it has taught me",
     },
+    games: {
+      eyebrow: "Games",
+      title: "Games, <em>the way I got in.</em>",
+      text: [
+        "My first big project was a car simulator, and it's what led me to machine learning. Games have never let go of me since: they are among the hardest things to program, because they bring code, art, sound, music and design together, and all of it has to fit.",
+        "Now I make them with AI, and I keep gathering what I learn in ForjIA, so that anyone can make their own without knowing the tools first. I also have games of my own in progress, in Rust. I'll show them when they're ready.",
+      ],
+      lead: "Make games with AI, from a one-screen game to a large 3D project, without knowing the tools first.",
+      note: "It gives any AI agent (Claude, Codex, Gemini CLI, OpenCode, Cursor and others) the craft of each game discipline and the commands to operate the engines and content tools. You tell it your idea, it asks you a few questions and builds the whole game, checking every step.",
+      repo: "ForjIA on GitHub",
+      facts: "What ForjIA has",
+      status: "status",
+    },
     projects: {
       eyebrow: "What I publish",
       title: "I publish it <em>for the fun of it.</em>",
-      lead: "What I publish, I publish in full: the code, the tests and what fails. There are apps I use myself, foundations so I don't start every project from scratch, and what surrounds adkos. AI wrote almost all of it, and I directed all of it.",
+      lead: "What I publish, I publish in full: the code, the tests and what fails. There are apps I use myself, foundations so I don't start every project from scratch, tools for making games, and what surrounds adkos. AI wrote almost all of it, and I directed all of it.",
       view: "View on GitHub",
       profile: "My GitHub profile",
       sponsors: "If you like my work, you can support it on",

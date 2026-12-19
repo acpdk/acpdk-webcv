@@ -8,7 +8,7 @@ export const experience: Record<Lang, { when: string; role: string; text: string
   es: [
     {
       when: "Hoy",
-      role: "adkos y el trabajo con IA",
+      role: "adkos, los juegos y el trabajo con IA",
       text: "A lo que dedico casi todo mi tiempo.",
     },
     {
@@ -35,7 +35,7 @@ export const experience: Record<Lang, { when: string; role: string; text: string
   en: [
     {
       when: "Today",
-      role: "adkos and working with AI",
+      role: "adkos, games and working with AI",
       text: "What I spend almost all my time on.",
     },
     {
@@ -79,7 +79,7 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
         {
           name: "MyCheckCar",
           kind: "Gastos y mantenimiento del coche",
-          text: "Repostajes, mantenimientos y cualquier otro gasto, con el consumo, el coste por kilómetro y avisos de revisión. Sin cuentas y sin nada que salga del móvil.",
+          text: "Repostajes, mantenimientos y cualquier otro gasto, con el consumo, el coste por kilómetro y avisos de revisión. Para Android e iOS, sin cuentas y sin nada que salga del móvil.",
           status: "En desarrollo",
           href: gh("acpdk/mycheckcar"),
         },
@@ -88,6 +88,18 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
           kind: "Astro · Cloudflare Workers",
           text: "El código de esta misma web, con sus textos legales y su formulario.",
           href: gh("acpdk/acpdk-webcv"),
+        },
+      ],
+    },
+    {
+      title: "Juegos",
+      repos: [
+        {
+          name: "ForjIA",
+          kind: "Skills y herramientas para agentes de IA",
+          text: "Todo lo necesario para que un agente de IA haga un juego completo: el oficio de cada disciplina, seis motores y las herramientas de contenido.",
+          status: "Recién publicado",
+          href: gh("acpdk/forjia"),
         },
       ],
     },
@@ -111,12 +123,6 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
           kind: "Astro",
           text: "La web pública: HTML estático, blog bilingüe, textos legales para la UE y SEO.",
           href: gh("acpdk/web-boilerplate"),
-        },
-        {
-          name: "game-boilerplate",
-          kind: "Rust · Bevy",
-          text: "El punto de partida de un juego para Windows, Linux y macOS con un solo código. Aún muy temprano.",
-          href: gh("acpdk/game-boilerplate"),
         },
       ],
     },
@@ -152,7 +158,7 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
         {
           name: "MyCheckCar",
           kind: "Car expenses and maintenance",
-          text: "Fill-ups, maintenance and any other expense, with fuel consumption, cost per kilometer and service reminders. No accounts, and nothing leaves your phone.",
+          text: "Fill-ups, maintenance and any other expense, with fuel consumption, cost per kilometer and service reminders. For Android and iOS, with no accounts, and nothing leaves your phone.",
           status: "In development",
           href: gh("acpdk/mycheckcar"),
         },
@@ -161,6 +167,18 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
           kind: "Astro · Cloudflare Workers",
           text: "The code of this very website, with its legal texts and its form.",
           href: gh("acpdk/acpdk-webcv"),
+        },
+      ],
+    },
+    {
+      title: "Games",
+      repos: [
+        {
+          name: "ForjIA",
+          kind: "Skills and tools for AI agents",
+          text: "Everything an AI agent needs to make a whole game: the craft of each discipline, six engines and the content tools.",
+          status: "Just released",
+          href: gh("acpdk/forjia"),
         },
       ],
     },
@@ -185,12 +203,6 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
           text: "The public website: static HTML, a bilingual blog, EU legal texts and SEO.",
           href: gh("acpdk/web-boilerplate"),
         },
-        {
-          name: "game-boilerplate",
-          kind: "Rust · Bevy",
-          text: "The starting point of a game for Windows, Linux and macOS from a single codebase. Still very early.",
-          href: gh("acpdk/game-boilerplate"),
-        },
       ],
     },
     {
@@ -211,6 +223,45 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
       ],
     },
   ],
+};
+
+// ForjIA, the game-making toolkit, taken from its README.
+export const forjiaFacts: Record<Lang, { label: string; text: string }[]> = {
+  es: [
+    {
+      label: "oficio",
+      text: "189 skills: diseño, niveles, historia, arte, animación, shaders, sonido, música, interfaz, rendimiento y publicación.",
+    },
+    { label: "motores", text: "Godot, Unity, Unreal Engine, O3DE, CRYENGINE y three.js, con un mismo contrato." },
+    {
+      label: "herramientas",
+      text: "Blender, Inkscape, Tiled, ffmpeg y otras, sin ventana, para que los agentes hagan solos el 2D, el 3D y el sonido.",
+    },
+    {
+      label: "revisión",
+      text: "Cada skill acaba en una comprobación que deja algo que ver: un render, un informe o un registro.",
+    },
+  ],
+  en: [
+    {
+      label: "craft",
+      text: "189 skills: design, levels, story, art, animation, shaders, sound, music, UI, performance and release.",
+    },
+    { label: "engines", text: "Godot, Unity, Unreal Engine, O3DE, CRYENGINE and three.js, behind one contract." },
+    {
+      label: "tools",
+      text: "Blender, Inkscape, Tiled, ffmpeg and more, with no window, so agents make 2D, 3D and sound on their own.",
+    },
+    {
+      label: "review",
+      text: "Every skill ends with a check that leaves something to look at: a render, a report or a log.",
+    },
+  ],
+};
+
+export const forjiaStatus: Record<Lang, string> = {
+  es: "Recién publicado. Godot está probado con el motor real; Unity y Unreal, aún no.",
+  en: "Just released. Godot is tested with the real engine; Unity and Unreal not yet.",
 };
 
 export const adkosFacts: Record<Lang, { label: string; text: string }[]> = {
