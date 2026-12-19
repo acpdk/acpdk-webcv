@@ -61,13 +61,13 @@ export const experience: Record<Lang, { when: string; role: string; text: string
   ],
 };
 
-// Public repositories, grouped. Only public ones: a private repository is never listed here.
+// Repositories shown on the site, grouped: only the main public ones, chosen by Iván. A private repository is never listed here.
 const gh = (repo: string) => `https://github.com/${repo}`;
 type Repo = { name: string; kind: string; text: string; status?: string; href: string };
 export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
   es: [
     {
-      title: "Apps y webs",
+      title: "Apps",
       repos: [
         {
           name: "ObdNex",
@@ -82,12 +82,6 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
           text: "Repostajes, mantenimientos y cualquier otro gasto, con el consumo, el coste por kilómetro y avisos de revisión. Para Android e iOS, sin cuentas y sin nada que salga del móvil.",
           status: "En desarrollo",
           href: gh("acpdk/mycheckcar"),
-        },
-        {
-          name: "acpdk-webcv",
-          kind: "Astro · Cloudflare Workers",
-          text: "El código de esta misma web, con sus textos legales y su formulario.",
-          href: gh("acpdk/acpdk-webcv"),
         },
       ],
     },
@@ -104,30 +98,7 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
       ],
     },
     {
-      title: "Bases para construir",
-      repos: [
-        {
-          name: "backend-boilerplate",
-          kind: "Rust · Axum · PostgreSQL",
-          text: "La base de un backend SaaS: cuentas, passkeys, organizaciones, facturación y privacidad, desplegado con Docker.",
-          href: gh("acpdk/backend-boilerplate"),
-        },
-        {
-          name: "frontend-boilerplate",
-          kind: "React",
-          text: "La aplicación web de esa base, con todos sus flujos de usuario y el sistema de diseño DK.",
-          href: gh("acpdk/frontend-boilerplate"),
-        },
-        {
-          name: "web-boilerplate",
-          kind: "Astro",
-          text: "La web pública: HTML estático, blog bilingüe, textos legales para la UE y SEO.",
-          href: gh("acpdk/web-boilerplate"),
-        },
-      ],
-    },
-    {
-      title: "Alrededor de adkos",
+      title: "Sistema operativo",
       repos: [
         {
           name: "adkos",
@@ -135,18 +106,12 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
           text: "El microkernel, sus drivers y servicios, con la deuda y la hoja de ruta a la vista.",
           href: gh("adkosdev/adkos"),
         },
-        {
-          name: "design",
-          kind: "Sistema de diseño",
-          text: "Un solo aspecto y una sola voz para la web, la terminal y cada app de adkos.",
-          href: gh("adkosdev/design"),
-        },
       ],
     },
   ],
   en: [
     {
-      title: "Apps and websites",
+      title: "Apps",
       repos: [
         {
           name: "ObdNex",
@@ -161,12 +126,6 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
           text: "Fill-ups, maintenance and any other expense, with fuel consumption, cost per kilometer and service reminders. For Android and iOS, with no accounts, and nothing leaves your phone.",
           status: "In development",
           href: gh("acpdk/mycheckcar"),
-        },
-        {
-          name: "acpdk-webcv",
-          kind: "Astro · Cloudflare Workers",
-          text: "The code of this very website, with its legal texts and its form.",
-          href: gh("acpdk/acpdk-webcv"),
         },
       ],
     },
@@ -183,42 +142,13 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
       ],
     },
     {
-      title: "Foundations to build on",
-      repos: [
-        {
-          name: "backend-boilerplate",
-          kind: "Rust · Axum · PostgreSQL",
-          text: "The foundation of a SaaS backend: accounts, passkeys, organizations, billing and privacy, deployed with Docker.",
-          href: gh("acpdk/backend-boilerplate"),
-        },
-        {
-          name: "frontend-boilerplate",
-          kind: "React",
-          text: "The web app on top of that foundation, with all its user flows and the DK design system.",
-          href: gh("acpdk/frontend-boilerplate"),
-        },
-        {
-          name: "web-boilerplate",
-          kind: "Astro",
-          text: "The public website: static HTML, a bilingual blog, EU legal texts and SEO.",
-          href: gh("acpdk/web-boilerplate"),
-        },
-      ],
-    },
-    {
-      title: "Around adkos",
+      title: "Operating system",
       repos: [
         {
           name: "adkos",
           kind: "Operating system · Rust",
           text: "The microkernel, its drivers and services, with the debt and the roadmap in plain sight.",
           href: gh("adkosdev/adkos"),
-        },
-        {
-          name: "design",
-          kind: "Design system",
-          text: "One look and one voice for the website, the terminal and every adkos app.",
-          href: gh("adkosdev/design"),
         },
       ],
     },
