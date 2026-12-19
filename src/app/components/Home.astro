@@ -4,11 +4,20 @@ import "#src/app/styles/home.css";
 import ContactForm from "#src/app/components/ContactForm.astro";
 import Icon from "#src/app/components/Icon.astro";
 import { contact } from "#src/app/contact.ts";
-import { adkosFacts, adkosStats, adkosStatus, experience, lessons, repoGroups } from "#src/app/cv.ts";
+import {
+  adkosFacts,
+  adkosStats,
+  adkosStatus,
+  experience,
+  forjiaFacts,
+  forjiaStatus,
+  lessons,
+  repoGroups,
+} from "#src/app/cv.ts";
 import { home } from "#src/app/home.ts";
 import { homePath, type Lang, other } from "#src/app/i18n.ts";
 import Layout from "#src/app/Layout.astro";
-import { adkos, owner, profiles } from "#src/app/site.ts";
+import { adkos, forjia, owner, profiles } from "#src/app/site.ts";
 
 interface Props {
   lang: Lang;
@@ -111,9 +120,33 @@ const ids = t.ids;
     </div>
   </section>
 
+  <section id={ids.games} class="section" aria-labelledby="h-games">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">04</span>{t.games.eyebrow}</p>
+      <h2 id="h-games" class="h2" set:html={t.games.title} />
+      <div class="prose">
+        {t.games.text.map((text) => <p>{text}</p>)}
+      </div>
+      <div class="now panel games-panel">
+        <div class="now-text">
+          <h3 class="panel-title">ForjIA</h3>
+          <p class="sec-lead">{t.games.lead}</p>
+          <p class="note">{t.games.note}</p>
+          <div class="links-inline">
+            <a class="link" href={forjia} rel="noopener">{t.games.repo}<Icon name="arrow" /></a>
+          </div>
+        </div>
+        <ul class="facts" aria-label={t.games.facts}>
+          {forjiaFacts[lang].map((fact) => <li><span class="mono">{fact.label}</span>{fact.text}</li>)}
+          <li class="status"><span class="mono">{t.games.status}</span>{forjiaStatus[lang]}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id={ids.projects} class="section" aria-labelledby="h-projects">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">04</span>{t.projects.eyebrow}</p>
+      <p class="eyebrow"><span class="mono">05</span>{t.projects.eyebrow}</p>
       <h2 id="h-projects" class="h2" set:html={t.projects.title} />
       <p class="sec-lead next-lead">{t.projects.lead}</p>
       {
@@ -153,7 +186,7 @@ const ids = t.ids;
   <section id={ids.contact} class="section" aria-labelledby="h-contact">
     <div class="wrap contact-grid">
       <div>
-        <p class="eyebrow"><span class="mono">05</span>{t.contact.eyebrow}</p>
+        <p class="eyebrow"><span class="mono">06</span>{t.contact.eyebrow}</p>
         <h2 id="h-contact" class="h2">{contact[lang].title}</h2>
         <p class="sec-lead next-lead">{contact[lang].lead}</p>
         <ul class="links-inline profiles" aria-label={t.contact.profiles}>

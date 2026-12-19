@@ -23,6 +23,8 @@ export const adkos = {
   x: "https://x.com/adkosdev",
 };
 
+export const forjia = "https://github.com/acpdk/forjia";
+
 // Profiles shown beside the contact form. `me` marks the ones that are Iván's own (rel="me").
 export const linkedin = "https://www.linkedin.com/in/acpdk";
 export const profiles = (lang: Lang): { name: string; href: string; me: boolean }[] => [
