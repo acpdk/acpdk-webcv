@@ -70,7 +70,7 @@ export const home = {
     projects: {
       eyebrow: "Lo que publico",
       title: "Lo publico <em>por gusto.</em>",
-      lead: "Lo que publico, lo publico entero: el código, las pruebas y lo que falla. Hay apps que uso yo, bases para no empezar cada proyecto de cero, herramientas para hacer juegos y lo que rodea a adkos. Casi todo lo ha escrito la IA, y todo lo he dirigido yo.",
+      lead: "Lo que publico, lo publico entero: el código, las pruebas y lo que falla. Aquí están los principales: dos apps para el coche, una herramienta para hacer juegos y adkos. Casi todo lo ha escrito la IA, y todo lo he dirigido yo.",
       view: "Ver en GitHub",
       profile: "Mi perfil de GitHub",
       sponsors: "Si te gusta mi trabajo, puedes apoyarlo en",
@@ -143,7 +143,7 @@ export const home = {
     projects: {
       eyebrow: "What I publish",
       title: "I publish it <em>for the fun of it.</em>",
-      lead: "What I publish, I publish in full: the code, the tests and what fails. There are apps I use myself, foundations so I don't start every project from scratch, tools for making games, and what surrounds adkos. AI wrote almost all of it, and I directed all of it.",
+      lead: "What I publish, I publish in full: the code, the tests and what fails. Here are the main ones: two car apps, a tool for making games, and adkos. AI wrote almost all of it, and I directed all of it.",
       view: "View on GitHub",
       profile: "My GitHub profile",
       sponsors: "If you like my work, you can support it on",
