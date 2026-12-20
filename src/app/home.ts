@@ -13,7 +13,7 @@ export const home = {
       title: "Exploro cómo trabajar con IA. <em>Y lo demuestro construyendo cosas reales.</em>",
       lead: [
         "Creo que vamos hacia un mundo donde cada persona dirige su propio pequeño equipo de IA: la IA hace el trabajo, y la persona pone el criterio y la identidad.",
-        "Llevo más de veinte años en la automoción, entre talleres, empresas propias y equipos a mi cargo, y hoy aplico lo mismo a la IA. Mi prueba más grande es <b>adkos</b>, un sistema operativo en Rust escrito casi entero con IA.",
+        "Llevo más de veinte años en la automoción, entre talleres, empresas propias y equipos a mi cargo, y hoy aplico esa experiencia a la IA. Mi prueba más grande es <b>adkos</b>, un sistema operativo en Rust escrito casi entero con IA.",
       ],
       nav: "Enlaces principales",
       primary: "Conoce adkos",
@@ -53,7 +53,7 @@ export const home = {
       eyebrow: "Por qué la IA",
       title: "Una IA abierta <em>es una forma de defenderte.</em>",
       text: [
-        "De pequeño soñaba con robots, entre Star Wars y los libros de Asimov, y monté los primeros con fascículos. En 2010, haciendo un simulador de coches en la línea de rFactor y netKar Pro, empecé con el machine learning y tuve claro que esto llegaría. No pensé que tan rápido.",
+        "De pequeño soñaba con robots, entre Star Wars y los libros de Asimov, y monté los primeros con fascículos. En 2010, mientras hacía un simulador de coches en la línea de rFactor y netKar Pro, empecé con el machine learning y tuve claro que esto llegaría. Lo que no pensé es que llegaría tan rápido.",
         "Soy optimista con la IA, siempre que sea abierta y libre para todo el mundo. Mucha gente la ve como una amenaza; yo la veo como una forma de defenderte. De ahí nace también adkos: un sistema abierto, sin telemetría y sin depender de ninguna empresa, que cualquiera puede leer, revisar y hacer suyo.",
         "Creo que el futuro cercano estará muy ligado a la IA y a la robótica, y que cada uno será un poco su propio jefe, con un pequeño equipo de IA. Ella hará el trabajo; nosotros pondremos el criterio. Por eso me interesa tanto aprender a dirigirla bien.",
       ],
@@ -77,8 +77,8 @@ export const home = {
     hero: {
       title: "I explore how to work with AI. <em>And I prove it by building real things.</em>",
       lead: [
-        "I believe we're heading toward a world where each person runs their own small team of AI: the AI does the work, and the person brings the judgment and the identity.",
-        "I've spent more than twenty years in the auto industry, in repair shops, in companies of my own and leading teams, and today I apply the same thing to AI. My biggest proof is <b>adkos</b>, an operating system in Rust written almost entirely with AI.",
+        "I believe we're heading toward a world where each person runs their own small AI team: the AI does the work, and the person brings the judgment and the identity.",
+        "I've spent more than twenty years in the auto industry, working in repair shops, running companies of my own and leading teams, and today I bring that experience to AI. My biggest proof is <b>adkos</b>, an operating system in Rust written almost entirely with AI.",
       ],
       nav: "Main links",
       primary: "Meet adkos",
@@ -118,9 +118,9 @@ export const home = {
       eyebrow: "Why AI",
       title: "AI that is open <em>is a way to defend yourself.</em>",
       text: [
-        "As a kid I dreamed of robots, between Star Wars and Asimov's books, and I built my first ones from a magazine series. In 2010, while building a car simulator along the lines of rFactor and netKar Pro, I got into machine learning and was sure this would come. I didn't think it would come so fast.",
+        "As a kid I dreamed of robots, between Star Wars and Asimov's books, and built my first ones from a magazine series. In 2010, while building a car simulator along the lines of rFactor and netKar Pro, I got into machine learning and was sure this would come. I didn't think it would come so fast.",
         "I'm optimistic about AI, as long as it's open and free for everyone. A lot of people see it as a threat; I see it as a way to defend yourself. That's also where adkos comes from: an open system, with no telemetry and no dependence on any company, that anyone can read, review and make their own.",
-        "I think the near future will be closely tied to AI and robotics, and that each of us will be a bit of our own boss, with a small team of AI. It will do the work; we'll bring the judgment. That's why I care so much about learning to direct it well.",
+        "I think the near future will be closely tied to AI and robotics, and that each of us will be a bit of our own boss, with a small AI team. It will do the work; we'll bring the judgment. That's why I care so much about learning to direct it well.",
       ],
     },
     path: {

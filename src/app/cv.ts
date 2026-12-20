@@ -9,7 +9,7 @@ export const experience: Record<Lang, { when: string; role: string; text: string
     {
       when: "Hoy",
       role: "Explorar cómo trabajar con IA",
-      text: "Con adkos como proyecto principal, y un laboratorio de apps, herramientas y juegos.",
+      text: "Con adkos como proyecto principal y un laboratorio de apps, herramientas y juegos.",
     },
     {
       when: "2023–2025",
@@ -36,7 +36,7 @@ export const experience: Record<Lang, { when: string; role: string; text: string
     {
       when: "Today",
       role: "Exploring how to work with AI",
-      text: "With adkos as my main project, and a lab of apps, tools and games.",
+      text: "With adkos as my main project and a lab of apps, tools and games.",
     },
     {
       when: "2023–2025",
@@ -143,11 +143,11 @@ export const method: Record<Lang, { title: string; text: string }[]> = {
     },
     {
       title: "Se prueba antes de entrar",
-      text: "Ningún cambio entra sin pasar las pruebas. Si algo parecía mejor, se mide; y si no lo era, se deshace.",
+      text: "Ningún cambio entra sin pasar las pruebas. Si algo parece mejor, se mide, y si no lo es, se deshace.",
     },
     {
       title: "Lo pendiente, a la vista",
-      text: "Lo que falta o queda a medias se apunta en público, con el momento en que se cierra. Nada se tapa deprisa.",
+      text: "Lo que falta o queda a medias se apunta en público, con la etapa en la que se cerrará. Nada se tapa deprisa.",
     },
     {
       title: "Cada cosa en su sitio",
@@ -161,11 +161,11 @@ export const method: Record<Lang, { title: string; text: string }[]> = {
     },
     {
       title: "Tested before it goes in",
-      text: "No change goes in without passing the tests. If something looked better, it gets measured; if it wasn't, it gets reverted.",
+      text: "No change goes in without passing the tests. If something seems better, it gets measured, and if it isn't, it gets reverted.",
     },
     {
       title: "What is pending, in plain sight",
-      text: "What is missing or half done is written down in public, with when it will be closed. Nothing gets patched in a hurry.",
+      text: "What is missing or half done is written down in public, along with the stage in which it will be closed. Nothing gets patched in a hurry.",
     },
     {
       title: "Everything in its place",
