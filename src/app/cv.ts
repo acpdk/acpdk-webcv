@@ -1,4 +1,4 @@
-// What Iván does now, his method, his background and his projects. No locations on purpose.
+// What Iván does now, how he works with AI, his background and his projects. No locations on purpose.
 // Every text comes in Spanish and English, keyed by language.
 
 import type { Lang } from "#src/app/i18n.ts";
@@ -8,8 +8,8 @@ export const experience: Record<Lang, { when: string; role: string; text: string
   es: [
     {
       when: "Hoy",
-      role: "adkos, los juegos y el trabajo con IA",
-      text: "A lo que dedico casi todo mi tiempo.",
+      role: "Explorar cómo trabajar con IA",
+      text: "Con adkos como proyecto principal, y un laboratorio de apps, herramientas y juegos.",
     },
     {
       when: "2023–2025",
@@ -35,8 +35,8 @@ export const experience: Record<Lang, { when: string; role: string; text: string
   en: [
     {
       when: "Today",
-      role: "adkos, games and working with AI",
-      text: "What I spend almost all my time on.",
+      role: "Exploring how to work with AI",
+      text: "With adkos as my main project, and a lab of apps, tools and games.",
     },
     {
       when: "2023–2025",
@@ -61,13 +61,14 @@ export const experience: Record<Lang, { when: string; role: string; text: string
   ],
 };
 
-// Repositories shown on the site, grouped: only the main public ones, chosen by Iván. A private repository is never listed here.
+// Repositories of the lab, grouped by what they are for: only the main public ones, chosen by Iván.
+// adkos is not listed: it has its own section. A private repository is never listed here.
 const gh = (repo: string) => `https://github.com/${repo}`;
 type Repo = { name: string; kind: string; text: string; status?: string; href: string };
 export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
   es: [
     {
-      title: "Apps",
+      title: "IA aplicada al motor",
       repos: [
         {
           name: "ObdNex",
@@ -86,32 +87,21 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
       ],
     },
     {
-      title: "Juegos",
+      title: "Herramientas para crear con IA",
       repos: [
         {
           name: "ForjIA",
-          kind: "Skills y herramientas para agentes de IA",
+          kind: "Juegos con IA · skills y herramientas para agentes",
           text: "Todo lo necesario para que un agente de IA haga un juego completo: el oficio de cada disciplina, seis motores y las herramientas de contenido.",
           status: "Recién publicado",
           href: gh("acpdk/forjia"),
         },
       ],
     },
-    {
-      title: "Sistema operativo",
-      repos: [
-        {
-          name: "adkos",
-          kind: "Sistema operativo · Rust",
-          text: "El microkernel, sus drivers y servicios, con la deuda y la hoja de ruta a la vista.",
-          href: gh("adkosdev/adkos"),
-        },
-      ],
-    },
   ],
   en: [
     {
-      title: "Apps",
+      title: "AI for cars",
       repos: [
         {
           name: "ObdNex",
@@ -130,68 +120,58 @@ export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
       ],
     },
     {
-      title: "Games",
+      title: "Tools to build with AI",
       repos: [
         {
           name: "ForjIA",
-          kind: "Skills and tools for AI agents",
+          kind: "Games with AI · skills and tools for agents",
           text: "Everything an AI agent needs to make a whole game: the craft of each discipline, six engines and the content tools.",
           status: "Just released",
           href: gh("acpdk/forjia"),
         },
       ],
     },
-    {
-      title: "Operating system",
-      repos: [
-        {
-          name: "adkos",
-          kind: "Operating system · Rust",
-          text: "The microkernel, its drivers and services, with the debt and the roadmap in plain sight.",
-          href: gh("adkosdev/adkos"),
-        },
-      ],
-    },
   ],
 };
 
-// ForjIA, the game-making toolkit, taken from its README.
-export const forjiaFacts: Record<Lang, { label: string; text: string }[]> = {
+// How Iván directs AI, in four rules. The lessons below back them with pull requests of adkos.
+export const method: Record<Lang, { title: string; text: string }[]> = {
   es: [
     {
-      label: "oficio",
-      text: "189 skills: diseño, niveles, historia, arte, animación, shaders, sonido, música, interfaz, rendimiento y publicación.",
-    },
-    { label: "motores", text: "Godot, Unity, Unreal Engine, O3DE, CRYENGINE y three.js, con un mismo contrato." },
-    {
-      label: "herramientas",
-      text: "Blender, Inkscape, Tiled, ffmpeg y otras, sin ventana, para que los agentes hagan solos el 2D, el 3D y el sonido.",
+      title: "Nadie revisa lo suyo",
+      text: "Lo que escribe un agente lo revisa otro, y un tercero intenta romperlo. Qué entra lo decido yo.",
     },
     {
-      label: "revisión",
-      text: "Cada skill acaba en una comprobación que deja algo que ver: un render, un informe o un registro.",
+      title: "Se prueba antes de entrar",
+      text: "Ningún cambio entra sin pasar las pruebas. Si algo parecía mejor, se mide; y si no lo era, se deshace.",
+    },
+    {
+      title: "Lo pendiente, a la vista",
+      text: "Lo que falta o queda a medias se apunta en público, con el momento en que se cierra. Nada se tapa deprisa.",
+    },
+    {
+      title: "Cada cosa en su sitio",
+      text: "Cuando un proyecto crece, la IA tiende a desperdigarse. Lo divido en zonas con sus reglas y dejo el método por escrito, para que cada agente sepa dónde está y qué puede tocar.",
     },
   ],
   en: [
     {
-      label: "craft",
-      text: "189 skills: design, levels, story, art, animation, shaders, sound, music, UI, performance and release.",
-    },
-    { label: "engines", text: "Godot, Unity, Unreal Engine, O3DE, CRYENGINE and three.js, behind one contract." },
-    {
-      label: "tools",
-      text: "Blender, Inkscape, Tiled, ffmpeg and more, with no window, so agents make 2D, 3D and sound on their own.",
+      title: "Nobody reviews their own work",
+      text: "What one agent writes, another reviews, and a third tries to break. I decide what goes in.",
     },
     {
-      label: "review",
-      text: "Every skill ends with a check that leaves something to look at: a render, a report or a log.",
+      title: "Tested before it goes in",
+      text: "No change goes in without passing the tests. If something looked better, it gets measured; if it wasn't, it gets reverted.",
+    },
+    {
+      title: "What is pending, in plain sight",
+      text: "What is missing or half done is written down in public, with when it will be closed. Nothing gets patched in a hurry.",
+    },
+    {
+      title: "Everything in its place",
+      text: "As a project grows, AI tends to scatter. I split it into zones with their own rules and keep the method in writing, so every agent knows where it is and what it may touch.",
     },
   ],
-};
-
-export const forjiaStatus: Record<Lang, string> = {
-  es: "Recién publicado. Godot está probado con el motor real; Unity y Unreal, aún no.",
-  en: "Just released. Godot is tested with the real engine; Unity and Unreal not yet.",
 };
 
 export const adkosFacts: Record<Lang, { label: string; text: string }[]> = {

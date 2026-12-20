@@ -13,7 +13,7 @@ export const LIMITS = { name: 80, email: 254, message: 4000, minMessage: 10, lin
 export const contact = {
   es: {
     title: "¿Hablamos?",
-    lead: "Esta web es mi carta de presentación. Si tienes un proyecto donde la IA tenga que trabajar de verdad, o quieres saber cómo lo hago, escríbeme. Contesto yo, normalmente en uno o dos días.",
+    lead: "Si te interesa lo que hago, quieres comentar un proyecto o simplemente hablar de IA, escríbeme. Contesto yo, normalmente en uno o dos días.",
     name: "Tu nombre",
     email: "Tu correo",
     emailHint: "Solo para contestarte.",
@@ -32,7 +32,7 @@ export const contact = {
   },
   en: {
     title: "Want to talk?",
-    lead: "This site is how I introduce myself. If you have a project where AI has to do real work, or you want to know how I do it, write to me. I reply personally, usually within a day or two.",
+    lead: "If you're interested in what I do, want to talk about a project or just want to chat about AI, write to me. I reply personally, usually within a day or two.",
     name: "Your name",
     email: "Your email",
     emailHint: "Only so I can reply.",

@@ -5,7 +5,7 @@ import { PUBLIC_TURNSTILE_SITEKEY as sitekey } from "astro:env/client";
 import Mark from "#src/app/components/Mark.astro";
 import { homePath, type Lang, locales, other, ui } from "#src/app/i18n.ts";
 import { legalPages, legalPath } from "#src/app/legal.ts";
-import { linkedin, owner, site } from "#src/app/site.ts";
+import { github, linkedin, owner, site } from "#src/app/site.ts";
 
 interface Props {
   title: string;
@@ -70,6 +70,7 @@ const year = new Date().getFullYear();
       </a>
       <div class="top-links">
         <a class="lang" href={alternate ?? homePath(to)} hreflang={to} lang={to}>{t.switchLabel}</a>
+        <a class="btn btn-secondary btn-sm gh" href={github} rel="me noopener">GitHub</a>
         <a class="btn btn-secondary btn-sm" href={linkedin} rel="me noopener">LinkedIn</a>
       </div>
     </header>
@@ -101,6 +102,12 @@ const year = new Date().getFullYear();
     display: flex;
     align-items: center;
     gap: var(--acp-space-4);
+  }
+  /* On the narrowest phones only LinkedIn fits beside the language link; GitHub stays in the contact section. */
+  @media (max-width: 379px) {
+    .gh {
+      display: none;
+    }
   }
   .lang {
     font-size: var(--acp-fs-sm);
