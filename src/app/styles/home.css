@@ -75,16 +75,6 @@ h1 em {
   align-content: start;
 }
 
-.games-panel {
-  margin-top: var(--acp-space-6);
-}
-
-.panel-title {
-  font-size: var(--acp-fs-lg);
-  font-weight: var(--acp-fw-strong);
-  line-height: var(--acp-lh-tight);
-}
-
 .note {
   color: var(--acp-text-muted);
   max-width: 52ch;

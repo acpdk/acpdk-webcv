@@ -6,37 +6,18 @@ import type { Lang } from "#src/app/i18n.ts";
 export const home = {
   es: {
     description:
-      "Iván Martínez (acpdk), programador autodidacta. Investiga cómo trabajar con la IA y lo pone a prueba con adkos, un sistema operativo escrito en Rust.",
-    ids: { path: "trayectoria", ai: "ia", adkos: "adkos", games: "juegos", projects: "proyectos", contact: "contacto" },
+      "Iván Martínez (acpdk). Viene de la automoción y explora cómo trabajar con la IA construyendo cosas reales. Su proyecto principal es adkos, un sistema operativo escrito en Rust.",
+    // The lab keeps the old "proyectos" anchor, so existing links still land on the projects.
+    ids: { adkos: "adkos", method: "metodo", lab: "proyectos", ai: "ia", path: "trayectoria", contact: "contacto" },
     hero: {
-      title: "Aprendí a programar solo. <em>Hoy construyo un sistema operativo con IA.</em>",
+      title: "Exploro cómo trabajar con IA. <em>Y lo demuestro construyendo cosas reales.</em>",
       lead: [
-        "Programar nunca ha sido mi trabajo. Mi oficio fue la automoción durante más de veinte años, y el código era lo que hacía al llegar a casa. No tengo carrera ni he trabajado de desarrollador: lo que sé lo aprendí por mi cuenta, haciendo cosas.",
-        "Hoy dedico casi todo mi tiempo a una pregunta: cómo trabajar con la IA para sacarle partido. La respuesta la busco en <b>adkos</b>, el sistema operativo que quería hacer desde pequeño.",
+        "Creo que vamos hacia un mundo donde cada persona dirige su propio pequeño equipo de IA: la IA hace el trabajo, y la persona pone el criterio y la identidad.",
+        "Llevo más de veinte años en la automoción, entre talleres, empresas propias y equipos a mi cargo, y hoy aplico esa experiencia a la IA. Mi prueba más grande es <b>adkos</b>, un sistema operativo en Rust escrito casi entero con IA.",
       ],
       nav: "Enlaces principales",
       primary: "Conoce adkos",
-      secondary: "Escríbeme",
-    },
-    path: {
-      eyebrow: "De dónde vengo",
-      title: "Vengo de la automoción, <em>no de la informática.</em>",
-      text: [
-        "Empecé de mecánico, después monté dos empresas y acabé llevando un taller y una flota. Ya no me dedico a ello. Lo cuento porque de ahí saqué mi forma de trabajar: no doy nada por bueno sin comprobarlo, y quien firma un trabajo responde de él.",
-        "Todo ese tiempo programé por mi cuenta: webs, automatizaciones, un simulador de coches y bastantes proyectos que no llegué a terminar.",
-      ],
-      list: "Trayectoria",
-    },
-    ai: {
-      eyebrow: "Por qué la IA",
-      title: "La IA me acompaña <em>desde 2010.</em>",
-      text: [
-        "Con ocho o nueve años soñaba con robots. Monté los primeros, pequeñitos, de los que venían en fascículos.",
-        "En 2010 llevaba tiempo haciendo un simulador de coches, en la línea de rFactor y netKar Pro. Ahí empecé con el machine learning y a entender cómo funcionaba aquello. Me impactó. Tuve claro que llegaría lo que está pasando ahora, aunque no pensé que fuera tan rápido.",
-        "Ahora que ha llegado, mucha gente tiene dudas, y es normal. No vengo a convencer a nadie ni a quitarle el sitio a nadie. Solo quiero enseñar, con un proyecto grande y abierto, lo que se puede construir con ella. No sé cómo será el trabajo dentro de unos años, pero creo que merece la pena probarlo en serio.",
-        "La forma en que trabajo con ella la he ido puliendo con el tiempo. No la copié de ningún sitio: salió de mucha prueba y error, y de proyectos que se quedaron por el camino.",
-        "Con la IA pasa como con un mecánico nuevo. Trabaja rápido, sabe mucho y a veces se equivoca muy seguro de sí mismo. Por eso no firma nada solo: todo lo que escribe se revisa y se prueba antes de entrar, y qué entra lo decido yo.",
-      ],
+      secondary: "Cómo trabajo",
     },
     adkos: {
       eyebrow: "Mi gran proyecto",
@@ -52,64 +33,56 @@ export const home = {
       facts: "Qué tiene adkos",
       status: "estado",
       stats: "adkos en cifras",
-      lessons: "Lo que me ha enseñado",
     },
-    games: {
-      eyebrow: "Juegos",
-      title: "Los juegos, <em>por donde entré.</em>",
-      text: [
-        "Mi primer proyecto grande fue un simulador de coches, y con él llegué al machine learning. Los juegos no me han soltado desde entonces: son de lo más difícil de programar, porque juntan código, arte, sonido, música y diseño, y todo tiene que encajar.",
-        "Ahora los hago con IA, y lo que aprendo lo voy juntando en ForjIA, para que cualquiera pueda hacer el suyo sin conocer antes las herramientas. También tengo juegos propios en marcha, en Rust. Los enseñaré cuando estén listos.",
-      ],
-      lead: "Hacer juegos con IA, desde uno de una sola pantalla hasta un proyecto 3D grande, sin conocer antes las herramientas.",
-      note: "Le da a cualquier agente de IA (Claude, Codex, Gemini CLI, OpenCode, Cursor y otros) el oficio de cada disciplina de un juego y las órdenes para manejar los motores y las herramientas de contenido. Le cuentas la idea, te hace unas pocas preguntas y construye el juego entero, revisando cada paso.",
-      repo: "ForjIA en GitHub",
-      facts: "Qué tiene ForjIA",
-      status: "estado",
+    method: {
+      eyebrow: "Cómo trabajo",
+      title: "Dirijo la IA <em>como a un equipo de taller.</em>",
+      lead: "Con la IA pasa como con un mecánico nuevo: trabaja rápido, sabe mucho y a veces se equivoca muy seguro de sí mismo. Mi forma de dirigirla no la copié de ningún sitio. Salió de mucha prueba y error, y de proyectos que se quedaron por el camino.",
+      list: "Mi método",
+      lessons: "Lo que me ha enseñado adkos",
     },
-    projects: {
-      eyebrow: "Lo que publico",
-      title: "Lo publico <em>por gusto.</em>",
-      lead: "Lo que publico, lo publico entero: el código, las pruebas y lo que falla. Aquí están los principales: dos apps para el coche, una herramienta para hacer juegos y adkos. Casi todo lo ha escrito la IA, y todo lo he dirigido yo.",
+    lab: {
+      eyebrow: "Laboratorio",
+      title: "Lo demás, <em>para explorar.</em>",
+      lead: "Aquí llevo la IA a otros terrenos. Lo que publico, lo publico entero: el código, las pruebas y lo que falla. Casi todo lo ha escrito la IA, y todo lo he dirigido yo. También tengo juegos propios en marcha, en Rust; los enseñaré cuando estén listos.",
       view: "Ver en GitHub",
       profile: "Mi perfil de GitHub",
       sponsors: "Si te gusta mi trabajo, puedes apoyarlo en",
+    },
+    ai: {
+      eyebrow: "Por qué la IA",
+      title: "Una IA abierta <em>es una forma de defenderte.</em>",
+      text: [
+        "De pequeño soñaba con robots, entre Star Wars y los libros de Asimov, y monté los primeros con fascículos. En 2010, mientras hacía un simulador de coches en la línea de rFactor y netKar Pro, empecé con el machine learning y tuve claro que esto llegaría. Lo que no pensé es que llegaría tan rápido.",
+        "Soy optimista con la IA, siempre que sea abierta y libre para todo el mundo. Mucha gente la ve como una amenaza; yo la veo como una forma de defenderte. De ahí nace también adkos: un sistema abierto, sin telemetría y sin depender de ninguna empresa, que cualquiera puede leer, revisar y hacer suyo.",
+        "Creo que el futuro cercano estará muy ligado a la IA y a la robótica, y que cada uno será un poco su propio jefe, con un pequeño equipo de IA. Ella hará el trabajo; nosotros pondremos el criterio. Por eso me interesa tanto aprender a dirigirla bien.",
+      ],
+    },
+    path: {
+      eyebrow: "De dónde vengo",
+      title: "Vengo de la automoción, <em>no de la informática.</em>",
+      text: [
+        "Empecé de mecánico, monté dos empresas y acabé llevando un taller y una flota. De ahí saqué mi forma de trabajar: diagnosticar antes de tocar, no dar nada por bueno sin comprobarlo, y que quien firma un trabajo responda de él.",
+        "Las empresas no salieron como quería, y de ellas aprendí lo que cuesta construir algo. Todo ese tiempo programé por mi cuenta, sin carrera y sin trabajar de desarrollador: webs, automatizaciones, un simulador de coches y bastantes proyectos que no llegué a terminar.",
+      ],
+      list: "Trayectoria",
     },
     contact: { eyebrow: "Contacto", profiles: "Dónde encontrarme" },
   },
   en: {
     description:
-      "Iván Martínez (acpdk), self-taught programmer. He researches how to work with AI and puts it to the test with adkos, an operating system written in Rust.",
-    ids: { path: "background", ai: "ai", adkos: "adkos", games: "games", projects: "projects", contact: "contact" },
+      "Iván Martínez (acpdk). He comes from the auto industry and explores how to work with AI by building real things. His main project is adkos, an operating system written in Rust.",
+    // The lab keeps the old "projects" anchor, so existing links still land on the projects.
+    ids: { adkos: "adkos", method: "method", lab: "projects", ai: "ai", path: "background", contact: "contact" },
     hero: {
-      title: "I taught myself to code. <em>Now I'm building an operating system with AI.</em>",
+      title: "I explore how to work with AI. <em>And I prove it by building real things.</em>",
       lead: [
-        "Programming has never been my job. For more than twenty years I worked in the auto industry, and code was what I did when I got home. I have no degree and have never worked as a developer: what I know, I learned on my own, by building things.",
-        "Today I spend almost all my time on one question: how to work with AI to get the most out of it. I'm looking for the answer in <b>adkos</b>, the operating system I've wanted to build since I was a kid.",
+        "I believe we're heading toward a world where each person runs their own small AI team: the AI does the work, and the person brings the judgment and the identity.",
+        "I've spent more than twenty years in the auto industry, working in repair shops, running companies of my own and leading teams, and today I bring that experience to AI. My biggest proof is <b>adkos</b>, an operating system in Rust written almost entirely with AI.",
       ],
       nav: "Main links",
       primary: "Meet adkos",
-      secondary: "Write to me",
-    },
-    path: {
-      eyebrow: "Where I come from",
-      title: "I come from the auto industry, <em>not from tech.</em>",
-      text: [
-        "I started out as a mechanic, then set up two companies and ended up running a repair shop and a fleet. I no longer work in that field. I mention it because that's where my way of working comes from: I don't call anything good until I've checked it, and whoever signs off on a job answers for it.",
-        "All that time I was programming on my own: websites, automations, a car simulator and quite a few projects I never finished.",
-      ],
-      list: "Background",
-    },
-    ai: {
-      eyebrow: "Why AI",
-      title: "AI has been with me <em>since 2010.</em>",
-      text: [
-        "At eight or nine I dreamed of robots. I built my first ones, tiny ones, the kind that came piece by piece with a magazine series.",
-        "In 2010 I had been building a car simulator for a while, along the lines of rFactor and netKar Pro. That's when I got into machine learning and started to understand how it worked. It made a deep impression on me. I was sure that what is happening now would come, though I didn't think it would come so fast.",
-        "Now that it's here, a lot of people have doubts, and that's only natural. I'm not here to convince anyone or to take anyone's place. I just want to show, with a big open project, what can be built with it. I don't know what work will look like in a few years, but I think it's worth giving it a serious try.",
-        "I've refined the way I work with it over time. I didn't copy it from anywhere: it came out of a lot of trial and error, and of projects that fell by the wayside.",
-        "AI is like a new mechanic. It works fast, knows a lot and is sometimes confidently wrong. That's why it never signs off on anything alone: everything it writes is reviewed and tested before it goes in, and I decide what goes in.",
-      ],
+      secondary: "How I work",
     },
     adkos: {
       eyebrow: "My big project",
@@ -125,28 +98,39 @@ export const home = {
       facts: "What adkos has",
       status: "status",
       stats: "adkos in numbers",
-      lessons: "What it has taught me",
     },
-    games: {
-      eyebrow: "Games",
-      title: "Games, <em>the way I got in.</em>",
-      text: [
-        "My first big project was a car simulator, and it's what led me to machine learning. Games have never let go of me since: they are among the hardest things to program, because they bring code, art, sound, music and design together, and all of it has to fit.",
-        "Now I make them with AI, and I keep gathering what I learn in ForjIA, so that anyone can make their own without knowing the tools first. I also have games of my own in progress, in Rust. I'll show them when they're ready.",
-      ],
-      lead: "Make games with AI, from a one-screen game to a large 3D project, without knowing the tools first.",
-      note: "It gives any AI agent (Claude, Codex, Gemini CLI, OpenCode, Cursor and others) the craft of each game discipline and the commands to operate the engines and content tools. You tell it your idea, it asks you a few questions and builds the whole game, checking every step.",
-      repo: "ForjIA on GitHub",
-      facts: "What ForjIA has",
-      status: "status",
+    method: {
+      eyebrow: "How I work",
+      title: "I run AI <em>like a repair shop team.</em>",
+      lead: "AI is like a new mechanic: it works fast, knows a lot and is sometimes confidently wrong. I didn't copy my way of directing it from anywhere. It came out of a lot of trial and error, and of projects that fell by the wayside.",
+      list: "My method",
+      lessons: "What adkos has taught me",
     },
-    projects: {
-      eyebrow: "What I publish",
-      title: "I publish it <em>for the fun of it.</em>",
-      lead: "What I publish, I publish in full: the code, the tests and what fails. Here are the main ones: two car apps, a tool for making games, and adkos. AI wrote almost all of it, and I directed all of it.",
+    lab: {
+      eyebrow: "Lab",
+      title: "The rest, <em>to explore.</em>",
+      lead: "This is where I take AI into other fields. What I publish, I publish in full: the code, the tests and what fails. AI wrote almost all of it, and I directed all of it. I also have games of my own in progress, in Rust; I'll show them when they're ready.",
       view: "View on GitHub",
       profile: "My GitHub profile",
       sponsors: "If you like my work, you can support it on",
+    },
+    ai: {
+      eyebrow: "Why AI",
+      title: "AI that is open <em>is a way to defend yourself.</em>",
+      text: [
+        "As a kid I dreamed of robots, between Star Wars and Asimov's books, and built my first ones from a magazine series. In 2010, while building a car simulator along the lines of rFactor and netKar Pro, I got into machine learning and was sure this would come. I didn't think it would come so fast.",
+        "I'm optimistic about AI, as long as it's open and free for everyone. A lot of people see it as a threat; I see it as a way to defend yourself. That's also where adkos comes from: an open system, with no telemetry and no dependence on any company, that anyone can read, review and make their own.",
+        "I think the near future will be closely tied to AI and robotics, and that each of us will be a bit of our own boss, with a small AI team. It will do the work; we'll bring the judgment. That's why I care so much about learning to direct it well.",
+      ],
+    },
+    path: {
+      eyebrow: "Where I come from",
+      title: "I come from the auto industry, <em>not from tech.</em>",
+      text: [
+        "I started out as a mechanic, set up two companies and ended up running a repair shop and a fleet. That's where my way of working comes from: diagnose before you touch anything, don't call anything good until you've checked it, and whoever signs off on a job answers for it.",
+        "The companies didn't turn out as I wanted, and they taught me what it takes to build something. All that time I was programming on my own, with no degree and without ever working as a developer: websites, automations, a car simulator and quite a few projects I never finished.",
+      ],
+      list: "Background",
     },
     contact: { eyebrow: "Contact", profiles: "Where to find me" },
   },

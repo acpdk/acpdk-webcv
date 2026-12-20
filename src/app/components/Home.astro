@@ -4,20 +4,11 @@ import "#src/app/styles/home.css";
 import ContactForm from "#src/app/components/ContactForm.astro";
 import Icon from "#src/app/components/Icon.astro";
 import { contact } from "#src/app/contact.ts";
-import {
-  adkosFacts,
-  adkosStats,
-  adkosStatus,
-  experience,
-  forjiaFacts,
-  forjiaStatus,
-  lessons,
-  repoGroups,
-} from "#src/app/cv.ts";
+import { adkosFacts, adkosStats, adkosStatus, experience, lessons, method, repoGroups } from "#src/app/cv.ts";
 import { home } from "#src/app/home.ts";
 import { homePath, type Lang, other } from "#src/app/i18n.ts";
 import Layout from "#src/app/Layout.astro";
-import { adkos, forjia, owner, profiles } from "#src/app/site.ts";
+import { adkos, github, owner, profiles } from "#src/app/site.ts";
 
 interface Props {
   lang: Lang;
@@ -44,46 +35,13 @@ const ids = t.ids;
     {t.hero.lead.map((text) => <p class="lead" set:html={text} />)}
     <nav class="actions" aria-label={t.hero.nav}>
       <a class="btn btn-primary" href={`#${ids.adkos}`}>{t.hero.primary}<Icon name="arrow" /></a>
-      <a class="btn btn-secondary" href={`#${ids.contact}`}>{t.hero.secondary}</a>
+      <a class="btn btn-secondary" href={`#${ids.method}`}>{t.hero.secondary}</a>
     </nav>
-  </section>
-
-  <section id={ids.path} class="section" aria-labelledby="h-path">
-    <div class="wrap">
-      <p class="eyebrow"><span class="mono">01</span>{t.path.eyebrow}</p>
-      <h2 id="h-path" class="h2" set:html={t.path.title} />
-      <div class="prose">
-        {t.path.text.map((text) => <p>{text}</p>)}
-      </div>
-      <ol class="cv" aria-label={t.path.list}>
-        {
-          experience[lang].map((job) => (
-            <li>
-              <span class="mono when">{job.when}</span>
-              <div>
-                <h3>{job.role}</h3>
-                <p>{job.text}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section id={ids.ai} class="section" aria-labelledby="h-ai">
-    <div class="wrap">
-      <p class="eyebrow"><span class="mono">02</span>{t.ai.eyebrow}</p>
-      <h2 id="h-ai" class="h2" set:html={t.ai.title} />
-      <div class="prose">
-        {t.ai.text.map((text) => <p>{text}</p>)}
-      </div>
-    </div>
   </section>
 
   <section id={ids.adkos} class="section" aria-labelledby="h-now">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">03</span>{t.adkos.eyebrow}</p>
+      <p class="eyebrow"><span class="mono">01</span>{t.adkos.eyebrow}</p>
       <div class="now panel">
         <div class="now-text">
           <h2 id="h-now" class="h2" set:html={t.adkos.title} />
@@ -103,7 +61,28 @@ const ids = t.ids;
       <ul class="stats panel" aria-label={t.adkos.stats}>
         {adkosStats[lang].map((stat) => <li><span class="n">{stat.n}<small>{stat.suffix}</small></span>{stat.text}</li>)}
       </ul>
-      <h3 class="mono group-title lessons-title">{t.adkos.lessons}</h3>
+    </div>
+  </section>
+
+  <section id={ids.method} class="section" aria-labelledby="h-method">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">02</span>{t.method.eyebrow}</p>
+      <h2 id="h-method" class="h2" set:html={t.method.title} />
+      <p class="sec-lead next-lead">{t.method.lead}</p>
+      <ol class="cv" aria-label={t.method.list}>
+        {
+          method[lang].map((rule, i) => (
+            <li>
+              <span class="mono when">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{rule.title}</h3>
+                <p>{rule.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <h3 class="mono group-title lessons-title">{t.method.lessons}</h3>
       <ol class="cv lessons-list">
         {
           lessons[lang].map((lesson) => (
@@ -120,35 +99,11 @@ const ids = t.ids;
     </div>
   </section>
 
-  <section id={ids.games} class="section" aria-labelledby="h-games">
+  <section id={ids.lab} class="section" aria-labelledby="h-lab">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">04</span>{t.games.eyebrow}</p>
-      <h2 id="h-games" class="h2" set:html={t.games.title} />
-      <div class="prose">
-        {t.games.text.map((text) => <p>{text}</p>)}
-      </div>
-      <div class="now panel games-panel">
-        <div class="now-text">
-          <h3 class="panel-title">ForjIA</h3>
-          <p class="sec-lead">{t.games.lead}</p>
-          <p class="note">{t.games.note}</p>
-          <div class="links-inline">
-            <a class="link" href={forjia} rel="noopener">{t.games.repo}<Icon name="arrow" /></a>
-          </div>
-        </div>
-        <ul class="facts" aria-label={t.games.facts}>
-          {forjiaFacts[lang].map((fact) => <li><span class="mono">{fact.label}</span>{fact.text}</li>)}
-          <li class="status"><span class="mono">{t.games.status}</span>{forjiaStatus[lang]}</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id={ids.projects} class="section" aria-labelledby="h-projects">
-    <div class="wrap">
-      <p class="eyebrow"><span class="mono">05</span>{t.projects.eyebrow}</p>
-      <h2 id="h-projects" class="h2" set:html={t.projects.title} />
-      <p class="sec-lead next-lead">{t.projects.lead}</p>
+      <p class="eyebrow"><span class="mono">03</span>{t.lab.eyebrow}</p>
+      <h2 id="h-lab" class="h2" set:html={t.lab.title} />
+      <p class="sec-lead next-lead">{t.lab.lead}</p>
       {
         repoGroups[lang].map((group) => (
           <div class="repo-group">
@@ -161,7 +116,7 @@ const ids = t.ids;
                   <p>{repo.text}</p>
                   {repo.status && <p class="mono status">{repo.status}</p>}
                   <a class="link" href={repo.href} rel="noopener">
-                    {t.projects.view}<Icon name="arrow" />
+                    {t.lab.view}<Icon name="arrow" />
                   </a>
                 </li>
               ))}
@@ -170,16 +125,49 @@ const ids = t.ids;
         ))
       }
       <p class="note support">
-        <a class="link" href="https://github.com/acpdk" rel="me noopener">{t.projects.profile}<Icon name="arrow" /></a>
+        <a class="link" href={github} rel="me noopener">{t.lab.profile}<Icon name="arrow" /></a>
       </p>
       {
         owner.sponsors && (
           <p class="note support">
-            {t.projects.sponsors}{" "}
+            {t.lab.sponsors}{" "}
             <a class="link" href={owner.sponsors} rel="noopener">GitHub Sponsors<Icon name="arrow" /></a>
           </p>
         )
       }
+    </div>
+  </section>
+
+  <section id={ids.ai} class="section" aria-labelledby="h-ai">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">04</span>{t.ai.eyebrow}</p>
+      <h2 id="h-ai" class="h2" set:html={t.ai.title} />
+      <div class="prose">
+        {t.ai.text.map((text) => <p>{text}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section id={ids.path} class="section" aria-labelledby="h-path">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">05</span>{t.path.eyebrow}</p>
+      <h2 id="h-path" class="h2" set:html={t.path.title} />
+      <div class="prose">
+        {t.path.text.map((text) => <p>{text}</p>)}
+      </div>
+      <ol class="cv" aria-label={t.path.list}>
+        {
+          experience[lang].map((job) => (
+            <li>
+              <span class="mono when">{job.when}</span>
+              <div>
+                <h3>{job.role}</h3>
+                <p>{job.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
