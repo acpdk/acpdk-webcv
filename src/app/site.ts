@@ -21,6 +21,9 @@ export const adkos = {
   x: "https://x.com/adkosdev",
 };
 
+// Donations page, linked from the Support section of the home page.
+export const coffee = "https://buymeacoffee.com/";
+
 // Profiles shown beside the contact form. `me` marks the ones that are Iván's own (rel="me").
 export const linkedin = "https://www.linkedin.com/in/acpdk";
 export const github = "https://github.com/acpdk";

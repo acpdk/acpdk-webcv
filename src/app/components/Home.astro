@@ -8,7 +8,7 @@ import { adkosFacts, adkosStats, adkosStatus, experience, lessons, method } from
 import { home } from "#src/app/home.ts";
 import { homePath, type Lang, other } from "#src/app/i18n.ts";
 import Layout from "#src/app/Layout.astro";
-import { adkos, owner, profiles } from "#src/app/site.ts";
+import { adkos, coffee, owner, profiles } from "#src/app/site.ts";
 
 interface Props {
   lang: Lang;
@@ -132,10 +132,24 @@ const ids = t.ids;
     </div>
   </section>
 
+  <section id={ids.support} class="section" aria-labelledby="h-support">
+    <div class="wrap">
+      <p class="eyebrow"><span class="mono">05</span>{t.support.eyebrow}</p>
+      <h2 id="h-support" class="h2" set:html={t.support.title} />
+      <div class="prose">
+        {t.support.text.map((text) => <p>{text}</p>)}
+      </div>
+      <nav class="actions" aria-label={t.support.nav}>
+        <a class="btn btn-primary" href={coffee} rel="noopener">{t.support.coffee}<Icon name="arrow" /></a>
+        <a class="btn btn-secondary" href={adkos.repo} rel="noopener">{t.support.contribute}</a>
+      </nav>
+    </div>
+  </section>
+
   <section id={ids.contact} class="section" aria-labelledby="h-contact">
     <div class="wrap contact-grid">
       <div>
-        <p class="eyebrow"><span class="mono">05</span>{t.contact.eyebrow}</p>
+        <p class="eyebrow"><span class="mono">06</span>{t.contact.eyebrow}</p>
         <h2 id="h-contact" class="h2">{contact[lang].title}</h2>
         <p class="sec-lead next-lead">{contact[lang].lead}</p>
         <ul class="links-inline profiles" aria-label={t.contact.profiles}>
