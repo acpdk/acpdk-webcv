@@ -7,8 +7,7 @@ export const home = {
   es: {
     description:
       "Iván Martínez (acpdk). Viene de la automoción y explora cómo trabajar con la IA construyendo cosas reales. Su proyecto principal es adkos, un sistema operativo escrito en Rust.",
-    // The lab keeps the old "proyectos" anchor, so existing links still land on the projects.
-    ids: { adkos: "adkos", method: "metodo", lab: "proyectos", ai: "ia", path: "trayectoria", contact: "contacto" },
+    ids: { adkos: "adkos", method: "metodo", ai: "ia", path: "trayectoria", contact: "contacto" },
     hero: {
       title: "Exploro cómo trabajar con IA. <em>Y lo demuestro construyendo cosas reales.</em>",
       lead: [
@@ -41,14 +40,6 @@ export const home = {
       list: "Mi método",
       lessons: "Lo que me ha enseñado adkos",
     },
-    lab: {
-      eyebrow: "Laboratorio",
-      title: "Lo demás, <em>para explorar.</em>",
-      lead: "Aquí llevo la IA a otros terrenos. Lo que publico, lo publico entero: el código, las pruebas y lo que falla. Casi todo lo ha escrito la IA, y todo lo he dirigido yo. También tengo juegos propios en marcha, en Rust; los enseñaré cuando estén listos.",
-      view: "Ver en GitHub",
-      profile: "Mi perfil de GitHub",
-      sponsors: "Si te gusta mi trabajo, puedes apoyarlo en",
-    },
     ai: {
       eyebrow: "Por qué la IA",
       title: "Una IA abierta <em>es una forma de defenderte.</em>",
@@ -72,8 +63,7 @@ export const home = {
   en: {
     description:
       "Iván Martínez (acpdk). He comes from the auto industry and explores how to work with AI by building real things. His main project is adkos, an operating system written in Rust.",
-    // The lab keeps the old "projects" anchor, so existing links still land on the projects.
-    ids: { adkos: "adkos", method: "method", lab: "projects", ai: "ai", path: "background", contact: "contact" },
+    ids: { adkos: "adkos", method: "method", ai: "ai", path: "background", contact: "contact" },
     hero: {
       title: "I explore how to work with AI. <em>And I prove it by building real things.</em>",
       lead: [
@@ -105,14 +95,6 @@ export const home = {
       lead: "AI is like a new mechanic: it works fast, knows a lot and is sometimes confidently wrong. I didn't copy my way of directing it from anywhere. It came out of a lot of trial and error, and of projects that fell by the wayside.",
       list: "My method",
       lessons: "What adkos has taught me",
-    },
-    lab: {
-      eyebrow: "Lab",
-      title: "The rest, <em>to explore.</em>",
-      lead: "This is where I take AI into other fields. What I publish, I publish in full: the code, the tests and what fails. AI wrote almost all of it, and I directed all of it. I also have games of my own in progress, in Rust; I'll show them when they're ready.",
-      view: "View on GitHub",
-      profile: "My GitHub profile",
-      sponsors: "If you like my work, you can support it on",
     },
     ai: {
       eyebrow: "Why AI",

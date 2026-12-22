@@ -4,11 +4,11 @@ import "#src/app/styles/home.css";
 import ContactForm from "#src/app/components/ContactForm.astro";
 import Icon from "#src/app/components/Icon.astro";
 import { contact } from "#src/app/contact.ts";
-import { adkosFacts, adkosStats, adkosStatus, experience, lessons, method, repoGroups } from "#src/app/cv.ts";
+import { adkosFacts, adkosStats, adkosStatus, experience, lessons, method } from "#src/app/cv.ts";
 import { home } from "#src/app/home.ts";
 import { homePath, type Lang, other } from "#src/app/i18n.ts";
 import Layout from "#src/app/Layout.astro";
-import { adkos, github, owner, profiles } from "#src/app/site.ts";
+import { adkos, owner, profiles } from "#src/app/site.ts";
 
 interface Props {
   lang: Lang;
@@ -99,48 +99,9 @@ const ids = t.ids;
     </div>
   </section>
 
-  <section id={ids.lab} class="section" aria-labelledby="h-lab">
-    <div class="wrap">
-      <p class="eyebrow"><span class="mono">03</span>{t.lab.eyebrow}</p>
-      <h2 id="h-lab" class="h2" set:html={t.lab.title} />
-      <p class="sec-lead next-lead">{t.lab.lead}</p>
-      {
-        repoGroups[lang].map((group) => (
-          <div class="repo-group">
-            <h3 class="mono group-title">{group.title}</h3>
-            <ul class="projects">
-              {group.repos.map((repo) => (
-                <li class="panel">
-                  <h3>{repo.name}</h3>
-                  <p class="kind">{repo.kind}</p>
-                  <p>{repo.text}</p>
-                  {repo.status && <p class="mono status">{repo.status}</p>}
-                  <a class="link" href={repo.href} rel="noopener">
-                    {t.lab.view}<Icon name="arrow" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-      <p class="note support">
-        <a class="link" href={github} rel="me noopener">{t.lab.profile}<Icon name="arrow" /></a>
-      </p>
-      {
-        owner.sponsors && (
-          <p class="note support">
-            {t.lab.sponsors}{" "}
-            <a class="link" href={owner.sponsors} rel="noopener">GitHub Sponsors<Icon name="arrow" /></a>
-          </p>
-        )
-      }
-    </div>
-  </section>
-
   <section id={ids.ai} class="section" aria-labelledby="h-ai">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">04</span>{t.ai.eyebrow}</p>
+      <p class="eyebrow"><span class="mono">03</span>{t.ai.eyebrow}</p>
       <h2 id="h-ai" class="h2" set:html={t.ai.title} />
       <div class="prose">
         {t.ai.text.map((text) => <p>{text}</p>)}
@@ -150,7 +111,7 @@ const ids = t.ids;
 
   <section id={ids.path} class="section" aria-labelledby="h-path">
     <div class="wrap">
-      <p class="eyebrow"><span class="mono">05</span>{t.path.eyebrow}</p>
+      <p class="eyebrow"><span class="mono">04</span>{t.path.eyebrow}</p>
       <h2 id="h-path" class="h2" set:html={t.path.title} />
       <div class="prose">
         {t.path.text.map((text) => <p>{text}</p>)}
@@ -174,7 +135,7 @@ const ids = t.ids;
   <section id={ids.contact} class="section" aria-labelledby="h-contact">
     <div class="wrap contact-grid">
       <div>
-        <p class="eyebrow"><span class="mono">06</span>{t.contact.eyebrow}</p>
+        <p class="eyebrow"><span class="mono">05</span>{t.contact.eyebrow}</p>
         <h2 id="h-contact" class="h2">{contact[lang].title}</h2>
         <p class="sec-lead next-lead">{contact[lang].lead}</p>
         <ul class="links-inline profiles" aria-label={t.contact.profiles}>

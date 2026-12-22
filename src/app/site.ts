@@ -6,8 +6,6 @@ export const owner = {
   name: "Iván Martínez",
   handle: "acpdk",
   role: { es: "Automoción · equipos · código", en: "Cars · teams · code" } satisfies Record<Lang, string>,
-  // GitHub Sponsors page. Empty while GitHub reviews it: without it no support link is shown.
-  sponsors: "",
   // Only for the legal texts (Spanish LSSI law requires an email) and as the contact form's destination. The home page does not show it.
   email: "hola@acpdk.com",
 };

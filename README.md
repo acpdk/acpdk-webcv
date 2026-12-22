@@ -1,4 +1,4 @@
-Minimal portfolio of Iván Martínez (acpdk), built around one idea: he explores how to work with AI and proves it by building real things. The home page shows his main project, [adkos](https://adkos.dev/es/), how he directs AI (his method, backed by adkos pull requests), a lab with his other public projects grouped by purpose, why AI matters to him, his background and a contact form. It is published on acpdk.com with the design and stack of the previous site: Astro generates static HTML and Cloudflare Workers serves it. A small Worker (`worker/`) handles the contact form with Resend, and the unsubscribe link of the closed newsletter.
+Minimal portfolio of Iván Martínez (acpdk), built around one idea: he explores how to work with AI and proves it by building real things. The home page shows his main project, [adkos](https://adkos.dev/es/), how he directs AI (his method, backed by adkos pull requests), why AI matters to him, his background and a contact form. It is published on acpdk.com with the design and stack of the previous site: Astro generates static HTML and Cloudflare Workers serves it. A small Worker (`worker/`) handles the contact form with Resend, and the unsubscribe link of the closed newsletter.
 
 The site is in Spanish and English, like adkos.dev: Spanish at the root (`/`, `/es/legal/…`) and English under `/en/`, with a language link in the header and `hreflang` alternates. The closed newsletter's unsubscribe pages stay in Spanish only. Everything else in the repository is in English.
 
@@ -9,7 +9,7 @@ The site is in Spanish and English, like adkos.dev: Spanish at the root (`/`, `/
 | `src/app/i18n.ts` | Languages, home paths and the texts of the header and footer |
 | `src/app/site.ts` | Owner details, links and profiles |
 | `src/app/home.ts` | Home page texts, in Spanish and English |
-| `src/app/cv.ts` | Method, lessons, lab repositories, background and adkos details, in Spanish and English |
+| `src/app/cv.ts` | Method, lessons, background and adkos details, in Spanish and English |
 | `src/app/Layout.astro` | Shared `<head>`, header and footer |
 | `src/app/components/` | acpdk mark (`Mark.astro`), icons and forms |
 | `src/app/styles/` | DK tokens and base, copied from `web-acpdk`, and home page styles |
