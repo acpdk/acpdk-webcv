@@ -7,7 +7,7 @@ import type { Lang } from "#src/app/i18n.ts";
 export const LEGAL = { es: "/es/legal", en: "/en/legal" } as const satisfies Record<Lang, string>;
 
 // Date of the last revision of the legal texts. Update it whenever any of them changes, in either language.
-export const legalUpdated = new Date("2026-12-13");
+export const legalUpdated = new Date("2026-12-22");
 
 export const legalSlugs = ["notice", "privacy", "cookies", "terms", "accessibility"] as const;
 

@@ -59,6 +59,12 @@ pnpm build
 npx wrangler deploy
 ```
 
+## Legal pages
+
+The legal pages are for people only. `noindex` keeps them out of search results, and a Cloudflare custom rule (acpdk.com → Security → Security rules, "Legal pages: humans only") shows a managed challenge to every visitor of `/es/legal/*` and `/en/legal/*`, verified crawlers included. The rule lives in Cloudflare, not in this repository; switching it off there makes the pages open again. It does not cover `workers.dev`, so `workers_dev` is off in `wrangler.jsonc`.
+
+`robots.txt` does not block these paths on purpose: a crawler kept out by it could still list the bare address in search results.
+
 ## Newsletter (closed)
 
 The newsletter is closed: there is no sign-up form and `/api/subscribe` and `/api/confirm` are gone. Only the unsubscribe link of emails already sent still works (`/es/newsletter/baja/` and `/api/unsubscribe`, with a one-click `List-Unsubscribe`), and it deletes the contact from Resend. Tokens are computed as in `web-acpdk`, so they keep working as long as `UNSUBSCRIBE_SECRET` does not change. Once the list in Resend is deleted, this part can go too.

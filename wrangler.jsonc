@@ -29,6 +29,7 @@
     }
   ],
   "observability": { "enabled": true },
-  "workers_dev": true,
+  // The firewall rule that hides the legal pages from bots only covers acpdk.com, so there is no workers.dev copy.
+  "workers_dev": false,
   "preview_urls": false
 }
