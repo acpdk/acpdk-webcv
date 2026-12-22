@@ -19,7 +19,7 @@ const sections = [
 const summary = [
   { title: "The minimum", text: "I only ask for what I need for each thing. Reading the website requires no data from you." },
   { title: "Nothing is sold", text: "I don't sell, rent or hand over your data to brands. Only the providers that run the website see it." },
-  { title: "You decide", text: "I only process your data if you write to me, and you can ask me to delete it whenever you want." },
+  { title: "You decide", text: "I only process your data if you write to me or support me, and you can ask me to delete it whenever you want." },
   { title: "Easy to delete", text: `You can exercise any right with an email to ${owner.email}.` },
 ];
 ---
@@ -54,6 +54,17 @@ const summary = [
         <dt>Data</dt><dd>Your name, your email and whatever you tell me in the message.</dd>
         <dt>Legal basis</dt><dd>Your consent when you write to me; on the form, you also tick the box (art. 6.1.a GDPR).</dd>
         <dt>Required?</dt><dd>Only your email: without it I cannot reply.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Handling your support</h3>
+      <p>When you buy me a coffee on Buy Me a Coffee. You pay on their website, not on this one.</p>
+      <dl>
+        <dt>Data</dt><dd>
+          What Buy Me a Coffee shows me about you: the name you enter, your email, your message, the amount and the date. Never your card.
+        </dd>
+        <dt>Legal basis</dt><dd>Handling the contribution you decide to make (art. 6.1.b GDPR) and meeting my tax obligations (art. 6.1.c GDPR).</dd>
+        <dt>Required?</dt><dd>No: supporting me is voluntary.</dd>
       </dl>
     </div>
     <div class="card">
@@ -92,6 +103,7 @@ const summary = [
         <tr><td>List of the former newsletter</td><td>Until you unsubscribe or I delete it. Nothing is sent anymore</td></tr>
         <tr><td>Log of sent emails</td><td>Whatever Resend keeps to run its service, according to its own periods</td></tr>
         <tr><td>Messages you send me</td><td>12 months from the last reply</td></tr>
+        <tr><td>Contributions on Buy Me a Coffee</td><td>As long as tax obligations require</td></tr>
         <tr><td>Cloudflare technical logs</td><td>A few days, 7 at most</td></tr>
       </tbody>
     </table>
@@ -124,6 +136,11 @@ const summary = [
   <p>
     To improve its bot detection, Cloudflare also uses part of the Turnstile data on its own behalf, under the
     <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Turnstile privacy policy</a>.
+  </p>
+
+  <p>
+    If you support me on Buy Me a Coffee, that company (Publisherr, Inc., from the United States) processes your data on its
+    own behalf, under <a href="https://buymeacoffee.com/privacy-policy" rel="noopener">its privacy policy</a>.
   </p>
 
   <h2 id="transfers">Data outside the European Union</h2>

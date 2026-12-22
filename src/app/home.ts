@@ -7,7 +7,7 @@ export const home = {
   es: {
     description:
       "Iván Martínez (acpdk). Viene de la automoción y explora cómo trabajar con la IA construyendo cosas reales. Su proyecto principal es adkos, un sistema operativo escrito en Rust.",
-    ids: { adkos: "adkos", method: "metodo", ai: "ia", path: "trayectoria", contact: "contacto" },
+    ids: { adkos: "adkos", method: "metodo", ai: "ia", path: "trayectoria", support: "apoyo", contact: "contacto" },
     hero: {
       title: "Exploro cómo trabajar con IA. <em>Y lo demuestro construyendo cosas reales.</em>",
       lead: [
@@ -58,12 +58,23 @@ export const home = {
       ],
       list: "Trayectoria",
     },
+    support: {
+      eyebrow: "Apoyo",
+      title: "Lo hago por gusto, <em>y en abierto.</em>",
+      text: [
+        "Todo lo que publico es open source: cualquiera puede leerlo, usarlo y mejorarlo sin pagar nada.",
+        "Si valoras mi trabajo y quieres apoyarme, puedes invitarme a un café. Es voluntario y no desbloquea nada: lo que hago sigue siendo igual de abierto para todos. Y si prefieres colaborar con código, ideas o avisando de un fallo, también me ayudas mucho.",
+      ],
+      nav: "Formas de apoyarme",
+      coffee: "Invítame a un café",
+      contribute: "Colabora en adkos",
+    },
     contact: { eyebrow: "Contacto", profiles: "Dónde encontrarme" },
   },
   en: {
     description:
       "Iván Martínez (acpdk). He comes from the auto industry and explores how to work with AI by building real things. His main project is adkos, an operating system written in Rust.",
-    ids: { adkos: "adkos", method: "method", ai: "ai", path: "background", contact: "contact" },
+    ids: { adkos: "adkos", method: "method", ai: "ai", path: "background", support: "support", contact: "contact" },
     hero: {
       title: "I explore how to work with AI. <em>And I prove it by building real things.</em>",
       lead: [
@@ -113,6 +124,17 @@ export const home = {
         "The companies didn't turn out as I wanted, and they taught me what it takes to build something. All that time I was programming on my own, with no degree and without ever working as a developer: websites, automations, a car simulator and quite a few projects I never finished.",
       ],
       list: "Background",
+    },
+    support: {
+      eyebrow: "Support",
+      title: "I do it because I enjoy it, <em>and in the open.</em>",
+      text: [
+        "Everything I publish is open source: anyone can read it, use it and improve it without paying anything.",
+        "If you value my work and want to support me, you can buy me a coffee. It's voluntary and unlocks nothing: what I make stays just as open for everyone. And if you'd rather help with code, ideas or a bug report, that means a lot to me too.",
+      ],
+      nav: "Ways to support me",
+      coffee: "Buy me a coffee",
+      contribute: "Contribute to adkos",
     },
     contact: { eyebrow: "Contact", profiles: "Where to find me" },
   },

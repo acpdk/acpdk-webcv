@@ -19,7 +19,7 @@ const sections = [
 const summary = [
   { title: "Lo mínimo", text: "Solo pido lo que necesito para cada cosa. Leer la web no requiere darme ningún dato." },
   { title: "Nada se vende", text: "No vendo, alquilo ni cedo tus datos a marcas. Solo los ven los proveedores que hacen funcionar la web." },
-  { title: "Tú decides", text: "Solo trato tus datos si me escribes, y puedes pedirme que los borre cuando quieras." },
+  { title: "Tú decides", text: "Solo trato tus datos si me escribes o me apoyas, y puedes pedirme que los borre cuando quieras." },
   { title: "Fácil de borrar", text: `Cualquier derecho lo ejerces con un correo a ${owner.email}.` },
 ];
 ---
@@ -53,6 +53,17 @@ const summary = [
         <dt>Datos</dt><dd>Tu nombre, tu correo y lo que me cuentes en el mensaje.</dd>
         <dt>Base legal</dt><dd>Tu consentimiento al escribirme; en el formulario, además, marcas la casilla (art. 6.1.a RGPD).</dd>
         <dt>¿Obligatorio?</dt><dd>Solo tu correo: sin él no puedo contestarte.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Atender tu apoyo</h3>
+      <p>Cuando me invitas a un café en Buy Me a Coffee. El pago se hace en su web, no en esta.</p>
+      <dl>
+        <dt>Datos</dt><dd>
+          Lo que Buy Me a Coffee me enseña de ti: el nombre que pongas, tu correo, tu mensaje, el importe y la fecha. Nunca tu tarjeta.
+        </dd>
+        <dt>Base legal</dt><dd>Gestionar la aportación que decides hacer (art. 6.1.b RGPD) y cumplir mis obligaciones fiscales (art. 6.1.c RGPD).</dd>
+        <dt>¿Obligatorio?</dt><dd>No: apoyarme es voluntario.</dd>
       </dl>
     </div>
     <div class="card">
@@ -93,6 +104,7 @@ const summary = [
         <tr><td>Lista de la antigua newsletter</td><td>Hasta que te des de baja o la borre. Ya no se envía nada</td></tr>
         <tr><td>Registro de los correos enviados</td><td>El que conserva Resend para operar su servicio, según sus plazos</td></tr>
         <tr><td>Mensajes que me escribes</td><td>12 meses desde la última respuesta</td></tr>
+        <tr><td>Aportaciones en Buy Me a Coffee</td><td>El tiempo que exijan las obligaciones fiscales</td></tr>
         <tr><td>Registros técnicos de Cloudflare</td><td>Unos días, como máximo 7</td></tr>
       </tbody>
     </table>
@@ -128,6 +140,11 @@ const summary = [
   <p>
     Para mejorar su detección de bots, Cloudflare también usa por su cuenta parte de los datos de Turnstile, según la
     <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">política de privacidad de Turnstile</a>.
+  </p>
+
+  <p>
+    Si me apoyas en Buy Me a Coffee, esa empresa (Publisherr, Inc., de Estados Unidos) trata tus datos por su cuenta, según
+    <a href="https://buymeacoffee.com/privacy-policy" rel="noopener">su política de privacidad</a>.
   </p>
 
   <h2 id="transferencias">Datos fuera de la Unión Europea</h2>

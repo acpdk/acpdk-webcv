@@ -1,7 +1,7 @@
 ---
-// The arrow that follows links and buttons, from the same set as Icon.astro in web-acpdk.
+// The arrow that follows links and buttons, from the same set as Icon.astro in web-acpdk, and the cup of the coffee button.
 interface Props {
-  name: "arrow";
+  name: "arrow" | "coffee";
 }
 
 const { name } = Astro.props;
@@ -9,4 +9,5 @@ const { name } = Astro.props;
 
 <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
   {name === "arrow" && <path d="M5 12h14M13 6l6 6-6 6" />}
+  {name === "coffee" && <path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M9 3v2.5M13 3v2.5" />}
 </svg>
