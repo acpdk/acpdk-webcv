@@ -22,7 +22,7 @@ export const adkos = {
 };
 
 // Donations page, linked from the Support section of the home page.
-export const coffee = "https://buymeacoffee.com/";
+export const coffee = "https://buymeacoffee.com/acpdk";
 
 // Profiles shown beside the contact form. `me` marks the ones that are Iván's own (rel="me").
 export const linkedin = "https://www.linkedin.com/in/acpdk";

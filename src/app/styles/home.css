@@ -56,6 +56,26 @@ h1 em {
   gap: var(--acp-space-3);
 }
 
+/* Yellow and black of Buy Me a Coffee, the same in light and dark. */
+.btn-coffee {
+  background: #ffdd00;
+  color: #0d0c22;
+  box-shadow: var(--acp-edge);
+}
+
+.btn-coffee:hover {
+  background: #ffe433;
+}
+
+.btn-coffee svg {
+  width: 20px;
+  height: 20px;
+}
+
+.btn-coffee:hover svg {
+  transform: none;
+}
+
 .now {
   display: grid;
   gap: var(--acp-space-6);
