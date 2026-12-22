@@ -1,4 +1,4 @@
-// What Iván does now, how he works with AI, his background and his projects. No locations on purpose.
+// What Iván does now, how he works with AI, his background and adkos. No locations on purpose.
 // Every text comes in Spanish and English, keyed by language.
 
 import type { Lang } from "#src/app/i18n.ts";
@@ -9,7 +9,7 @@ export const experience: Record<Lang, { when: string; role: string; text: string
     {
       when: "Hoy",
       role: "Explorar cómo trabajar con IA",
-      text: "Con adkos como proyecto principal y un laboratorio de apps, herramientas y juegos.",
+      text: "Con adkos como proyecto principal.",
     },
     {
       when: "2023–2025",
@@ -36,7 +36,7 @@ export const experience: Record<Lang, { when: string; role: string; text: string
     {
       when: "Today",
       role: "Exploring how to work with AI",
-      text: "With adkos as my main project and a lab of apps, tools and games.",
+      text: "With adkos as my main project.",
     },
     {
       when: "2023–2025",
@@ -57,79 +57,6 @@ export const experience: Record<Lang, { when: string; role: string; text: string
       when: "2003–2016",
       role: "Mechanic, then senior mechanic",
       text: "Where I learned the trade: diagnostics, repair and installation.",
-    },
-  ],
-};
-
-// Repositories of the lab, grouped by what they are for: only the main public ones, chosen by Iván.
-// adkos is not listed: it has its own section. A private repository is never listed here.
-const gh = (repo: string) => `https://github.com/${repo}`;
-type Repo = { name: string; kind: string; text: string; status?: string; href: string };
-export const repoGroups: Record<Lang, { title: string; repos: Repo[] }[]> = {
-  es: [
-    {
-      title: "IA aplicada al motor",
-      repos: [
-        {
-          name: "ObdNex",
-          kind: "Diagnosis OBD-II para Android",
-          text: "Lee y borra averías con el móvil y un adaptador ELM327, revisa todos los módulos y muestra datos en directo. Sin anuncios ni pagos.",
-          status: "En desarrollo · pronto en Google Play",
-          href: gh("acpdk/obdnex"),
-        },
-        {
-          name: "MyCheckCar",
-          kind: "Gastos y mantenimiento del coche",
-          text: "Repostajes, mantenimientos y cualquier otro gasto, con el consumo, el coste por kilómetro y avisos de revisión. Para Android e iOS, sin cuentas y sin nada que salga del móvil.",
-          status: "En desarrollo",
-          href: gh("acpdk/mycheckcar"),
-        },
-      ],
-    },
-    {
-      title: "Herramientas para crear con IA",
-      repos: [
-        {
-          name: "ForjIA",
-          kind: "Juegos con IA · skills y herramientas para agentes",
-          text: "Todo lo necesario para que un agente de IA haga un juego completo: el oficio de cada disciplina, seis motores y las herramientas de contenido.",
-          status: "Recién publicado",
-          href: gh("acpdk/forjia"),
-        },
-      ],
-    },
-  ],
-  en: [
-    {
-      title: "AI for cars",
-      repos: [
-        {
-          name: "ObdNex",
-          kind: "OBD-II diagnostics for Android",
-          text: "Read and clear fault codes with your phone and an ELM327 adapter, scan every module and watch live data. No ads, no payments.",
-          status: "In development · coming soon to Google Play",
-          href: gh("acpdk/obdnex"),
-        },
-        {
-          name: "MyCheckCar",
-          kind: "Car expenses and maintenance",
-          text: "Fill-ups, maintenance and any other expense, with fuel consumption, cost per kilometer and service reminders. For Android and iOS, with no accounts, and nothing leaves your phone.",
-          status: "In development",
-          href: gh("acpdk/mycheckcar"),
-        },
-      ],
-    },
-    {
-      title: "Tools to build with AI",
-      repos: [
-        {
-          name: "ForjIA",
-          kind: "Games with AI · skills and tools for agents",
-          text: "Everything an AI agent needs to make a whole game: the craft of each discipline, six engines and the content tools.",
-          status: "Just released",
-          href: gh("acpdk/forjia"),
-        },
-      ],
     },
   ],
 };
