@@ -14,7 +14,7 @@
   Cache-Control: public, max-age=2592000
 
 /es/legal/*
-  X-Robots-Tag: noindex
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
 
 /es/newsletter/*
   X-Robots-Tag: noindex
@@ -23,7 +23,7 @@
   X-Robots-Tag: noindex
 
 /en/legal/*
-  X-Robots-Tag: noindex
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
 
 /en/contact/*
   X-Robots-Tag: noindex

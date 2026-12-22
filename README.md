@@ -61,7 +61,7 @@ npx wrangler deploy
 
 ## Legal pages
 
-The legal pages are for people only. `noindex` keeps them out of search results, and a Cloudflare custom rule (acpdk.com → Security → Security rules, "Legal pages: humans only") shows a managed challenge to every visitor of `/es/legal/*` and `/en/legal/*`, verified crawlers included. The rule lives in Cloudflare, not in this repository; switching it off there makes the pages open again. It does not cover `workers.dev`, so `workers_dev` is off in `wrangler.jsonc`.
+The legal pages are for people only. `noindex` keeps them out of search results, their `X-Robots-Tag` in `public/_headers` also rules out cached copies, snippets and following their links, and a Cloudflare custom rule (acpdk.com → Security → Security rules, "Legal pages: humans only") shows a managed challenge to every visitor of `/es/legal/*` and `/en/legal/*`, verified crawlers included. The rule lives in Cloudflare, not in this repository; switching it off there makes the pages open again. It does not cover `workers.dev`, so `workers_dev` is off in `wrangler.jsonc`.
 
 `robots.txt` does not block these paths on purpose: a crawler kept out by it could still list the bare address in search results.
 
