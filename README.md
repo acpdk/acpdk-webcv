@@ -89,7 +89,9 @@ Filters, in order: origin, honeypot, minimum name and message, at most 3 links, 
 
 ## Keeping the design up to date
 
-The tokens, base styles, mark and icons come from `web-acpdk` (`src/app/styles/tokens.css`, `src/app/styles/base.css`, `src/app/components/Mark.astro` and `Icon.astro`). If they change there, copy them here.
+The tokens, base styles and icons come from `web-acpdk` (`src/app/styles/tokens.css`, `src/app/styles/base.css` and `src/app/components/Icon.astro`). If they change there, copy them here.
+
+The mark is this site's own. The same drawing is in `src/app/components/Mark.astro`, `public/favicon.svg`, `favicon.ico` (16, 32 and 48 px), `apple-touch-icon.png` and `og.png`: change them together.
 
 ## License
 
