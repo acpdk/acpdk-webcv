@@ -97,17 +97,15 @@ svg {
 .wordmark .mark {
   width: 28px;
   height: 28px;
-  color: var(--acp-text);
+  color: var(--acp-accent);
 }
 
-.mark .needle {
-  fill: var(--acp-accent);
-  transform-origin: 18.26px 39.5px;
+.mark .eyes {
   transition: transform var(--acp-dur-slow) var(--acp-ease-out);
 }
 
-.wordmark:hover .mark .needle {
-  transform: rotate(-7deg);
+.wordmark:hover .mark .eyes {
+  transform: translateX(3px);
 }
 
 .btn {
